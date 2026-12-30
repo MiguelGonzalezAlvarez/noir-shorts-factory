@@ -1,0 +1,41 @@
+{
+  "factory_name": "noir-shorts-factory",
+  "items": [
+    {
+      "id": "wf-el-veneno-en-tu-sart-n-1-myaeq77m",
+      "title": "El Veneno en Tu Sartén (1998 — Teflón / C8)",
+      "kind": "short",
+      "stage": "done",
+      "intake_source": "github",
+      "auto_approve": true,
+      "triage_approved": false,
+      "plan_approved": false,
+      "review_approved": false,
+      "building_session_id": "building-2-myaeqf6k",
+      "review_session_id": "review-2-myaeqf8r",
+      "evidence_checks_passed": true,
+      "review_loops": 1,
+      "acceptance_criteria": [
+        "Blood validate-spec passes (9:16 1080x1920@30fps, 5 blocks, 28-35 shots, 75-105s, 220-280 words)",
+        "Style 1 Modern 2D & Style 2 1930s Rubber Hose suffixes locked with single-action I2V camera moves",
+        "HyperFrames Rule-of-Three template audit passes with real clip media bindings and zero stopword #FFD400 keywords",
+        "Independent review session verifies media harness telemetry (<50 MB, -14 LUFS) and Model Registry gate"
+      ],
+      "context_trail": [
+        "intake:intake:github:Work item ingested from github: \"El Veneno en Tu Sartén (1998 — Teflón / C8)\"",
+        "triage:agent:triage:Researched topic via Firecrawl (offline, 2 sources) and injected 4 factory lessons.",
+        "planning:agent:planner:Compiled 5-block storyboard plan (30 shots, 90s, 249 words) with 4 acceptance criteria.",
+        "building:agent:orchestrator:Plan approved; entering Building stage.",
+        "review:session:building-1-myaeq789:Building session building-1-myaeq789 completed; handing off to independent Review session review-1-myaeq78j.",
+        "building:session:review-1-myaeq78j:Independent review requested changes (1 finding(s)); looping review -> building (loop #1).",
+        "review:session:building-2-myaeqf6k:Building session building-2-myaeqf6k completed; handing off to independent Review session review-2-myaeqf8r.",
+        "done:agent:factory-engine:Independent review passed & 3 lesson(s) recorded; item moved to Done."
+      ],
+      "lessons_recorded": [
+        "learn-006",
+        "learn-007",
+        "learn-008"
+      ]
+    }
+  ]
+}

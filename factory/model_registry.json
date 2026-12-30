@@ -1,7 +1,7 @@
 {
   "pipeline_name": "noir-shorts-factory",
-  "champion_run_id": "run_11",
-  "challenger_run_id": "factory_wf-el-veneno-en-tu-sart-n-1-myaee54v_a2",
+  "champion_run_id": "factory_wf-el-veneno-en-tu-sart-n-1-myaeq77m_a1",
+  "challenger_run_id": "factory_wf-el-veneno-en-tu-sart-n-1-myaeq77m_a2",
   "min_auc_delta": 0.01,
   "min_quality_delta": 0.01,
   "runs": [
@@ -20,7 +20,7 @@
       "prompt_template_version": "5block-v1.2",
       "auc_score": 0.89,
       "quality_score": 0.91,
-      "status": "champion",
+      "status": "archived",
       "notes": "Production champion with locked Style 1/2 negative suffixes and >120Hz narrator HPF"
     },
     {
@@ -33,16 +33,16 @@
       "notes": "Challenger with tighter 3.0s pacing, #FFD400 keyword alignment, and 10% 16mm film grain"
     },
     {
-      "run_id": "factory_wf-el-veneno-en-tu-sart-n-1-myaee54v_a1",
+      "run_id": "factory_wf-el-veneno-en-tu-sart-n-1-myaeq77m_a1",
       "model_version": "noir-factory-v1.3",
       "prompt_template_version": "5block-v1.3",
       "auc_score": 0.977,
       "quality_score": 0.96,
-      "status": "archived",
+      "status": "champion",
       "notes": "Storyboard teflon-c8-1998"
     },
     {
-      "run_id": "factory_wf-el-veneno-en-tu-sart-n-1-myaee54v_a2",
+      "run_id": "factory_wf-el-veneno-en-tu-sart-n-1-myaeq77m_a2",
       "model_version": "noir-factory-v1.3",
       "prompt_template_version": "5block-v1.3",
       "auc_score": 0.977,

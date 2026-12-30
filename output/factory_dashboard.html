@@ -51,6 +51,20 @@
         grid-template-columns: repeat(6, minmax(170px, 1fr));
         gap: 12px;
         margin-bottom: 28px;
+        overflow-x: auto;
+      }
+      @media (max-width: 1080px) {
+        .kanban {
+          grid-template-columns: repeat(2, minmax(220px, 1fr));
+        }
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+        .top-bar {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+        }
       }
       .kanban-col {
         background: var(--panel);
@@ -131,8 +145,8 @@
       <div class="stats">
         <div class="stat-pill">Work Items<strong>1</strong></div>
         <div class="stat-pill">Review Cards<strong>2</strong></div>
-        <div class="stat-pill">Lessons<strong>7</strong></div>
-        <div class="stat-pill">@champion<strong>run_11</strong></div>
+        <div class="stat-pill">Lessons<strong>8</strong></div>
+        <div class="stat-pill">@champion<strong>factory_wf-el-veneno-en-tu-sart-n-1-myaeq77m_a1</strong></div>
       </div>
     </header>
 
@@ -192,7 +206,7 @@
               
             </div>
             <h4>El Veneno en Tu Sartén (1998 — Teflón / C8)</h4>
-            <code>wf-el-veneno-en-tu-sart-n-1-myaee54v</code>
+            <code>wf-el-veneno-en-tu-sart-n-1-myaeq77m</code>
           </article></div>
       </section></section>
 
@@ -207,10 +221,10 @@
             <span class="badge">findings: 0</span>
           </div>
           <h4>El Veneno en Tu Sartén (1998 — Teflón / C8)</h4>
-          <p>Independent review review-2-myaee5lr APPROVED build building-2-myaee5lf (Blood=blood, AUC=0.977).</p>
+          <p>Independent review review-2-myaeqf8r APPROVED build building-2-myaeqf6k (Blood=blood, AUC=0.977).</p>
           <div class="session-pair">
-            <span>Build: <code>building-2-myaee5lf</code></span>
-            <span>Review: <code>review-2-myaee5lr</code></span>
+            <span>Build: <code>building-2-myaeqf6k</code></span>
+            <span>Review: <code>review-2-myaeqf8r</code></span>
           </div>
         </article>
 
@@ -221,10 +235,10 @@
             <span class="badge">findings: 1</span>
           </div>
           <h4>El Veneno en Tu Sartén (1998 — Teflón / C8)</h4>
-          <p>Independent review review-1-myaee565 requested changes (1 finding(s)) -&gt; looping back to building.</p>
+          <p>Independent review review-1-myaeq78j requested changes (1 finding(s)) -&gt; looping back to building.</p>
           <div class="session-pair">
-            <span>Build: <code>building-1-myaee55r</code></span>
-            <span>Review: <code>review-1-myaee565</code></span>
+            <span>Build: <code>building-1-myaeq789</code></span>
+            <span>Review: <code>review-1-myaeq78j</code></span>
           </div>
         </article></div>
       </div>
@@ -232,8 +246,8 @@
         <h2>Context Trail &amp; Session Inspector</h2>
         
         <div class="trail-block">
-          <h4>El Veneno en Tu Sartén (1998 — Teflón / C8) <code>wf-el-veneno-en-tu-sart-n-1-myaee54v</code></h4>
-          <ul class="trail-list"><li><span class="trail-stage">intake</span> <strong>intake:github</strong> — Work item ingested from github: &quot;El Veneno en Tu Sartén (1998 — Teflón / C8)&quot;</li><li><span class="trail-stage">triage</span> <strong>agent:triage</strong> — Researched topic via Firecrawl (offline, 2 sources) and injected 4 factory lessons.</li><li><span class="trail-stage">planning</span> <strong>agent:planner</strong> — Compiled 5-block storyboard plan (30 shots, 90s, 249 words) with 4 acceptance criteria.</li><li><span class="trail-stage">building</span> <strong>agent:orchestrator</strong> — Plan approved; entering Building stage.</li><li><span class="trail-stage">review</span> <strong>session:building-1-myaee55r</strong> — Building session building-1-myaee55r completed; handing off to independent Review session review-1-myaee565.</li><li><span class="trail-stage">building</span> <strong>session:review-1-myaee565</strong> — Independent review requested changes (1 finding(s)); looping review -&gt; building (loop #1).</li><li><span class="trail-stage">review</span> <strong>session:building-2-myaee5lf</strong> — Building session building-2-myaee5lf completed; handing off to independent Review session review-2-myaee5lr.</li><li><span class="trail-stage">done</span> <strong>agent:factory-engine</strong> — Independent review passed &amp; 2 lesson(s) recorded; item moved to Done.</li></ul>
+          <h4>El Veneno en Tu Sartén (1998 — Teflón / C8) <code>wf-el-veneno-en-tu-sart-n-1-myaeq77m</code></h4>
+          <ul class="trail-list"><li><span class="trail-stage">intake</span> <strong>intake:github</strong> — Work item ingested from github: &quot;El Veneno en Tu Sartén (1998 — Teflón / C8)&quot;</li><li><span class="trail-stage">triage</span> <strong>agent:triage</strong> — Researched topic via Firecrawl (offline, 2 sources) and injected 4 factory lessons.</li><li><span class="trail-stage">planning</span> <strong>agent:planner</strong> — Compiled 5-block storyboard plan (30 shots, 90s, 249 words) with 4 acceptance criteria.</li><li><span class="trail-stage">building</span> <strong>agent:orchestrator</strong> — Plan approved; entering Building stage.</li><li><span class="trail-stage">review</span> <strong>session:building-1-myaeq789</strong> — Building session building-1-myaeq789 completed; handing off to independent Review session review-1-myaeq78j.</li><li><span class="trail-stage">building</span> <strong>session:review-1-myaeq78j</strong> — Independent review requested changes (1 finding(s)); looping review -&gt; building (loop #1).</li><li><span class="trail-stage">review</span> <strong>session:building-2-myaeqf6k</strong> — Building session building-2-myaeqf6k completed; handing off to independent Review session review-2-myaeqf8r.</li><li><span class="trail-stage">done</span> <strong>agent:factory-engine</strong> — Independent review passed &amp; 3 lesson(s) recorded; item moved to Done.</li></ul>
         </div>
       </div>
     </section>
@@ -244,12 +258,17 @@
         <ul class="lesson-list">
       <li class="lesson-item">
         <span class="badge">champion_promotion</span>
-        <strong>learn-007</strong>: Completed wf-el-veneno-en-tu-sart-n-1-myaee54v (El Veneno en Tu Sartén (1998 — Teflón / C8)) via 6-stage AI Software Factory with 1 review loop(s) and independent Blood + HyperFrames verification.
+        <strong>learn-008</strong>: Completed wf-el-veneno-en-tu-sart-n-1-myaeq77m (El Veneno en Tu Sartén (1998 — Teflón / C8)) via 6-stage AI Software Factory with 1 review loop(s) and independent Blood + HyperFrames verification.
       </li>
 
       <li class="lesson-item">
         <span class="badge">review_feedback</span>
-        <strong>learn-006</strong>: Review loop on wf-el-veneno-en-tu-sart-n-1-myaee54v: Re-verify stopword-free #FFD400 keywords and re-confirm Blood spec score in attempt #2.
+        <strong>learn-007</strong>: Review loop on wf-el-veneno-en-tu-sart-n-1-myaeq77m: Re-verify stopword-free #FFD400 keywords and re-confirm Blood spec score in attempt #2.
+      </li>
+
+      <li class="lesson-item">
+        <span class="badge">review_feedback</span>
+        <strong>learn-006</strong>: Verified 1080x1920@30fps H.264 render (&lt;50MB), -14 LUFS loudness with &lt;=-1.0 dBTP headroom, and complete 30-clip HyperFrames export.
       </li>
 
       <li class="lesson-item">
@@ -285,7 +304,7 @@
           </thead>
           <tbody>
       <tr>
-        <td><code>factory_wf-el-veneno-en-tu-sart-n-1-myaee54v_a2</code></td>
+        <td><code>factory_wf-el-veneno-en-tu-sart-n-1-myaeq77m_a2</code></td>
         <td>noir-factory-v1.3</td>
         <td>0.977</td>
         <td>0.960</td>
@@ -293,11 +312,11 @@
       </tr>
 
       <tr>
-        <td><code>factory_wf-el-veneno-en-tu-sart-n-1-myaee54v_a1</code></td>
+        <td><code>factory_wf-el-veneno-en-tu-sart-n-1-myaeq77m_a1</code></td>
         <td>noir-factory-v1.3</td>
         <td>0.977</td>
         <td>0.960</td>
-        <td><span class="badge ">archived</span></td>
+        <td><span class="badge pass">champion</span></td>
       </tr>
 
       <tr>
@@ -313,7 +332,7 @@
         <td>noir-pipeline-v1.1</td>
         <td>0.890</td>
         <td>0.910</td>
-        <td><span class="badge pass">champion</span></td>
+        <td><span class="badge ">archived</span></td>
       </tr>
 
       <tr>

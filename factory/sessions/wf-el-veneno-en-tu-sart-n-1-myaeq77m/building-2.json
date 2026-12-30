@@ -1,0 +1,25 @@
+{
+  "sessionId": "building-2-myaeqf6k",
+  "workItemId": "wf-el-veneno-en-tu-sart-n-1-myaeq77m",
+  "attempt": 2,
+  "startedAt": "2026-12-30T17:26:58.652Z",
+  "finishedAt": "2026-12-30T17:26:58.731Z",
+  "addressedFeedback": [
+    "[review-policy] First-pass independent review detected subtitle contrast/pacing refinement opportunity."
+  ],
+  "commands": [
+    "noir-engine validate-spec /home/aroukig/.gemini/antigravity/scratch/noir-shorts-factory/factory/sessions/wf-el-veneno-en-tu-sart-n-1-myaeq77m/storyboard_attempt_2.json",
+    "hyperframes build --out /home/aroukig/.gemini/antigravity/scratch/noir-shorts-factory/factory/sessions/wf-el-veneno-en-tu-sart-n-1-myaeq77m/hyperframes.json"
+  ],
+  "toolCalls": [
+    "FirecrawlResearchAdapter",
+    "BloodCoreBridge",
+    "HyperFramesBuilder"
+  ],
+  "artifactsProduced": [
+    "/home/aroukig/.gemini/antigravity/scratch/noir-shorts-factory/factory/sessions/wf-el-veneno-en-tu-sart-n-1-myaeq77m/storyboard_attempt_2.json",
+    "/home/aroukig/.gemini/antigravity/scratch/noir-shorts-factory/factory/sessions/wf-el-veneno-en-tu-sart-n-1-myaeq77m/hyperframes.json"
+  ],
+  "checksPassed": true,
+  "summary": "Build attempt #2 remediated 1 review finding(s); Blood valid=true (blood)."
+}

@@ -1,6 +1,6 @@
 {
   "factoryName": "noir-shorts-factory",
-  "updatedAt": "2026-12-30T17:17:28.196Z",
+  "updatedAt": "2026-12-30T17:27:21.324Z",
   "entries": [
     {
       "id": "learn-001",
@@ -12,7 +12,7 @@
       ],
       "lesson": "Always anchor Teflon/C8 and canonical shorts to registry/sample_teflon_c8.json so Blood, Bun, HyperFrames, and FFmpeg share identical timing and subtitles.",
       "sourceWorkItemId": null,
-      "createdAt": "2026-12-30T17:17:25.764Z"
+      "createdAt": "2026-12-30T17:26:48.328Z"
     },
     {
       "id": "learn-002",
@@ -24,7 +24,7 @@
       ],
       "lesson": "I2V motion prompts must declare exactly one subject action and one camera move (slow push-in, slow zoom out, static camera, slow pan) to pass engine/styles.blood.",
       "sourceWorkItemId": null,
-      "createdAt": "2026-12-30T17:17:25.764Z"
+      "createdAt": "2026-12-30T17:26:48.328Z"
     },
     {
       "id": "learn-003",
@@ -37,7 +37,7 @@
       ],
       "lesson": "Use subtle luma-only 16mm film grain (sigma ~7) and libx264 -crf 24 -maxrate 3500k -bufsize 7000k to keep 90s 1080x1920 shorts under 50 MB without obscuring the soft radial vignette.",
       "sourceWorkItemId": null,
-      "createdAt": "2026-12-30T17:17:25.764Z"
+      "createdAt": "2026-12-30T17:26:48.328Z"
     },
     {
       "id": "learn-004",
@@ -49,7 +49,7 @@
       ],
       "lesson": "Filter Spanish stopwords (que, a, y, de, no, la, el, en) when selecting #FFD400 highlight keywords and ensure zero subtitle gaps during active Block 5 speech.",
       "sourceWorkItemId": null,
-      "createdAt": "2026-12-30T17:17:25.764Z"
+      "createdAt": "2026-12-30T17:26:48.328Z"
     },
     {
       "id": "learn-005",
@@ -61,31 +61,42 @@
       ],
       "lesson": "Apply >120Hz high-pass filter and vintage radio compression exclusively to the Narrator voice bus while keeping Naive and Skeptic clean Modern 2D voices at -14 LUFS.",
       "sourceWorkItemId": null,
-      "createdAt": "2026-12-30T17:17:25.764Z"
+      "createdAt": "2026-12-30T17:26:48.328Z"
     },
     {
       "id": "learn-006",
+      "category": "review_feedback",
+      "tags": [
+        "media-harness",
+        "short"
+      ],
+      "lesson": "Verified 1080x1920@30fps H.264 render (<50MB), -14 LUFS loudness with <=-1.0 dBTP headroom, and complete 30-clip HyperFrames export.",
+      "sourceWorkItemId": "wf-el-veneno-en-tu-sart-n-1-myaeq77m",
+      "createdAt": "2026-12-30T17:26:58.386Z"
+    },
+    {
+      "id": "learn-007",
       "category": "review_feedback",
       "tags": [
         "review-loop",
         "short",
         "review-policy"
       ],
-      "lesson": "Review loop on wf-el-veneno-en-tu-sart-n-1-myaee54v: Re-verify stopword-free #FFD400 keywords and re-confirm Blood spec score in attempt #2.",
-      "sourceWorkItemId": "wf-el-veneno-en-tu-sart-n-1-myaee54v",
-      "createdAt": "2026-12-30T17:17:26.342Z"
+      "lesson": "Review loop on wf-el-veneno-en-tu-sart-n-1-myaeq77m: Re-verify stopword-free #FFD400 keywords and re-confirm Blood spec score in attempt #2.",
+      "sourceWorkItemId": "wf-el-veneno-en-tu-sart-n-1-myaeq77m",
+      "createdAt": "2026-12-30T17:26:58.609Z"
     },
     {
-      "id": "learn-007",
+      "id": "learn-008",
       "category": "champion_promotion",
       "tags": [
         "done",
         "short",
         "github"
       ],
-      "lesson": "Completed wf-el-veneno-en-tu-sart-n-1-myaee54v (El Veneno en Tu Sartén (1998 — Teflón / C8)) via 6-stage AI Software Factory with 1 review loop(s) and independent Blood + HyperFrames verification.",
-      "sourceWorkItemId": "wf-el-veneno-en-tu-sart-n-1-myaee54v",
-      "createdAt": "2026-12-30T17:17:28.196Z"
+      "lesson": "Completed wf-el-veneno-en-tu-sart-n-1-myaeq77m (El Veneno en Tu Sartén (1998 — Teflón / C8)) via 6-stage AI Software Factory with 1 review loop(s) and independent Blood + HyperFrames verification.",
+      "sourceWorkItemId": "wf-el-veneno-en-tu-sart-n-1-myaeq77m",
+      "createdAt": "2026-12-30T17:27:21.324Z"
     }
   ]
 }

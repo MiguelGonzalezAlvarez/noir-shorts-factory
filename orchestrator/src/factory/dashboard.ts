@@ -184,6 +184,20 @@ export function renderFactoryDashboardHtml(engine: AiSoftwareFactoryEngine): str
         grid-template-columns: repeat(6, minmax(170px, 1fr));
         gap: 12px;
         margin-bottom: 28px;
+        overflow-x: auto;
+      }
+      @media (max-width: 1080px) {
+        .kanban {
+          grid-template-columns: repeat(2, minmax(220px, 1fr));
+        }
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+        .top-bar {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+        }
       }
       .kanban-col {
         background: var(--panel);

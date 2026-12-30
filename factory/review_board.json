@@ -1,32 +1,32 @@
 {
   "factoryName": "noir-shorts-factory",
-  "updatedAt": "2026-12-30T17:17:28.196Z",
+  "updatedAt": "2026-12-30T17:27:21.323Z",
   "cards": [
     {
-      "cardId": "rc-wf-el-veneno-en-tu-sart-n-1-myaee54v-1",
-      "workItemId": "wf-el-veneno-en-tu-sart-n-1-myaee54v",
+      "cardId": "rc-wf-el-veneno-en-tu-sart-n-1-myaeq77m-1",
+      "workItemId": "wf-el-veneno-en-tu-sart-n-1-myaeq77m",
       "workItemTitle": "El Veneno en Tu Sartén (1998 — Teflón / C8)",
-      "reviewSessionId": "review-1-myaee565",
-      "buildingSessionId": "building-1-myaee55r",
+      "reviewSessionId": "review-1-myaeq78j",
+      "buildingSessionId": "building-1-myaeq789",
       "attempt": 1,
       "verdict": "changes_requested",
       "evidenceChecksPassed": false,
       "findingsCount": 1,
-      "summary": "Independent review review-1-myaee565 requested changes (1 finding(s)) -> looping back to building.",
-      "createdAt": "2026-12-30T17:17:26.341Z"
+      "summary": "Independent review review-1-myaeq78j requested changes (1 finding(s)) -> looping back to building.",
+      "createdAt": "2026-12-30T17:26:58.609Z"
     },
     {
-      "cardId": "rc-wf-el-veneno-en-tu-sart-n-1-myaee54v-2",
-      "workItemId": "wf-el-veneno-en-tu-sart-n-1-myaee54v",
+      "cardId": "rc-wf-el-veneno-en-tu-sart-n-1-myaeq77m-2",
+      "workItemId": "wf-el-veneno-en-tu-sart-n-1-myaeq77m",
       "workItemTitle": "El Veneno en Tu Sartén (1998 — Teflón / C8)",
-      "reviewSessionId": "review-2-myaee5lr",
-      "buildingSessionId": "building-2-myaee5lf",
+      "reviewSessionId": "review-2-myaeqf8r",
+      "buildingSessionId": "building-2-myaeqf6k",
       "attempt": 2,
       "verdict": "approved",
       "evidenceChecksPassed": true,
       "findingsCount": 0,
-      "summary": "Independent review review-2-myaee5lr APPROVED build building-2-myaee5lf (Blood=blood, AUC=0.977).",
-      "createdAt": "2026-12-30T17:17:28.195Z"
+      "summary": "Independent review review-2-myaeqf8r APPROVED build building-2-myaeqf6k (Blood=blood, AUC=0.977).",
+      "createdAt": "2026-12-30T17:27:21.322Z"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "id": "wf-el-veneno-en-tu-sart-n-1-myaee54v",
+  "id": "wf-el-veneno-en-tu-sart-n-1-myaeq77m",
   "title": "El Veneno en Tu Sartén (1998 — Teflón / C8)",
   "topic": "Teflon C8 1998 Parkersburg DuPont",
   "description": "Dark-history short production request: Teflon C8 1998 Parkersburg DuPont",
@@ -7,8 +7,8 @@
   "intakeSource": "github",
   "externalRef": null,
   "stage": "done",
-  "createdAt": "2026-12-30T17:17:25.758Z",
-  "updatedAt": "2026-12-30T17:17:28.198Z",
+  "createdAt": "2026-12-30T17:26:48.321Z",
+  "updatedAt": "2026-12-30T17:27:21.327Z",
   "approvals": {
     "autoApprove": true,
     "triageApproved": false,
@@ -30,26 +30,29 @@
   ],
   "lessonsRecorded": [
     "learn-006",
-    "learn-007"
+    "learn-007",
+    "learn-008"
   ],
   "buildingSessionIds": [
-    "building-1-myaee55r",
-    "building-2-myaee5lf"
+    "building-1-myaeq789",
+    "building-2-myaeqf6k"
   ],
   "reviewSessionIds": [
-    "review-1-myaee565",
-    "review-2-myaee5lr"
+    "review-1-myaeq78j",
+    "review-2-myaeqf8r"
   ],
   "reviewLoops": 1,
   "evidenceChecksPassed": true,
   "artifacts": {
-    "storyboardPath": "/home/aroukig/.gemini/antigravity/scratch/noir-shorts-factory/factory/sessions/wf-el-veneno-en-tu-sart-n-1-myaee54v/storyboard_attempt_2.json",
-    "hyperFramesManifestPath": "/home/aroukig/.gemini/antigravity/scratch/noir-shorts-factory/factory/sessions/wf-el-veneno-en-tu-sart-n-1-myaee54v/hyperframes.json",
-    "registryRunId": "factory_wf-el-veneno-en-tu-sart-n-1-myaee54v_a2"
+    "storyboardPath": "/home/aroukig/.gemini/antigravity/scratch/noir-shorts-factory/factory/sessions/wf-el-veneno-en-tu-sart-n-1-myaeq77m/storyboard_attempt_2.json",
+    "hyperFramesManifestPath": "/home/aroukig/.gemini/antigravity/scratch/noir-shorts-factory/factory/sessions/wf-el-veneno-en-tu-sart-n-1-myaeq77m/hyperframes.json",
+    "mediaVideoPath": "/home/aroukig/.gemini/antigravity/scratch/noir-shorts-factory/output/teflon_c8_short.mp4",
+    "mediaEvidencePath": "/home/aroukig/.gemini/antigravity/scratch/noir-shorts-factory/factory/sessions/wf-el-veneno-en-tu-sart-n-1-myaeq77m/media_evidence_2.json",
+    "registryRunId": "factory_wf-el-veneno-en-tu-sart-n-1-myaeq77m_a2"
   },
   "contextTrail": [
     {
-      "timestamp": "2026-12-30T17:17:25.758Z",
+      "timestamp": "2026-12-30T17:26:48.321Z",
       "stage": "intake",
       "actor": "intake:github",
       "summary": "Work item ingested from github: \"El Veneno en Tu Sartén (1998 — Teflón / C8)\"",
@@ -59,7 +62,7 @@
       }
     },
     {
-      "timestamp": "2026-12-30T17:17:25.769Z",
+      "timestamp": "2026-12-30T17:26:48.331Z",
       "stage": "triage",
       "actor": "agent:triage",
       "summary": "Researched topic via Firecrawl (offline, 2 sources) and injected 4 factory lessons.",
@@ -76,64 +79,65 @@
       }
     },
     {
-      "timestamp": "2026-12-30T17:17:25.789Z",
+      "timestamp": "2026-12-30T17:26:48.343Z",
       "stage": "planning",
       "actor": "agent:planner",
       "summary": "Compiled 5-block storyboard plan (30 shots, 90s, 249 words) with 4 acceptance criteria.",
       "data": {
         "storyboardId": "teflon-c8-1998",
-        "storyboardPath": "/home/aroukig/.gemini/antigravity/scratch/noir-shorts-factory/factory/sessions/wf-el-veneno-en-tu-sart-n-1-myaee54v/plan_storyboard.json",
+        "storyboardPath": "/home/aroukig/.gemini/antigravity/scratch/noir-shorts-factory/factory/sessions/wf-el-veneno-en-tu-sart-n-1-myaeq77m/plan_storyboard.json",
         "shotCount": 30
       }
     },
     {
-      "timestamp": "2026-12-30T17:17:25.791Z",
+      "timestamp": "2026-12-30T17:26:48.345Z",
       "stage": "building",
       "actor": "agent:orchestrator",
       "summary": "Plan approved; entering Building stage."
     },
     {
-      "timestamp": "2026-12-30T17:17:25.808Z",
+      "timestamp": "2026-12-30T17:26:48.359Z",
       "stage": "review",
-      "actor": "session:building-1-myaee55r",
-      "summary": "Building session building-1-myaee55r completed; handing off to independent Review session review-1-myaee565.",
+      "actor": "session:building-1-myaeq789",
+      "summary": "Building session building-1-myaeq789 completed; handing off to independent Review session review-1-myaeq78j.",
       "data": {
-        "buildingSessionId": "building-1-myaee55r",
-        "reviewSessionId": "review-1-myaee565",
+        "buildingSessionId": "building-1-myaeq789",
+        "reviewSessionId": "review-1-myaeq78j",
         "attempt": 1
       }
     },
     {
-      "timestamp": "2026-12-30T17:17:26.355Z",
+      "timestamp": "2026-12-30T17:26:58.648Z",
       "stage": "building",
-      "actor": "session:review-1-myaee565",
+      "actor": "session:review-1-myaeq78j",
       "summary": "Independent review requested changes (1 finding(s)); looping review -> building (loop #1).",
       "data": {
-        "reviewSessionId": "review-1-myaee565",
+        "reviewSessionId": "review-1-myaeq78j",
         "findingsCount": 1
       }
     },
     {
-      "timestamp": "2026-12-30T17:17:26.444Z",
+      "timestamp": "2026-12-30T17:26:58.733Z",
       "stage": "review",
-      "actor": "session:building-2-myaee5lf",
-      "summary": "Building session building-2-myaee5lf completed; handing off to independent Review session review-2-myaee5lr.",
+      "actor": "session:building-2-myaeqf6k",
+      "summary": "Building session building-2-myaeqf6k completed; handing off to independent Review session review-2-myaeqf8r.",
       "data": {
-        "buildingSessionId": "building-2-myaee5lf",
-        "reviewSessionId": "review-2-myaee5lr",
+        "buildingSessionId": "building-2-myaeqf6k",
+        "reviewSessionId": "review-2-myaeqf8r",
         "attempt": 2
       }
     },
     {
-      "timestamp": "2026-12-30T17:17:28.198Z",
+      "timestamp": "2026-12-30T17:27:21.327Z",
       "stage": "done",
       "actor": "agent:factory-engine",
-      "summary": "Independent review passed & 2 lesson(s) recorded; item moved to Done.",
+      "summary": "Independent review passed & 3 lesson(s) recorded; item moved to Done.",
       "data": {
         "reviewLoops": 1,
         "lessonsRecorded": [
           "learn-006",
-          "learn-007"
+          "learn-007",
+          "learn-008"
         ]
       }
     }

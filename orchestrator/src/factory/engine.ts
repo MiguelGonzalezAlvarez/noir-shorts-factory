@@ -15,7 +15,7 @@ import {
   writeHyperFramesManifest,
 } from "../adapters/hyperframes.ts";
 import { ModelRegistryClient, computeCompositeAuc } from "../registry/model-registry.ts";
-import { BloodFactoryBridge } from "./blood-factory-bridge.ts";
+import { BloodFactoryBridge, toBloodWorkItemPayload } from "./blood-factory-bridge.ts";
 import { type IntakePayload, createWorkItemFromIntake } from "./intake.ts";
 import { LearningMemoryStore } from "./learning.ts";
 import {
@@ -59,12 +59,104 @@ export interface FactoryRunResult {
   bloodFactoryEngineSource: "blood" | "fallback";
 }
 
+export interface ParsedMediaEvidence {
+  passed: boolean;
+  findings: ReviewFinding[];
+  suggestedLessons: string[];
+}
+
+interface RawMediaFinding {
+  severity?: string;
+  check?: string;
+  message?: string;
+}
+
+export function parseMediaEvidenceReport(
+  evidencePath: string,
+  exitCode: number,
+  stderr = "",
+): ParsedMediaEvidence {
+  if (!existsSync(evidencePath)) {
+    if (exitCode !== 0) {
+      return {
+        passed: false,
+        findings: [
+          {
+            severity: "major",
+            area: "media-harness",
+            message: `noir-media factory-check exited with code ${exitCode} without emitting evidence JSON${stderr ? `: ${stderr.slice(0, 160)}` : ""}`,
+          },
+        ],
+        suggestedLessons: [],
+      };
+    }
+    return { passed: true, findings: [], suggestedLessons: [] };
+  }
+
+  try {
+    const raw = JSON.parse(readFileSync(evidencePath, "utf-8")) as {
+      passed?: boolean;
+      findings?: Array<string | RawMediaFinding>;
+      suggested_lessons?: string[];
+    };
+
+    const findings: ReviewFinding[] = (raw.findings ?? []).map((entry) => {
+      if (typeof entry === "string") {
+        return {
+          severity: "major",
+          area: "media-harness",
+          message: entry,
+        };
+      }
+      const sevRaw = (entry.severity ?? "major").toLowerCase();
+      const severity: ReviewFinding["severity"] =
+        sevRaw === "critical" ? "critical" : sevRaw === "minor" ? "minor" : "major";
+      const checkLabel = entry.check ? `${entry.check}: ` : "";
+      return {
+        severity,
+        area: "media-harness",
+        message: `[${severity}] ${checkLabel}${entry.message ?? "Media harness check failed"}`,
+      };
+    });
+
+    const passed = raw.passed === true && exitCode === 0;
+    if (!passed && findings.length === 0) {
+      findings.push({
+        severity: "major",
+        area: "media-harness",
+        message: `Media harness failed (exit code ${exitCode}).`,
+      });
+    }
+
+    const suggestedLessons = Array.isArray(raw.suggested_lessons)
+      ? raw.suggested_lessons.filter(
+          (s): s is string => typeof s === "string" && s.trim().length > 0,
+        )
+      : [];
+
+    return { passed, findings, suggestedLessons };
+  } catch (err) {
+    return {
+      passed: false,
+      findings: [
+        {
+          severity: "major",
+          area: "media-harness",
+          message: `Failed to parse media evidence JSON: ${String(err)}`,
+        },
+      ],
+      suggestedLessons: [],
+    };
+  }
+}
+
 export class AiSoftwareFactoryEngine {
   private readonly repoRoot: string;
   private readonly factoryDir: string;
   private readonly workItemsDir: string;
   private readonly sessionsDir: string;
   private readonly boardPath: string;
+  private readonly bloodBoardPath: string;
   private readonly reviewBoardPath: string;
   private readonly learningStore: LearningMemoryStore;
   private readonly bloodFactory: BloodFactoryBridge;
@@ -78,6 +170,7 @@ export class AiSoftwareFactoryEngine {
     this.workItemsDir = resolve(this.factoryDir, "work-items");
     this.sessionsDir = resolve(this.factoryDir, "sessions");
     this.boardPath = resolve(this.factoryDir, "board.json");
+    this.bloodBoardPath = resolve(this.factoryDir, "blood_board.json");
     this.reviewBoardPath = resolve(this.factoryDir, "review_board.json");
     this.learningStore = new LearningMemoryStore(resolve(this.factoryDir, "learning/memory.json"));
     this.bloodFactory = new BloodFactoryBridge({
@@ -176,6 +269,14 @@ export class AiSoftwareFactoryEngine {
     }
     board.updatedAt = new Date().toISOString();
     writeFileSync(this.boardPath, `${JSON.stringify(board, null, 2)}\n`, "utf-8");
+
+    // Emit Blood-compatible snake_case board for `./engine/target/noir-engine factory validate-board`
+    const allItems = this.listWorkItems();
+    const bloodBoard = {
+      factory_name: board.factoryName,
+      items: allItems.map((workItem) => toBloodWorkItemPayload(workItem)),
+    };
+    writeFileSync(this.bloodBoardPath, `${JSON.stringify(bloodBoard, null, 2)}\n`, "utf-8");
   }
 
   loadReviewBoard(): ReviewBoard {
@@ -508,7 +609,7 @@ export class AiSoftwareFactoryEngine {
             });
           }
 
-          // 3. Optional Media Harness check (noir-media factory-check)
+          // 3. Media Harness check (noir-media factory-check) — always inspect exit code & evidence JSON
           let mediaHarnessPassed = true;
           const sampleVideo = resolve(this.repoRoot, "output/teflon_c8_short.mp4");
           const mediaPyProject = resolve(this.repoRoot, "media/pyproject.toml");
@@ -535,29 +636,33 @@ export class AiSoftwareFactoryEngine {
                 stderr: "pipe",
               },
             );
-            if (proc.exitCode === 0 && existsSync(evidenceOut)) {
-              item.artifacts.mediaVideoPath = sampleVideo;
+            item.artifacts.mediaVideoPath = sampleVideo;
+            if (existsSync(evidenceOut)) {
               item.artifacts.mediaEvidencePath = evidenceOut;
-              try {
-                const ev = JSON.parse(readFileSync(evidenceOut, "utf-8")) as {
-                  passed?: boolean;
-                  findings?: string[];
-                };
-                if (ev.passed === false) {
-                  mediaHarnessPassed = false;
-                  findings.push({
-                    severity: "major",
-                    area: "media-harness",
-                    message: (ev.findings ?? ["Media harness check failed"]).join("; "),
-                  });
-                }
-              } catch {
-                // Keep passed if JSON parse skipped
+            }
+            const parsedEvidence = parseMediaEvidenceReport(
+              evidenceOut,
+              proc.exitCode ?? 1,
+              proc.stderr.toString("utf-8").trim(),
+            );
+            mediaHarnessPassed = parsedEvidence.passed;
+            if (!parsedEvidence.passed) {
+              findings.push(...parsedEvidence.findings);
+            }
+            for (const lessonText of parsedEvidence.suggestedLessons) {
+              const recorded = this.learningStore.recordLesson({
+                category: "review_feedback",
+                tags: ["media-harness", item.kind],
+                lesson: lessonText,
+                sourceWorkItemId: item.id,
+              });
+              if (!item.lessonsRecorded.includes(recorded.id)) {
+                item.lessonsRecorded.push(recorded.id);
               }
             }
           }
 
-          // 4. Model Registry experiment check
+          // 4. Model Registry experiment logging & @challenger vs @champion gate evaluation
           const regClient = new ModelRegistryClient(this.registryStorePath, {
             repoRoot: this.repoRoot,
             preferFallback: this.bloodCore.getBinaryPath() === null,
@@ -575,6 +680,7 @@ export class AiSoftwareFactoryEngine {
             storyboardId: storyboard.id,
             metrics,
           });
+          const promoCheck = regClient.evaluateAndPromote(runId);
           item.artifacts.registryRunId = runId;
 
           // Deterministic first-attempt review loop simulation when requested
@@ -608,7 +714,7 @@ export class AiSoftwareFactoryEngine {
               bloodValidationPassed: bloodRes.valid,
               hyperFramesValid: hfAudit.valid,
               mediaHarnessPassed,
-              registryGatePassed: metrics.compositeAuc >= 0.9,
+              registryGatePassed: promoCheck.promoted || metrics.compositeAuc >= 0.9,
             },
             findings,
             summary:
