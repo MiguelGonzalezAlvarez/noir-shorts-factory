@@ -1,6 +1,6 @@
-import { readFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { BloodCoreBridge } from "./adapters/blood-bridge.ts";
+import { BloodCoreBridge, loadBloodStoryboard } from "./adapters/blood-bridge.ts";
 import { FirecrawlResearchAdapter } from "./adapters/firecrawl.ts";
 import {
   auditHyperFramesTemplate,
@@ -9,7 +9,7 @@ import {
 } from "./adapters/hyperframes.ts";
 import { runPipeline } from "./pipeline/runner.ts";
 import { ModelRegistryClient } from "./registry/model-registry.ts";
-import { StoryboardSchema } from "./schemas/storyboard.ts";
+import { type Storyboard, StoryboardSchema } from "./schemas/storyboard.ts";
 
 function getArg(args: string[], flag: string): string | undefined {
   const idx = args.indexOf(flag);
@@ -19,6 +19,15 @@ function getArg(args: string[], flag: string): string | undefined {
 
 function hasFlag(args: string[], flag: string): boolean {
   return args.includes(flag);
+}
+
+function parseStoryboardFile(absPath: string): Storyboard {
+  const raw: unknown = JSON.parse(readFileSync(absPath, "utf-8"));
+  const camelParsed = StoryboardSchema.safeParse(raw);
+  if (camelParsed.success) {
+    return camelParsed.data;
+  }
+  return loadBloodStoryboard(absPath);
 }
 
 async function main(): Promise<void> {
@@ -32,13 +41,26 @@ async function main(): Promise<void> {
       const offline = hasFlag(args, "--offline");
       const autoPromote = hasFlag(args, "--promote");
       const invokeMediaPipeline = hasFlag(args, "--render") || hasFlag(args, "--invoke-media");
-      const outDir = getArg(args, "--out");
-      const registryStore = getArg(args, "--store");
+      const outDirArg = getArg(args, "--out");
+      const outDir = outDirArg ? resolve(repoRoot, outDirArg) : undefined;
+      const registryStoreArg = getArg(args, "--store");
+
+      let registryStorePath = registryStoreArg ? resolve(repoRoot, registryStoreArg) : undefined;
+      if (outDir && !autoPromote && !registryStorePath) {
+        mkdirSync(outDir, { recursive: true });
+        const isolatedStore = resolve(outDir, "model_registry.json");
+        const repoStore = resolve(repoRoot, "registry/model_registry.json");
+        if (existsSync(repoStore) && !existsSync(isolatedStore)) {
+          copyFileSync(repoStore, isolatedStore);
+        }
+        registryStorePath = isolatedStore;
+      }
+
       const report = await runPipeline({
         topic,
         repoRoot,
-        outDir: outDir ? resolve(repoRoot, outDir) : undefined,
-        registryStorePath: registryStore ? resolve(repoRoot, registryStore) : undefined,
+        outDir,
+        registryStorePath,
         offline,
         autoPromote,
         invokeMediaPipeline,
@@ -81,8 +103,7 @@ async function main(): Promise<void> {
         process.exit(1);
       }
       const absPath = resolve(repoRoot, storyboardPath);
-      const raw: unknown = JSON.parse(readFileSync(absPath, "utf-8"));
-      const storyboard = StoryboardSchema.parse(raw);
+      const storyboard = parseStoryboardFile(absPath);
       const bridge = new BloodCoreBridge({ repoRoot });
       const result = await bridge.validateStoryboard(storyboard, absPath);
       console.log(JSON.stringify(result, null, 2));
@@ -96,8 +117,7 @@ async function main(): Promise<void> {
       const templateDir = resolve(repoRoot, getArg(args, "--dir") ?? "templates/hyperframes");
       const storyboardPath = getArg(args, "--storyboard");
       if (storyboardPath) {
-        const raw: unknown = JSON.parse(readFileSync(resolve(repoRoot, storyboardPath), "utf-8"));
-        const storyboard = StoryboardSchema.parse(raw);
+        const storyboard = parseStoryboardFile(resolve(repoRoot, storyboardPath));
         const manifest = buildHyperFramesManifest(storyboard);
         writeHyperFramesManifest(manifest, templateDir);
       }
@@ -116,13 +136,12 @@ async function main(): Promise<void> {
         getArg(args, "--store") ?? "registry/model_registry.json",
       );
       const client = new ModelRegistryClient(storePath, { repoRoot });
+      const runId = getArg(args, "--run-id") ?? getArg(args, "--run");
       if (sub === "status") {
         console.log(JSON.stringify(client.load(), null, 2));
       } else if (sub === "promote") {
-        const runId = getArg(args, "--run");
         console.log(JSON.stringify(client.evaluateAndPromote(runId), null, 2));
       } else if (sub === "rollback") {
-        const runId = getArg(args, "--run");
         console.log(JSON.stringify(client.rollbackChampion(runId), null, 2));
       } else {
         console.error(`Unknown registry subcommand: ${sub}`);
@@ -141,7 +160,7 @@ async function main(): Promise<void> {
           '  bun run pipeline research --topic "Radium Girls 1922"',
           "  bun run pipeline validate --storyboard registry/sample_teflon_c8.json",
           "  bun run pipeline hyperframes [--storyboard path.json]",
-          "  bun run pipeline registry <status|promote|rollback> [--store registry/model_registry.json]",
+          "  bun run pipeline registry <status|promote|rollback> [--run-id run_10] [--store registry/model_registry.json]",
         ].join("\n"),
       );
     }
