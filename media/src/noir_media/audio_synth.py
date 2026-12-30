@@ -99,12 +99,19 @@ def _synth_voice_utterance(
     return out.astype(np.float32)
 
 
-def synthesize_voice_track(storyboard: StoryboardSpec, sr: int = SAMPLE_RATE) -> np.ndarray:
-    """Synthesize full stereo voice track aligned to every shot in the storyboard."""
+def synthesize_voice_track(
+    storyboard: StoryboardSpec,
+    sr: int = SAMPLE_RATE,
+    *,
+    roles: set[VoiceRole] | None = None,
+) -> np.ndarray:
+    """Synthesize stereo voice track aligned to shots matching `roles` (all roles if None)."""
     total_samples = int(np.ceil(storyboard.total_duration * sr))
     mono = np.zeros(total_samples, dtype=np.float32)
 
     for shot in storyboard.shots:
+        if roles is not None and shot.speaker not in roles:
+            continue
         start_idx = int(shot.start * sr)
         end_idx = min(total_samples, int(shot.end * sr))
         dur = max(0.1, (end_idx - start_idx) / sr)
@@ -118,8 +125,9 @@ def synthesize_voice_track(storyboard: StoryboardSpec, sr: int = SAMPLE_RATE) ->
         length = min(len(utt), total_samples - start_idx)
         mono[start_idx : start_idx + length] += utt[:length]
 
-    peak = float(np.max(np.abs(mono))) or 1.0
-    mono = (mono / peak) * 0.72
+    peak = float(np.max(np.abs(mono)))
+    if peak > 0.0:
+        mono = (mono / peak) * 0.72
     return np.stack([mono, mono], axis=1)
 
 
@@ -256,36 +264,53 @@ def render_master_audio(
     bgm_relative_db: float = BGM_RELATIVE_DB,
     target_lufs: float = TARGET_LUFS,
 ) -> Path:
-    """Synthesize Voice + BGM (-24 dB) + SFX, master voice (>120Hz HPF), and mix to WAV."""
+    """Synthesize per-role Voice buses + BGM (-24 dB) + SFX, mastering Narrator with >120Hz HPF & vintage EQ."""
     out = Path(output_wav)
     out.parent.mkdir(parents=True, exist_ok=True)
 
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = Path(tmpdir)
-        raw_voice = tmp / "voice_raw.wav"
-        master_voice = tmp / "voice_master.wav"
+        narrator_raw = tmp / "narrator_raw.wav"
+        narrator_master = tmp / "narrator_master.wav"
+        dialogue_raw = tmp / "dialogue_raw.wav"
+        dialogue_master = tmp / "dialogue_master.wav"
         bgm_wav = tmp / "bgm.wav"
         sfx_wav = tmp / "sfx.wav"
 
-        _write_stereo_wav(raw_voice, synthesize_voice_track(storyboard))
+        _write_stereo_wav(narrator_raw, synthesize_voice_track(storyboard, roles={"narrator"}))
+        _write_stereo_wav(
+            dialogue_raw,
+            synthesize_voice_track(storyboard, roles={"naive", "skeptic"}),
+        )
         _write_stereo_wav(bgm_wav, synthesize_noir_bgm(storyboard.total_duration))
         _write_stereo_wav(sfx_wav, synthesize_sfx_track(storyboard))
 
-        # Apply mandatory >120Hz HPF, vintage narrator EQ/compression, and -14 LUFS mastering
+        # Narrator bus: mandatory >120Hz HPF (125Hz) + vintage radio EQ/compression + -14 LUFS
         clean_and_master_voice(
-            raw_voice,
-            master_voice,
+            narrator_raw,
+            narrator_master,
+            hpf_hz=125.0,
             target_lufs=target_lufs,
             vintage_narrator_eq=True,
-            use_deepfilternet=False,  # clean procedural voice; FFmpeg chain applies HPF + vintage EQ
+            use_deepfilternet=False,
+        )
+        # Modern 2D Dialogue bus (Naive & Skeptic): clean voice without vintage radio EQ
+        clean_and_master_voice(
+            dialogue_raw,
+            dialogue_master,
+            hpf_hz=80.0,
+            target_lufs=target_lufs,
+            vintage_narrator_eq=False,
+            use_deepfilternet=False,
         )
 
-        # Mix mastered voice + BGM at -24 dB + SFX at -10 dB via FFmpeg
+        # Mix Narrator + Modern Dialogue + BGM (-24 dB) + SFX (-10 dB) via FFmpeg
         filter_complex = (
-            f"[0:a]volume=0dB[v];"
-            f"[1:a]volume={bgm_relative_db:.1f}dB[b];"
-            f"[2:a]volume=-10dB[s];"
-            f"[v][b][s]amix=inputs=3:duration=first:normalize=0,"
+            f"[0:a]volume=0dB[vn];"
+            f"[1:a]volume=0dB[vd];"
+            f"[2:a]volume={bgm_relative_db:.1f}dB[b];"
+            f"[3:a]volume=-10dB[s];"
+            f"[vn][vd][b][s]amix=inputs=4:duration=first:normalize=0,"
             f"alimiter=limit=0.95[out]"
         )
         subprocess.run(
@@ -293,7 +318,9 @@ def render_master_audio(
                 "ffmpeg",
                 "-y",
                 "-i",
-                str(master_voice),
+                str(narrator_master),
+                "-i",
+                str(dialogue_master),
                 "-i",
                 str(bgm_wav),
                 "-i",

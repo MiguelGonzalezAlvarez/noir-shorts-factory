@@ -17,9 +17,10 @@ from noir_media.models import AdapterResult, SubtitleCue, TranscriptSegment, Wor
 # Words that should not be highlighted as the primary #FFD400 keyword unless no better option exists
 _STOPWORDS = {
     "el", "la", "los", "las", "un", "una", "unos", "unas", "de", "del", "en", "y", "o",
-    "a", "al", "que", "con", "por", "para", "su", "sus", "se", "es", "son", "fue", "era",
-    "lo", "le", "les", "me", "te", "nos", "pero", "si", "no", "ya", "más", "como", "esta",
-    "este", "eso", "esa", "todo", "toda", "the", "an", "of", "in", "to", "and", "or",
+    "a", "al", "que", "qué", "con", "por", "para", "su", "sus", "se", "es", "son", "fue", "era",
+    "lo", "le", "les", "me", "te", "nos", "mi", "mis", "tu", "tus", "pero", "si", "sí", "no",
+    "ya", "más", "muy", "como", "cómo", "esta", "este", "eso", "esa", "todo", "toda", "sin",
+    "sobre", "entre", "hasta", "desde", "hay", "the", "an", "of", "in", "to", "and", "or",
     "is", "was", "for", "with", "that", "this", "it", "on", "at", "by", "from",
 }
 

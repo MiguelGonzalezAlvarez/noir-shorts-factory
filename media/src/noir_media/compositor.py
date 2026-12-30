@@ -19,6 +19,7 @@ from noir_media.config import (
     CANVAS_HEIGHT,
     CANVAS_WIDTH,
     FPS,
+    MAX_OUTPUT_SIZE_MB,
     PIXEL_FORMAT,
     SAMPLE_RATE,
     VIDEO_CODEC,
@@ -64,6 +65,9 @@ def verify_short_spec(media_path: str | Path) -> dict[str, Any]:
     num, den = (int(x) for x in r_fps_raw.split("/")) if "/" in r_fps_raw else (0, 1)
     fps = round(num / max(den, 1), 2)
 
+    size_bytes = int(fmt.get("size", 0))
+    size_mb = round(size_bytes / (1024 * 1024), 2)
+
     checks = {
         "width_1080": width == CANVAS_WIDTH,
         "height_1920": height == CANVAS_HEIGHT,
@@ -71,6 +75,7 @@ def verify_short_spec(media_path: str | Path) -> dict[str, Any]:
         "codec_h264": codec == "h264",
         "duration_75_to_105s": 75.0 <= duration <= 105.0,
         "has_audio": a_stream is not None,
+        "max_size_50mb": size_mb <= MAX_OUTPUT_SIZE_MB,
     }
     return {
         "path": str(media_path),
@@ -80,7 +85,8 @@ def verify_short_spec(media_path: str | Path) -> dict[str, Any]:
         "video_codec": codec,
         "audio_codec": a_stream.get("codec_name") if a_stream else None,
         "duration_sec": round(duration, 2),
-        "size_bytes": int(fmt.get("size", 0)),
+        "size_bytes": size_bytes,
+        "size_mb": size_mb,
         "checks": checks,
         "all_passed": all(checks.values()),
     }

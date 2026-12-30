@@ -29,7 +29,12 @@ from noir_media.frame_renderer import (
 )
 from noir_media.models import TranscriptSegment, WordTiming
 from noir_media.pause_remover import remove_pauses
-from noir_media.render_sample import build_all_subtitle_cues, build_teflon_c8_storyboard
+from noir_media.render_sample import (
+    DEFAULT_STORYBOARD_PATH,
+    build_all_subtitle_cues,
+    build_teflon_c8_storyboard,
+    load_storyboard_from_json,
+)
 from noir_media.study_downloader import download_reference_video, fetch_reference_metadata
 from noir_media.transcriber import transcribe_audio
 from noir_media.video_editor import apply_smart_edit, plan_smart_cuts
@@ -240,8 +245,8 @@ def test_compositor_and_frame_renderer(tmp_path: Path) -> None:
 
 def test_audio_synth_tracks_and_cli_status(tmp_path: Path) -> None:
     sb = build_teflon_c8_storyboard()
-    mini_sb = sb.model_copy(update={"shots": sb.shots[:2]})
-    bgm = synthesize_noir_bgm(2.0)
+    mini_sb = sb.model_copy(update={"shots": [sb.shots[0], sb.shots[5]]})
+    bgm = synthesize_noir_bgm(6.0)
     sfx = synthesize_sfx_track(mini_sb)
     assert bgm.shape[1] == 2
     assert sfx.shape[1] == 2
@@ -258,3 +263,18 @@ def test_audio_synth_tracks_and_cli_status(tmp_path: Path) -> None:
     assert status["auto_editor"] is True
     assert status["rembg"] is True
     assert cli_main(["status"]) == 0
+
+
+def test_load_canonical_storyboard_json_and_gap_free_subtitles() -> None:
+    assert DEFAULT_STORYBOARD_PATH.is_file()
+    sb = load_storyboard_from_json(DEFAULT_STORYBOARD_PATH)
+    assert len(sb.shots) == 30
+    assert 75.0 <= sb.total_duration <= 105.0
+    assert 220 <= sb.total_words <= 280
+    cues = build_all_subtitle_cues(sb)
+    # Verify t=84.0s (Block 5 active speech) is covered by an active subtitle cue
+    assert any(c.start <= 84.0 <= c.end for c in cues)
+    # Verify Block 2 never uses the Block 3 toxic_river scene
+    for shot in sb.shots:
+        if shot.block == "historical_anchor":
+            assert shot.scene_key != "toxic_river"

@@ -13,6 +13,8 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+from PIL import Image
+
 from noir_media.aligner import align_segments_fallback, build_subtitle_cues
 from noir_media.audio_synth import render_master_audio
 from noir_media.compositor import verify_short_spec
@@ -23,7 +25,148 @@ from noir_media.frame_renderer import (
     render_shot_base_image,
     render_static_header_canvas,
 )
-from noir_media.models import ShotSpec, StoryboardSpec, SubtitleCue, TranscriptSegment
+from noir_media.models import (
+    NarrativeBlock,
+    SfxType,
+    ShotSpec,
+    StoryboardSpec,
+    SubtitleCue,
+    TranscriptSegment,
+    VisualStyle,
+    VoiceRole,
+)
+
+DEFAULT_STORYBOARD_PATH = Path(__file__).resolve().parents[3] / "registry" / "sample_teflon_c8.json"
+
+_BLOCK_MAP: dict[int, NarrativeBlock] = {
+    1: "dialogue_hook",
+    2: "historical_anchor",
+    3: "conflict_data",
+    4: "present_connection",
+    5: "closing_cta",
+}
+
+
+def _infer_scene_key(block: NarrativeBlock, style: VisualStyle, text: str, prompt: str) -> str:
+    """Strictly match visual scene to narrative block and shot content."""
+    if style == "Modern2D" or block in ("dialogue_hook", "closing_cta"):
+        return "kitchen_pan"
+    blob = f"{text} {prompt}".lower()
+    if block == "historical_anchor":
+        if any(k in blob for k in ("vaca", "ganado", "cattle", "farm", "tennant", "granja", "arroyo", "creek")):
+            return "cattle_field"
+        if any(k in blob for k in ("abogado", "bilott", "lawyer", "página", "archivo", "dossier", "box")):
+            return "secret_dossier"
+        return "parkersburg_1998"
+    if block == "conflict_data":
+        if any(k in blob for k in ("río", "river", "ohio", "agua", "water", "tonelada", "piscina", "gota", "vert")):
+            return "toxic_river"
+        if any(k in blob for k in ("c8", "pfoa", "químic", "molécul", "flúor", "lab", "flask", "hígado", "científic")):
+            return "lab_flask"
+        if any(k in blob for k in ("planta", "fábrica", "factory", "humo", "producción")):
+            return "factory_chimney"
+        return "secret_dossier"
+    # present_connection
+    if any(k in blob for k in ("genx", "pfas", "sustituto", "químic", "lab")):
+        return "lab_flask"
+    if any(k in blob for k in ("sartén", "pan", "envase", "ropa")):
+        return "pan_heat"
+    if any(k in blob for k in ("multa", "tribunal", "juicio", "fine", "court")):
+        return "courtroom_scale"
+    return "blood_globe"
+
+
+def _map_sfx(raw_sfx: str | None) -> SfxType:
+    """Map arbitrary storyboard SFX names onto supported synthesized SFX types."""
+    if not raw_sfx:
+        return "none"
+    s = raw_sfx.lower().strip()
+    if s in ("none", "", "null"):
+        return "none"
+    if any(k in s for k in ("stamp", "slam", "gavel", "paper", "thud")):
+        return "stamp_slam"
+    if any(k in s for k in ("boom", "bass", "hit", "impact", "drop", "thunder")):
+        return "low_boom"
+    if any(k in s for k in ("scratch", "vinyl", "record")):
+        return "record_scratch"
+    if any(k in s for k in ("whoosh", "swish", "sweep", "sizzle", "wind")):
+        return "whoosh"
+    return "projector_click"
+
+
+def load_storyboard_from_json(path: str | Path) -> StoryboardSpec:
+    """Load a StoryboardSpec from Blood snake_case OR Bun camelCase JSON (single source of truth)."""
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+
+    title1 = str(data.get("title_line_1") or data.get("titleLine1") or "EL VENENO EN TU SARTÉN")
+    title2 = str(data.get("title_line_2") or data.get("titleLine2") or "(1998 — TEFLÓN / C8)")
+    language = str(data.get("language") or "es")
+
+    camera_cycle = ("push_in", "pan_right", "pull_out", "pan_left", "push_in")
+    shots: list[ShotSpec] = []
+    for idx, raw in enumerate(data.get("shots", []), start=1):
+        shot_id = int(raw.get("shot_id") or raw.get("shotId") or idx)
+        block_raw = raw.get("block_index") or raw.get("blockIndex") or raw.get("block") or 2
+        if isinstance(block_raw, int):
+            block: NarrativeBlock = _BLOCK_MAP.get(block_raw, "conflict_data")
+        else:
+            b_str = str(block_raw).lower()
+            if "hook" in b_str or b_str == "1":
+                block = "dialogue_hook"
+            elif "hist" in b_str or "anchor" in b_str or b_str == "2":
+                block = "historical_anchor"
+            elif "conf" in b_str or "data" in b_str or b_str == "3":
+                block = "conflict_data"
+            elif "pres" in b_str or "glob" in b_str or b_str == "4":
+                block = "present_connection"
+            else:
+                block = "closing_cta"
+
+        start = float(raw.get("start_sec") if "start_sec" in raw else raw.get("startSec", raw.get("start", (idx - 1) * 3.0)))
+        end = float(raw.get("end_sec") if "end_sec" in raw else raw.get("endSec", raw.get("end", start + 3.0)))
+
+        speaker_raw = str(raw.get("speaker") or "narrator").lower()
+        if "naive" in speaker_raw:
+            speaker: VoiceRole = "naive"
+        elif "skeptic" in speaker_raw:
+            speaker = "skeptic"
+        else:
+            speaker = "narrator"
+
+        style_raw = str(raw.get("style") or ("Modern" if block in ("dialogue_hook", "closing_cta") else "RubberHose")).lower()
+        style: VisualStyle = "Modern2D" if "modern" in style_raw else "RubberHose1930s"
+
+        narration = str(raw.get("narration") or "").strip()
+        highlight = str(raw.get("highlight_word") or raw.get("highlightWord") or "").strip()
+        img_prompt = str(raw.get("image_prompt_en") or raw.get("imagePromptEn") or "")
+        mot_prompt = str(raw.get("i2v_motion_prompt_en") or raw.get("motionPromptEn") or "")
+        sfx = _map_sfx(raw.get("sfx"))
+        scene_key = _infer_scene_key(block, style, narration, img_prompt)
+
+        shots.append(
+            ShotSpec(
+                shot_id=shot_id,
+                block=block,
+                start=round(start, 3),
+                end=round(max(end, start + 0.5), 3),
+                speaker=speaker,
+                narration=narration,
+                style=style,
+                scene_key=scene_key,
+                highlight_word=highlight,
+                sfx=sfx,
+                camera_move=camera_cycle[(idx - 1) % len(camera_cycle)],
+                image_prompt_en=img_prompt,
+                motion_prompt_en=mot_prompt,
+            )
+        )
+
+    return StoryboardSpec(
+        title_line1=title1,
+        title_line2=title2,
+        language=language,
+        shots=shots,
+    )
 
 
 def build_teflon_c8_storyboard() -> StoryboardSpec:
@@ -368,13 +511,19 @@ def build_teflon_c8_storyboard() -> StoryboardSpec:
 
 
 def build_all_subtitle_cues(storyboard: StoryboardSpec) -> list[SubtitleCue]:
-    """Generate aligned 3-5 word #FFD400 subtitle cues across all storyboard shots."""
+    """Generate continuous, gap-free 3-5 word #FFD400 subtitle cues across all shots."""
     all_cues: list[SubtitleCue] = []
     for shot in storyboard.shots:
-        seg = TranscriptSegment(text=shot.narration, start=shot.start + 0.04, end=shot.end - 0.04)
+        seg = TranscriptSegment(text=shot.narration, start=shot.start, end=shot.end)
         words = align_segments_fallback([seg])
         cues = build_subtitle_cues(words, preferred_keyword=shot.highlight_word)
-        all_cues.extend(cues)
+        if cues:
+            # Ensure seamless coverage across the entire shot so active speech never drops subtitles
+            cues[0].start = shot.start
+            for k in range(len(cues) - 1):
+                cues[k].end = cues[k + 1].start
+            cues[-1].end = shot.end
+            all_cues.extend(cues)
     return all_cues
 
 
@@ -382,18 +531,40 @@ def render_sample_video(
     output_mp4: str | Path,
     *,
     storyboard: StoryboardSpec | None = None,
+    storyboard_path: str | Path | None = None,
     write_report: bool = True,
+    export_shot_clips: bool = True,
 ) -> dict[str, Any]:
     """Render the full 90s 1080x1920@30fps H.264/MP4 sample short and verify with ffprobe."""
-    sb = storyboard or build_teflon_c8_storyboard()
+    if storyboard is not None:
+        sb = storyboard
+    elif storyboard_path is not None:
+        sb = load_storyboard_from_json(storyboard_path)
+    elif DEFAULT_STORYBOARD_PATH.is_file():
+        sb = load_storyboard_from_json(DEFAULT_STORYBOARD_PATH)
+    else:
+        sb = build_teflon_c8_storyboard()
+
     out_path = Path(output_mp4)
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
     cues = build_all_subtitle_cues(sb)
     static_canvas = render_static_header_canvas(sb.title_line1, sb.title_line2)
 
-    # Pre-render the 30 overscanned shot illustrations once (fast & deterministic)
+    # Pre-render the overscanned shot illustrations once (fast & deterministic)
     shot_images = {s.shot_id: render_shot_base_image(s) for s in sb.shots}
+
+    # Export per-shot 1080x608 PNG still frames for HyperFrames (`output/clips/shot_01.png`..`shot_30.png`)
+    if export_shot_clips:
+        clips_dir = out_path.parent / "clips"
+        clips_dir.mkdir(parents=True, exist_ok=True)
+        for shot in sb.shots:
+            mid_rgb = extract_window_frame(shot_images[shot.shot_id], shot, progress=0.5, frame_index=shot.shot_id)
+            Image.fromarray(mid_rgb, mode="RGB").save(
+                clips_dir / f"shot_{shot.shot_id:02d}.png",
+                format="PNG",
+                optimize=True,
+            )
 
     with tempfile.TemporaryDirectory() as tmpdir:
         master_wav = Path(tmpdir) / "master_audio.wav"
@@ -423,9 +594,13 @@ def render_sample_video(
             "-c:v",
             VIDEO_CODEC,
             "-preset",
-            "fast",
+            "medium",
             "-crf",
-            "21",
+            "24",
+            "-maxrate",
+            "3500k",
+            "-bufsize",
+            "7000k",
             "-pix_fmt",
             PIXEL_FORMAT,
             "-c:a",

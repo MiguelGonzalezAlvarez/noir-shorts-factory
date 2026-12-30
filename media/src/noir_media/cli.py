@@ -55,6 +55,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_render = sub.add_parser("render-sample", help="Render the 90s Teflon/C8 sample short MP4")
     p_render.add_argument(
+        "-s",
+        "--storyboard",
+        default=None,
+        help="Path to canonical storyboard JSON (defaults to ../registry/sample_teflon_c8.json)",
+    )
+    p_render.add_argument(
         "-o",
         "--output",
         default=str(Path(__file__).resolve().parents[3] / "output" / "teflon_c8_short.mp4"),
@@ -110,7 +116,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "render-sample":
-        result = render_sample_video(args.output)
+        result = render_sample_video(args.output, storyboard_path=args.storyboard)
         print(json.dumps(result, indent=2, ensure_ascii=False))
         return 0 if result["all_passed"] else 1
 

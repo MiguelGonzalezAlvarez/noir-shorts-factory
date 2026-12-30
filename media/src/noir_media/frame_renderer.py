@@ -27,7 +27,7 @@ from noir_media.config import (
     CANDIDATE_BOLD_SANS_FONTS,
     CANVAS_HEIGHT,
     CANVAS_WIDTH,
-    FILM_GRAIN_INTENSITY,
+    FILM_GRAIN_SIGMA,
     HEADER_LINE1_RGB,
     HEADER_LINE2_RGB,
     SUBTITLE_HIGHLIGHT_RGB,
@@ -57,23 +57,23 @@ def _load_font(size: int, condensed: bool = True) -> ImageFont.FreeTypeFont | Im
 
 @lru_cache(maxsize=1)
 def _build_vignette_mask() -> np.ndarray:
-    """Precompute soft radial vignette multiplier (WINDOW_HEIGHT, WINDOW_WIDTH, 1)."""
+    """Precompute clearly visible soft radial vignette multiplier (WINDOW_HEIGHT, WINDOW_WIDTH, 1)."""
     y = np.linspace(-1.0, 1.0, WINDOW_HEIGHT, dtype=np.float32)[:, None]
     x = np.linspace(-1.0, 1.0, WINDOW_WIDTH, dtype=np.float32)[None, :]
-    r2 = x * x * 0.85 + y * y * 1.05
-    vignette = 1.0 - VIGNETTE_STRENGTH * np.clip((r2 - 0.35) / 1.15, 0.0, 1.0)
+    r2 = x * x * 0.88 + y * y * 1.08
+    vignette = 1.0 - VIGNETTE_STRENGTH * np.clip((r2 - 0.22) / 1.05, 0.0, 1.0)
     return vignette[:, :, None]
 
 
 @lru_cache(maxsize=1)
 def _build_grain_bank(num_frames: int = 12) -> list[np.ndarray]:
-    """Precompute 12 frames of 16mm monochrome film grain at 10% intensity."""
+    """Precompute 12 frames of subtle luma-only 16mm film grain (~10% organic texture)."""
     rng = np.random.default_rng(1998)
-    scale = FILM_GRAIN_INTENSITY * 255.0
     bank: list[np.ndarray] = []
     for _ in range(num_frames):
-        # Coarse 2x2 grain blocks feel more authentically 16mm than 1px digital noise
-        small = rng.normal(0.0, scale, (WINDOW_HEIGHT // 2, WINDOW_WIDTH // 2)).astype(np.float32)
+        # Subtle luma-only 2x2 16mm film grain (low sigma prevents salt-and-pepper bloat)
+        small = rng.normal(0.0, FILM_GRAIN_SIGMA, (WINDOW_HEIGHT // 2, WINDOW_WIDTH // 2)).astype(np.float32)
+        small = np.clip(small, -16.0, 16.0)
         grain = np.repeat(np.repeat(small, 2, axis=0), 2, axis=1)
         bank.append(grain[:, :, None])
     return bank
@@ -229,46 +229,82 @@ def _draw_rubber_hose_scene(shot: ShotSpec) -> Image.Image:
     f_med = _load_font(34, condensed=True)
 
     if key in ("parkersburg_1998", "factory_chimney"):
-        # 1930s industrial silhouettes & billowing rubber-hose smokestacks
-        draw.rectangle([0, 480, OVERSCAN_W, OVERSCAN_H], fill=ink)
-        for sx, sh in [(220, 180), (360, 130), (500, 160), (880, 150)]:
-            draw.rectangle([sx, sh, sx + 56, 485], fill=ink)
-            # Billowing cartoon smoke clouds
+        # 1930s industrial silhouettes & billowing rubber-hose smokestacks (kept below top banner)
+        draw.rectangle([0, 495, OVERSCAN_W, OVERSCAN_H], fill=ink)
+        for sx, sh in [(190, 265), (330, 230), (470, 255), (890, 240)]:
+            draw.rectangle([sx, sh, sx + 54, 500], fill=ink)
+            # Billowing cartoon smoke clouds drifting right, cleanly below y=135
             for c_i in range(4):
-                cx = sx + 30 + c_i * 44
-                cy = sh - 22 - c_i * 22
-                r = 28 + c_i * 8
+                cx = sx + 28 + c_i * 42
+                cy = max(160, sh - 18 - c_i * 18)
+                r = 24 + c_i * 6
                 draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=mid_ink, outline=ink, width=4)
         # Factory building with glowing vintage windows
-        draw.rectangle([160, 355, 620, 485], fill=ink)
-        for wx in range(195, 580, 62):
-            draw.rectangle([wx, 390, wx + 32, 435], fill=cream, outline=ink, width=3)
-        # Rubber-hose farmer silhouette on right with pie-cut eyes
-        draw.ellipse([780, 270, 910, 395], fill=ink)
-        _draw_pie_cut_eye(draw, 822, 322, 16, 24, ink)
-        _draw_pie_cut_eye(draw, 864, 322, 16, 24, ink)
-        draw.rectangle([755, 252, 935, 274], fill=ink)  # Hat brim
-        draw.rectangle([792, 206, 898, 258], fill=ink)  # Hat crown
-        draw.text((195, 76), "PARKERSBURG · 1998", font=f_big, fill=ink)
+        draw.rectangle([140, 385, 610, 500], fill=ink)
+        for wx in range(175, 570, 62):
+            draw.rectangle([wx, 415, wx + 32, 460], fill=cream, outline=ink, width=3)
+        # Rubber-hose silhouetted witness on right with pie-cut eyes
+        draw.ellipse([765, 310, 885, 430], fill=ink)
+        _draw_pie_cut_eye(draw, 804, 360, 15, 22, ink)
+        _draw_pie_cut_eye(draw, 844, 360, 15, 22, ink)
+        draw.rectangle([742, 292, 908, 312], fill=ink)
+        draw.rectangle([776, 250, 874, 296], fill=ink)
+        # Clean unobstructed top title banner
+        banner_txt = "PARKERSBURG · 1998" if shot.block == "historical_anchor" else "PLANTA QUÍMICA · DUPONT"
+        bt_box = draw.textbbox((0, 0), banner_txt, font=f_big)
+        bt_w = bt_box[2] - bt_box[0]
+        bx = (OVERSCAN_W - bt_w) // 2
+        draw.rectangle([bx - 28, 42, bx + bt_w + 28, 118], fill=cream, outline=ink, width=5)
+        draw.text((bx, 50), banner_txt, font=f_big, fill=ink)
+
+    elif key == "cattle_field":
+        # Dedicated Block 2 Historical Anchor scene: West Virginia pasture, fence & foamy creek
+        draw.ellipse([-120, 360, 740, 720], fill=paper_dark, outline=ink, width=6)
+        draw.ellipse([520, 380, 1340, 740], fill=paper_dark, outline=ink, width=6)
+        # Wooden pasture fence
+        for fx in range(110, 1130, 150):
+            draw.rectangle([fx, 365, fx + 18, 495], fill=ink)
+        draw.rectangle([90, 395, 1140, 410], fill=ink)
+        draw.rectangle([90, 445, 1140, 460], fill=ink)
+        # Silhouetted 1930s rubber-hose cow on left
+        draw.rounded_rectangle([240, 385, 440, 495], radius=32, fill=ink)
+        draw.ellipse([415, 360, 505, 445], fill=ink)
+        _draw_pie_cut_eye(draw, 456, 392, 11, 16, ink)
+        # Foamy creek band in foreground
+        draw.rectangle([0, 515, OVERSCAN_W, OVERSCAN_H], fill=ink)
+        for fx in range(120, 1120, 88):
+            draw.ellipse([fx - 34, 500, fx + 34, 542], fill=cream, outline=ink, width=4)
+        banner_txt = "GRANJA TENNANT · 1998"
+        bt_box = draw.textbbox((0, 0), banner_txt, font=f_big)
+        bt_w = bt_box[2] - bt_box[0]
+        bx = (OVERSCAN_W - bt_w) // 2
+        draw.rectangle([bx - 28, 48, bx + bt_w + 28, 122], fill=cream, outline=ink, width=5)
+        draw.text((bx, 56), banner_txt, font=f_big, fill=ink)
 
     elif key in ("secret_dossier", "courtroom_scale"):
         # Huge vintage classified dossier & rubber-hose gloved hand slamming stamp
-        draw.rectangle([280, 120, 950, 580], fill=cream, outline=ink, width=8)
-        draw.rectangle([310, 150, 920, 550], outline=mid_ink, width=3)
-        for ly in range(210, 490, 36):
-            draw.line([(350, ly), (860, ly)], fill=mid_ink, width=5)
+        draw.rectangle([250, 115, 980, 585], fill=cream, outline=ink, width=8)
+        draw.rectangle([280, 145, 950, 555], outline=mid_ink, width=3)
+        for ly in range(205, 495, 36):
+            draw.line([(320, ly), (900, ly)], fill=mid_ink, width=5)
         # Redacted black bars
-        draw.rectangle([350, 272, 690, 304], fill=ink)
-        draw.rectangle([520, 344, 840, 376], fill=ink)
-        # Bold angled-look stamp box
-        draw.rectangle([420, 290, 820, 415], fill=cream, outline=crimson_sepia, width=8)
-        draw.text((462, 322), "CONFIDENCIAL: C8", font=f_big, fill=crimson_sepia)
+        draw.rectangle([320, 268, 660, 298], fill=ink)
+        draw.rectangle([560, 446, 890, 476], fill=ink)
+        # Wide centered stamp box so text NEVER clips or overflows
+        stamp_txt = "CONFIDENCIAL · C8"
+        st_box = draw.textbbox((0, 0), stamp_txt, font=f_big)
+        st_w = st_box[2] - st_box[0]
+        st_h = st_box[3] - st_box[1]
+        box_x0 = (OVERSCAN_W - st_w) // 2 - 44
+        box_x1 = (OVERSCAN_W + st_w) // 2 + 44
+        draw.rectangle([box_x0, 295, box_x1, 415], fill=cream, outline=crimson_sepia, width=8)
+        draw.text(((OVERSCAN_W - st_w) // 2, 355 - st_h // 2 - 6), stamp_txt, font=f_big, fill=crimson_sepia)
         # Rubber-hose white cartoon glove at top right
-        draw.ellipse([830, 85, 965, 195], fill=cream, outline=ink, width=7)
-        for gx in (868, 896, 924):
-            draw.line([(gx, 118), (gx, 158)], fill=ink, width=5)
+        draw.ellipse([860, 75, 995, 185], fill=cream, outline=ink, width=7)
+        for gx in (898, 926, 954):
+            draw.line([(gx, 108), (gx, 148)], fill=ink, width=5)
 
-    elif key in ("toxic_river", "cattle_field"):
+    elif key == "toxic_river":
         # Rolling 1930s hills + industrial pipe pouring bubbling chemical into Ohio River
         draw.ellipse([-120, 370, 680, 740], fill=paper_dark, outline=ink, width=6)
         draw.ellipse([540, 390, 1340, 760], fill=paper_dark, outline=ink, width=6)
@@ -283,7 +319,12 @@ def _draw_rubber_hose_scene(shot: ShotSpec) -> Image.Image:
             draw.ellipse([bx - br, by - br, bx + br, by + br], fill=cream, outline=ink, width=6)
             _draw_pie_cut_eye(draw, bx - br // 3, by - 4, 7, 10, ink)
             _draw_pie_cut_eye(draw, bx + br // 3, by - 4, 7, 10, ink)
-        draw.text((520, 110), "7,100 TONELADAS · C8", font=f_big, fill=ink)
+        banner_txt = "RÍO OHIO · RESIDUOS C8"
+        bt_box = draw.textbbox((0, 0), banner_txt, font=f_big)
+        bt_w = bt_box[2] - bt_box[0]
+        bx = (OVERSCAN_W - bt_w) // 2
+        draw.rectangle([bx - 28, 48, bx + bt_w + 28, 122], fill=cream, outline=ink, width=5)
+        draw.text((bx, 56), banner_txt, font=f_big, fill=ink)
 
     elif key in ("lab_flask", "pan_heat"):
         # Vintage chemistry lab beaker & bubbling PFOA chain

@@ -30,8 +30,10 @@ SUBTITLE_HIGHLIGHT_RGB = (255, 212, 0)
 SUBTITLE_OUTLINE_RGB = (0, 0, 0)
 
 # Visual Effects
-FILM_GRAIN_INTENSITY = 0.10  # 10% (spec: 8-12%)
-VIGNETTE_STRENGTH = 0.45
+FILM_GRAIN_INTENSITY = 0.10  # 10% subtle 16mm grain (spec: 8-12%)
+FILM_GRAIN_SIGMA = 7.0  # Luma-only subtle grain sigma (prevents salt-and-pepper bloat)
+VIGNETTE_STRENGTH = 0.62  # Visible soft radial edge vignette around 1080x608 window
+MAX_OUTPUT_SIZE_MB = 50.0  # Max reasonable size for a 90s 1080x1920 H.264 short
 
 # Narrative & Pacing Spec
 MIN_DURATION_SEC = 75.0
