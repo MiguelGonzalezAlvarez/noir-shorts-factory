@@ -23,10 +23,12 @@ build/
 *.wasm
 
 # Generated media outputs (large binaries)
+output/clips/
 output/*.mp4
 output/*.wav
 output/*.mp3
 output/*.png
+output/**/*.png
 output/*.jpg
 output/*.webm
 !output/.gitkeep
