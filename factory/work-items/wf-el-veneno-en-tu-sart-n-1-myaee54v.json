@@ -1,0 +1,141 @@
+{
+  "id": "wf-el-veneno-en-tu-sart-n-1-myaee54v",
+  "title": "El Veneno en Tu Sartén (1998 — Teflón / C8)",
+  "topic": "Teflon C8 1998 Parkersburg DuPont",
+  "description": "Dark-history short production request: Teflon C8 1998 Parkersburg DuPont",
+  "kind": "short",
+  "intakeSource": "github",
+  "externalRef": null,
+  "stage": "done",
+  "createdAt": "2026-12-30T17:17:25.758Z",
+  "updatedAt": "2026-12-30T17:17:28.198Z",
+  "approvals": {
+    "autoApprove": true,
+    "triageApproved": false,
+    "planApproved": false,
+    "reviewApproved": false,
+    "pausedAwaitingStage": null
+  },
+  "acceptanceCriteria": [
+    "Blood validate-spec passes (9:16 1080x1920@30fps, 5 blocks, 28-35 shots, 75-105s, 220-280 words)",
+    "Style 1 Modern 2D & Style 2 1930s Rubber Hose suffixes locked with single-action I2V camera moves",
+    "HyperFrames Rule-of-Three template audit passes with real clip media bindings and zero stopword #FFD400 keywords",
+    "Independent review session verifies media harness telemetry (<50 MB, -14 LUFS) and Model Registry gate"
+  ],
+  "injectedLessonIds": [
+    "learn-001",
+    "learn-002",
+    "learn-003",
+    "learn-004"
+  ],
+  "lessonsRecorded": [
+    "learn-006",
+    "learn-007"
+  ],
+  "buildingSessionIds": [
+    "building-1-myaee55r",
+    "building-2-myaee5lf"
+  ],
+  "reviewSessionIds": [
+    "review-1-myaee565",
+    "review-2-myaee5lr"
+  ],
+  "reviewLoops": 1,
+  "evidenceChecksPassed": true,
+  "artifacts": {
+    "storyboardPath": "/home/aroukig/.gemini/antigravity/scratch/noir-shorts-factory/factory/sessions/wf-el-veneno-en-tu-sart-n-1-myaee54v/storyboard_attempt_2.json",
+    "hyperFramesManifestPath": "/home/aroukig/.gemini/antigravity/scratch/noir-shorts-factory/factory/sessions/wf-el-veneno-en-tu-sart-n-1-myaee54v/hyperframes.json",
+    "registryRunId": "factory_wf-el-veneno-en-tu-sart-n-1-myaee54v_a2"
+  },
+  "contextTrail": [
+    {
+      "timestamp": "2026-12-30T17:17:25.758Z",
+      "stage": "intake",
+      "actor": "intake:github",
+      "summary": "Work item ingested from github: \"El Veneno en Tu Sartén (1998 — Teflón / C8)\"",
+      "data": {
+        "kind": "short",
+        "externalRef": null
+      }
+    },
+    {
+      "timestamp": "2026-12-30T17:17:25.769Z",
+      "stage": "triage",
+      "actor": "agent:triage",
+      "summary": "Researched topic via Firecrawl (offline, 2 sources) and injected 4 factory lessons.",
+      "data": {
+        "researchMode": "offline",
+        "titleLine1": "EL VENENO EN TU SARTÉN",
+        "titleLine2": "(1998 — TEFLÓN / C8)",
+        "injectedLessons": [
+          "learn-001",
+          "learn-002",
+          "learn-003",
+          "learn-004"
+        ]
+      }
+    },
+    {
+      "timestamp": "2026-12-30T17:17:25.789Z",
+      "stage": "planning",
+      "actor": "agent:planner",
+      "summary": "Compiled 5-block storyboard plan (30 shots, 90s, 249 words) with 4 acceptance criteria.",
+      "data": {
+        "storyboardId": "teflon-c8-1998",
+        "storyboardPath": "/home/aroukig/.gemini/antigravity/scratch/noir-shorts-factory/factory/sessions/wf-el-veneno-en-tu-sart-n-1-myaee54v/plan_storyboard.json",
+        "shotCount": 30
+      }
+    },
+    {
+      "timestamp": "2026-12-30T17:17:25.791Z",
+      "stage": "building",
+      "actor": "agent:orchestrator",
+      "summary": "Plan approved; entering Building stage."
+    },
+    {
+      "timestamp": "2026-12-30T17:17:25.808Z",
+      "stage": "review",
+      "actor": "session:building-1-myaee55r",
+      "summary": "Building session building-1-myaee55r completed; handing off to independent Review session review-1-myaee565.",
+      "data": {
+        "buildingSessionId": "building-1-myaee55r",
+        "reviewSessionId": "review-1-myaee565",
+        "attempt": 1
+      }
+    },
+    {
+      "timestamp": "2026-12-30T17:17:26.355Z",
+      "stage": "building",
+      "actor": "session:review-1-myaee565",
+      "summary": "Independent review requested changes (1 finding(s)); looping review -> building (loop #1).",
+      "data": {
+        "reviewSessionId": "review-1-myaee565",
+        "findingsCount": 1
+      }
+    },
+    {
+      "timestamp": "2026-12-30T17:17:26.444Z",
+      "stage": "review",
+      "actor": "session:building-2-myaee5lf",
+      "summary": "Building session building-2-myaee5lf completed; handing off to independent Review session review-2-myaee5lr.",
+      "data": {
+        "buildingSessionId": "building-2-myaee5lf",
+        "reviewSessionId": "review-2-myaee5lr",
+        "attempt": 2
+      }
+    },
+    {
+      "timestamp": "2026-12-30T17:17:28.198Z",
+      "stage": "done",
+      "actor": "agent:factory-engine",
+      "summary": "Independent review passed & 2 lesson(s) recorded; item moved to Done.",
+      "data": {
+        "reviewLoops": 1,
+        "lessonsRecorded": [
+          "learn-006",
+          "learn-007"
+        ]
+      }
+    }
+  ]
+}

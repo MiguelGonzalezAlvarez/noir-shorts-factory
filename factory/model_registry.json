@@ -1,0 +1,54 @@
+{
+  "pipeline_name": "noir-shorts-factory",
+  "champion_run_id": "run_11",
+  "challenger_run_id": "factory_wf-el-veneno-en-tu-sart-n-1-myaee54v_a2",
+  "min_auc_delta": 0.01,
+  "min_quality_delta": 0.01,
+  "runs": [
+    {
+      "run_id": "run_10",
+      "model_version": "noir-pipeline-v1.0",
+      "prompt_template_version": "5block-v1.0",
+      "auc_score": 0.84,
+      "quality_score": 0.86,
+      "status": "archived",
+      "notes": "Baseline 5-block Rubber Hose pipeline before I2V single-move linter"
+    },
+    {
+      "run_id": "run_11",
+      "model_version": "noir-pipeline-v1.1",
+      "prompt_template_version": "5block-v1.2",
+      "auc_score": 0.89,
+      "quality_score": 0.91,
+      "status": "champion",
+      "notes": "Production champion with locked Style 1/2 negative suffixes and >120Hz narrator HPF"
+    },
+    {
+      "run_id": "run_12",
+      "model_version": "noir-pipeline-v1.2",
+      "prompt_template_version": "5block-v1.3",
+      "auc_score": 0.94,
+      "quality_score": 0.95,
+      "status": "archived",
+      "notes": "Challenger with tighter 3.0s pacing, #FFD400 keyword alignment, and 10% 16mm film grain"
+    },
+    {
+      "run_id": "factory_wf-el-veneno-en-tu-sart-n-1-myaee54v_a1",
+      "model_version": "noir-factory-v1.3",
+      "prompt_template_version": "5block-v1.3",
+      "auc_score": 0.977,
+      "quality_score": 0.96,
+      "status": "archived",
+      "notes": "Storyboard teflon-c8-1998"
+    },
+    {
+      "run_id": "factory_wf-el-veneno-en-tu-sart-n-1-myaee54v_a2",
+      "model_version": "noir-factory-v1.3",
+      "prompt_template_version": "5block-v1.3",
+      "auc_score": 0.977,
+      "quality_score": 0.96,
+      "status": "challenger",
+      "notes": "Storyboard teflon-c8-1998"
+    }
+  ]
+}

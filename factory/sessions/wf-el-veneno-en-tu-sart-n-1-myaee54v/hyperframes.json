@@ -1,0 +1,600 @@
+{
+  "compositionId": "noir-shorts-factory",
+  "framework": "heygen-com/hyperframes",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "durationSec": 90,
+  "backgroundHex": "#000000",
+  "header": {
+    "line1": "EL VENENO EN TU SARTÉN",
+    "line2": "(1998 — TEFLÓN / C8)",
+    "line2ColorHex": "#D4C46A"
+  },
+  "videoWindow": {
+    "width": 1080,
+    "height": 608,
+    "topPx": 656,
+    "filmGrainOpacity": 0.1,
+    "vignetteEnabled": true
+  },
+  "subtitleStyle": {
+    "maxWordsPerScreen": 5,
+    "textColorHex": "#FFFFFF",
+    "highlightColorHex": "#FFD400"
+  },
+  "clips": [
+    {
+      "id": "clip-01",
+      "shotNumber": 1,
+      "trackIndex": 0,
+      "startSec": 0,
+      "durationSec": 3,
+      "style": "modern_2d",
+      "speaker": "naive",
+      "cameraMove": "slow_push_in",
+      "mediaSrc": "../../output/clips/shot_01.png",
+      "captionLabel": "SHOT 01 · B1 · MODERN 2D"
+    },
+    {
+      "id": "clip-02",
+      "shotNumber": 2,
+      "trackIndex": 0,
+      "startSec": 3,
+      "durationSec": 3,
+      "style": "modern_2d",
+      "speaker": "skeptic",
+      "cameraMove": "static_hold",
+      "mediaSrc": "../../output/clips/shot_02.png",
+      "captionLabel": "SHOT 02 · B1 · MODERN 2D"
+    },
+    {
+      "id": "clip-03",
+      "shotNumber": 3,
+      "trackIndex": 0,
+      "startSec": 6,
+      "durationSec": 3,
+      "style": "modern_2d",
+      "speaker": "skeptic",
+      "cameraMove": "slow_push_in",
+      "mediaSrc": "../../output/clips/shot_03.png",
+      "captionLabel": "SHOT 03 · B1 · MODERN 2D"
+    },
+    {
+      "id": "clip-04",
+      "shotNumber": 4,
+      "trackIndex": 0,
+      "startSec": 9,
+      "durationSec": 3,
+      "style": "rubber_hose_1930s",
+      "speaker": "narrator",
+      "cameraMove": "slow_pan_right",
+      "mediaSrc": "../../output/clips/shot_04.png",
+      "captionLabel": "SHOT 04 · B2 · 1930s RUBBER HOSE"
+    },
+    {
+      "id": "clip-05",
+      "shotNumber": 5,
+      "trackIndex": 0,
+      "startSec": 12,
+      "durationSec": 3,
+      "style": "rubber_hose_1930s",
+      "speaker": "narrator",
+      "cameraMove": "static_hold",
+      "mediaSrc": "../../output/clips/shot_05.png",
+      "captionLabel": "SHOT 05 · B2 · 1930s RUBBER HOSE"
+    },
+    {
+      "id": "clip-06",
+      "shotNumber": 6,
+      "trackIndex": 0,
+      "startSec": 15,
+      "durationSec": 3,
+      "style": "rubber_hose_1930s",
+      "speaker": "narrator",
+      "cameraMove": "subtle_zoom_out",
+      "mediaSrc": "../../output/clips/shot_06.png",
+      "captionLabel": "SHOT 06 · B2 · 1930s RUBBER HOSE"
+    },
+    {
+      "id": "clip-07",
+      "shotNumber": 7,
+      "trackIndex": 0,
+      "startSec": 18,
+      "durationSec": 3,
+      "style": "rubber_hose_1930s",
+      "speaker": "narrator",
+      "cameraMove": "slow_pan_right",
+      "mediaSrc": "../../output/clips/shot_07.png",
+      "captionLabel": "SHOT 07 · B2 · 1930s RUBBER HOSE"
+    },
+    {
+      "id": "clip-08",
+      "shotNumber": 8,
+      "trackIndex": 0,
+      "startSec": 21,
+      "durationSec": 3,
+      "style": "rubber_hose_1930s",
+      "speaker": "narrator",
+      "cameraMove": "slow_push_in",
+      "mediaSrc": "../../output/clips/shot_08.png",
+      "captionLabel": "SHOT 08 · B2 · 1930s RUBBER HOSE"
+    },
+    {
+      "id": "clip-09",
+      "shotNumber": 9,
+      "trackIndex": 0,
+      "startSec": 24,
+      "durationSec": 3,
+      "style": "rubber_hose_1930s",
+      "speaker": "narrator",
+      "cameraMove": "slow_push_in",
+      "mediaSrc": "../../output/clips/shot_09.png",
+      "captionLabel": "SHOT 09 · B2 · 1930s RUBBER HOSE"
+    },
+    {
+      "id": "clip-10",
+      "shotNumber": 10,
+      "trackIndex": 0,
+      "startSec": 27,
+      "durationSec": 3,
+      "style": "rubber_hose_1930s",
+      "speaker": "narrator",
+      "cameraMove": "static_hold",
+      "mediaSrc": "../../output/clips/shot_10.png",
+      "captionLabel": "SHOT 10 · B3 · 1930s RUBBER HOSE"
+    },
+    {
+      "id": "clip-11",
+      "shotNumber": 11,
+      "trackIndex": 0,
+      "startSec": 30,
+      "durationSec": 3,
+      "style": "rubber_hose_1930s",
+      "speaker": "narrator",
+      "cameraMove": "subtle_zoom_out",
+      "mediaSrc": "../../output/clips/shot_11.png",
+      "captionLabel": "SHOT 11 · B3 · 1930s RUBBER HOSE"
+    },
+    {
+      "id": "clip-12",
+      "shotNumber": 12,
+      "trackIndex": 0,
+      "startSec": 33,
+      "durationSec": 3,
+      "style": "rubber_hose_1930s",
+      "speaker": "narrator",
+      "cameraMove": "slow_push_in",
+      "mediaSrc": "../../output/clips/shot_12.png",
+      "captionLabel": "SHOT 12 · B3 · 1930s RUBBER HOSE"
+    },
+    {
+      "id": "clip-13",
+      "shotNumber": 13,
+      "trackIndex": 0,
+      "startSec": 36,
+      "durationSec": 3,
+      "style": "rubber_hose_1930s",
+      "speaker": "narrator",
+      "cameraMove": "static_hold",
+      "mediaSrc": "../../output/clips/shot_13.png",
+      "captionLabel": "SHOT 13 · B3 · 1930s RUBBER HOSE"
+    },
+    {
+      "id": "clip-14",
+      "shotNumber": 14,
+      "trackIndex": 0,
+      "startSec": 39,
+      "durationSec": 3,
+      "style": "rubber_hose_1930s",
+      "speaker": "narrator",
+      "cameraMove": "slow_push_in",
+      "mediaSrc": "../../output/clips/shot_14.png",
+      "captionLabel": "SHOT 14 · B3 · 1930s RUBBER HOSE"
+    },
+    {
+      "id": "clip-15",
+      "shotNumber": 15,
+      "trackIndex": 0,
+      "startSec": 42,
+      "durationSec": 3,
+      "style": "rubber_hose_1930s",
+      "speaker": "narrator",
+      "cameraMove": "static_hold",
+      "mediaSrc": "../../output/clips/shot_15.png",
+      "captionLabel": "SHOT 15 · B3 · 1930s RUBBER HOSE"
+    },
+    {
+      "id": "clip-16",
+      "shotNumber": 16,
+      "trackIndex": 0,
+      "startSec": 45,
+      "durationSec": 3,
+      "style": "rubber_hose_1930s",
+      "speaker": "narrator",
+      "cameraMove": "slow_pan_right",
+      "mediaSrc": "../../output/clips/shot_16.png",
+      "captionLabel": "SHOT 16 · B3 · 1930s RUBBER HOSE"
+    },
+    {
+      "id": "clip-17",
+      "shotNumber": 17,
+      "trackIndex": 0,
+      "startSec": 48,
+      "durationSec": 3,
+      "style": "rubber_hose_1930s",
+      "speaker": "narrator",
+      "cameraMove": "static_hold",
+      "mediaSrc": "../../output/clips/shot_17.png",
+      "captionLabel": "SHOT 17 · B3 · 1930s RUBBER HOSE"
+    },
+    {
+      "id": "clip-18",
+      "shotNumber": 18,
+      "trackIndex": 0,
+      "startSec": 51,
+      "durationSec": 3,
+      "style": "rubber_hose_1930s",
+      "speaker": "narrator",
+      "cameraMove": "slow_push_in",
+      "mediaSrc": "../../output/clips/shot_18.png",
+      "captionLabel": "SHOT 18 · B3 · 1930s RUBBER HOSE"
+    },
+    {
+      "id": "clip-19",
+      "shotNumber": 19,
+      "trackIndex": 0,
+      "startSec": 54,
+      "durationSec": 3,
+      "style": "rubber_hose_1930s",
+      "speaker": "narrator",
+      "cameraMove": "static_hold",
+      "mediaSrc": "../../output/clips/shot_19.png",
+      "captionLabel": "SHOT 19 · B3 · 1930s RUBBER HOSE"
+    },
+    {
+      "id": "clip-20",
+      "shotNumber": 20,
+      "trackIndex": 0,
+      "startSec": 57,
+      "durationSec": 3,
+      "style": "rubber_hose_1930s",
+      "speaker": "narrator",
+      "cameraMove": "slow_pan_right",
+      "mediaSrc": "../../output/clips/shot_20.png",
+      "captionLabel": "SHOT 20 · B4 · 1930s RUBBER HOSE"
+    },
+    {
+      "id": "clip-21",
+      "shotNumber": 21,
+      "trackIndex": 0,
+      "startSec": 60,
+      "durationSec": 3,
+      "style": "rubber_hose_1930s",
+      "speaker": "narrator",
+      "cameraMove": "static_hold",
+      "mediaSrc": "../../output/clips/shot_21.png",
+      "captionLabel": "SHOT 21 · B4 · 1930s RUBBER HOSE"
+    },
+    {
+      "id": "clip-22",
+      "shotNumber": 22,
+      "trackIndex": 0,
+      "startSec": 63,
+      "durationSec": 3,
+      "style": "rubber_hose_1930s",
+      "speaker": "narrator",
+      "cameraMove": "slow_push_in",
+      "mediaSrc": "../../output/clips/shot_22.png",
+      "captionLabel": "SHOT 22 · B4 · 1930s RUBBER HOSE"
+    },
+    {
+      "id": "clip-23",
+      "shotNumber": 23,
+      "trackIndex": 0,
+      "startSec": 66,
+      "durationSec": 3,
+      "style": "rubber_hose_1930s",
+      "speaker": "narrator",
+      "cameraMove": "subtle_zoom_out",
+      "mediaSrc": "../../output/clips/shot_23.png",
+      "captionLabel": "SHOT 23 · B4 · 1930s RUBBER HOSE"
+    },
+    {
+      "id": "clip-24",
+      "shotNumber": 24,
+      "trackIndex": 0,
+      "startSec": 69,
+      "durationSec": 3,
+      "style": "rubber_hose_1930s",
+      "speaker": "narrator",
+      "cameraMove": "slow_push_in",
+      "mediaSrc": "../../output/clips/shot_24.png",
+      "captionLabel": "SHOT 24 · B4 · 1930s RUBBER HOSE"
+    },
+    {
+      "id": "clip-25",
+      "shotNumber": 25,
+      "trackIndex": 0,
+      "startSec": 72,
+      "durationSec": 3,
+      "style": "rubber_hose_1930s",
+      "speaker": "narrator",
+      "cameraMove": "static_hold",
+      "mediaSrc": "../../output/clips/shot_25.png",
+      "captionLabel": "SHOT 25 · B4 · 1930s RUBBER HOSE"
+    },
+    {
+      "id": "clip-26",
+      "shotNumber": 26,
+      "trackIndex": 0,
+      "startSec": 75,
+      "durationSec": 3,
+      "style": "rubber_hose_1930s",
+      "speaker": "narrator",
+      "cameraMove": "slow_push_in",
+      "mediaSrc": "../../output/clips/shot_26.png",
+      "captionLabel": "SHOT 26 · B4 · 1930s RUBBER HOSE"
+    },
+    {
+      "id": "clip-27",
+      "shotNumber": 27,
+      "trackIndex": 0,
+      "startSec": 78,
+      "durationSec": 3,
+      "style": "modern_2d",
+      "speaker": "naive",
+      "cameraMove": "static_hold",
+      "mediaSrc": "../../output/clips/shot_27.png",
+      "captionLabel": "SHOT 27 · B5 · MODERN 2D"
+    },
+    {
+      "id": "clip-28",
+      "shotNumber": 28,
+      "trackIndex": 0,
+      "startSec": 81,
+      "durationSec": 3,
+      "style": "modern_2d",
+      "speaker": "skeptic",
+      "cameraMove": "slow_push_in",
+      "mediaSrc": "../../output/clips/shot_28.png",
+      "captionLabel": "SHOT 28 · B5 · MODERN 2D"
+    },
+    {
+      "id": "clip-29",
+      "shotNumber": 29,
+      "trackIndex": 0,
+      "startSec": 84,
+      "durationSec": 3,
+      "style": "modern_2d",
+      "speaker": "skeptic",
+      "cameraMove": "static_hold",
+      "mediaSrc": "../../output/clips/shot_29.png",
+      "captionLabel": "SHOT 29 · B5 · MODERN 2D"
+    },
+    {
+      "id": "clip-30",
+      "shotNumber": 30,
+      "trackIndex": 0,
+      "startSec": 87,
+      "durationSec": 3,
+      "style": "modern_2d",
+      "speaker": "narrator",
+      "cameraMove": "subtle_zoom_out",
+      "mediaSrc": "../../output/clips/shot_30.png",
+      "captionLabel": "SHOT 30 · B5 · MODERN 2D"
+    }
+  ],
+  "subtitles": [
+    {
+      "id": "sub-1-1",
+      "text": "MI SARTÉN ES MAGIA",
+      "highlightWord": "MAGIA",
+      "startSec": 0,
+      "endSec": 3
+    },
+    {
+      "id": "sub-2-1",
+      "text": "UN QUÍMICO CASI INMORTAL",
+      "highlightWord": "INMORTAL",
+      "startSec": 3,
+      "endSec": 6
+    },
+    {
+      "id": "sub-3-1",
+      "text": "CORRE POR TU SANGRE",
+      "highlightWord": "SANGRE",
+      "startSec": 6,
+      "endSec": 9
+    },
+    {
+      "id": "sub-4-1",
+      "text": "1998 VIRGINIA OCCIDENTAL",
+      "highlightWord": "1998",
+      "startSec": 9,
+      "endSec": 12
+    },
+    {
+      "id": "sub-5-1",
+      "text": "UN ARROYO LLENO DE ESPUMA",
+      "highlightWord": "ESPUMA",
+      "startSec": 12,
+      "endSec": 15
+    },
+    {
+      "id": "sub-6-1",
+      "text": "190 VACAS MUERTAS",
+      "highlightWord": "MUERTAS",
+      "startSec": 15,
+      "endSec": 18
+    },
+    {
+      "id": "sub-7-1",
+      "text": "NADIE SE ATREVE A HABLAR",
+      "highlightWord": "NADIE",
+      "startSec": 18,
+      "endSec": 21
+    },
+    {
+      "id": "sub-8-1",
+      "text": "EL ABOGADO ROB BILOTT",
+      "highlightWord": "BILOTT",
+      "startSec": 21,
+      "endSec": 24
+    },
+    {
+      "id": "sub-9-1",
+      "text": "DEFENDÍA A LAS QUÍMICAS",
+      "highlightWord": "QUÍMICAS",
+      "startSec": 24,
+      "endSec": 27
+    },
+    {
+      "id": "sub-10-1",
+      "text": "DUPONT ENVÍA UNA TRAMPA",
+      "highlightWord": "TRAMPA",
+      "startSec": 27,
+      "endSec": 30
+    },
+    {
+      "id": "sub-11-1",
+      "text": "70.000 PÁGINAS DE CAOS",
+      "highlightWord": "70000",
+      "startSec": 30,
+      "endSec": 33
+    },
+    {
+      "id": "sub-12-1",
+      "text": "EL CÓDIGO SECRETO C8",
+      "highlightWord": "C8",
+      "startSec": 33,
+      "endSec": 36
+    },
+    {
+      "id": "sub-13-1",
+      "text": "INGREDIENTE DEL TEFLÓN",
+      "highlightWord": "TEFLÓN",
+      "startSec": 36,
+      "endSec": 39
+    },
+    {
+      "id": "sub-14-1",
+      "text": "LO SABÍAN DESDE 1961",
+      "highlightWord": "1961",
+      "startSec": 39,
+      "endSec": 42
+    },
+    {
+      "id": "sub-15-1",
+      "text": "DAÑO HEPÁTICO Y TUMORES",
+      "highlightWord": "TUMORES",
+      "startSec": 42,
+      "endSec": 45
+    },
+    {
+      "id": "sub-16-1",
+      "text": "7.000 TONELADAS AL RÍO",
+      "highlightWord": "7000",
+      "startSec": 45,
+      "endSec": 48
+    },
+    {
+      "id": "sub-17-1",
+      "text": "SU ENLACE NUNCA MUERE",
+      "highlightWord": "NUNCA",
+      "startSec": 48,
+      "endSec": 51
+    },
+    {
+      "id": "sub-18-1",
+      "text": "SOBREVIVE A SIGLOS ENTEROS",
+      "highlightWord": "SIGLOS",
+      "startSec": 51,
+      "endSec": 54
+    },
+    {
+      "id": "sub-19-1",
+      "text": "EL SILENCIO ERA RENTABLE",
+      "highlightWord": "RENTABLE",
+      "startSec": 54,
+      "endSec": 57
+    },
+    {
+      "id": "sub-20-1",
+      "text": "70.000 VECINOS ANALIZADOS",
+      "highlightWord": "ANALIZADOS",
+      "startSec": 57,
+      "endSec": 60
+    },
+    {
+      "id": "sub-21-1",
+      "text": "SEIS ENFERMEDADES GRAVES",
+      "highlightWord": "SEIS",
+      "startSec": 60,
+      "endSec": 63
+    },
+    {
+      "id": "sub-22-1",
+      "text": "BUSCARON SANGRE LIMPIA",
+      "highlightWord": "LIMPIA",
+      "startSec": 63,
+      "endSec": 66
+    },
+    {
+      "id": "sub-23-1",
+      "text": "99% DE LA HUMANIDAD",
+      "highlightWord": "99%",
+      "startSec": 66,
+      "endSec": 69
+    },
+    {
+      "id": "sub-24-1",
+      "text": "SANGRE DE 1950",
+      "highlightWord": "1950",
+      "startSec": 69,
+      "endSec": 72
+    },
+    {
+      "id": "sub-25-1",
+      "text": "LLUVIA EN LA ANTÁRTIDA",
+      "highlightWord": "ANTÁRTIDA",
+      "startSec": 72,
+      "endSec": 75
+    },
+    {
+      "id": "sub-26-1",
+      "text": "MILES DE PRIMOS QUÍMICOS",
+      "highlightWord": "MILES",
+      "startSec": 75,
+      "endSec": 78
+    },
+    {
+      "id": "sub-27-1",
+      "text": "¿TIRO MI SARTÉN NUEVA?",
+      "highlightWord": "SARTÉN",
+      "startSec": 78,
+      "endSec": 81
+    },
+    {
+      "id": "sub-28-1",
+      "text": "LLEGAS 70 AÑOS TARDE",
+      "highlightWord": "TARDE",
+      "startSec": 81,
+      "endSec": 84
+    },
+    {
+      "id": "sub-29-1",
+      "text": "EL HUEVO NO SE PEGÓ",
+      "highlightWord": "PEGÓ",
+      "startSec": 84,
+      "endSec": 87
+    },
+    {
+      "id": "sub-30-1",
+      "text": "SUSCRÍBETE A LOS ARCHIVOS",
+      "highlightWord": "ARCHIVOS",
+      "startSec": 87,
+      "endSec": 90
+    }
+  ]
+}

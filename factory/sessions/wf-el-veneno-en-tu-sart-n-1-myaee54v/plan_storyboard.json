@@ -1,0 +1,764 @@
+{
+  "id": "teflon-c8-1998",
+  "titleLine1": "EL VENENO EN TU SARTÉN",
+  "titleLine2": "(1998 — TEFLÓN / C8)",
+  "topic": "DuPont PFOA / C8 contamination scandal in Parkersburg, West Virginia (1998)",
+  "language": "es",
+  "totalDurationSec": 90,
+  "wordCount": 249,
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "codec": "h264",
+    "container": "mp4",
+    "backgroundHex": "#000000",
+    "videoWindow": {
+      "width": 1080,
+      "height": 608,
+      "centered": true
+    },
+    "filmGrainOpacity": 0.1,
+    "vignetteEnabled": true,
+    "subtitleHighlightHex": "#FFD400",
+    "headerLine2Mode": "muted_yellow"
+  },
+  "audio": {
+    "voiceTargetLufs": -14,
+    "voicePeakDb": -6,
+    "bgmGenre": "dark_vintage_jazz_swing",
+    "bgmRelativeDb": -24,
+    "maxSilenceGapSec": 0.15,
+    "sfxIntervalShots": 2,
+    "profiles": {
+      "naive": {
+        "id": "naive",
+        "voiceId": "el_voice_naive_01",
+        "stability": 0.42,
+        "similarityBoost": 0.75,
+        "highPassHz": 80,
+        "vintageCompression": false
+      },
+      "skeptic": {
+        "id": "skeptic",
+        "voiceId": "el_voice_skeptic_02",
+        "stability": 0.46,
+        "similarityBoost": 0.75,
+        "highPassHz": 80,
+        "vintageCompression": false
+      },
+      "narrator": {
+        "id": "narrator",
+        "voiceId": "el_voice_narrator_03",
+        "stability": 0.45,
+        "similarityBoost": 0.75,
+        "highPassHz": 140,
+        "vintageCompression": true
+      }
+    }
+  },
+  "shots": [
+    {
+      "shotNumber": 1,
+      "block": 1,
+      "startSec": 0,
+      "endSec": 3,
+      "durationSec": 3,
+      "speaker": "naive",
+      "narration": "Oye, mi sartén antiadherente nueva es pura magia.",
+      "style": "modern_2d",
+      "imagePromptEn": "Modern 2D adult cartoon illustration, clean bold ink outlines, flat moody cel shading, recurring Naive (wide-eyed curious character in hoodie) and Skeptic (tired cynical character with dark circles and trench coat), high contrast noir palette. Naive character in hoodie happily flipping an egg on a glossy black non-stick frying pan in a dim noir kitchen --no photorealistic, 3d render",
+      "i2vMotionPromptEn": "Slow push-in as the egg slides smoothly across the gleaming pan",
+      "cameraMove": "slow_push_in",
+      "lipSyncRequired": true,
+      "sfxCue": "pan_sizzle",
+      "subtitles": [
+        {
+          "text": "MI SARTÉN ES MAGIA",
+          "highlightWord": "MAGIA",
+          "startSec": 0,
+          "endSec": 3
+        }
+      ]
+    },
+    {
+      "shotNumber": 2,
+      "block": 1,
+      "startSec": 3,
+      "endSec": 6,
+      "durationSec": 3,
+      "speaker": "skeptic",
+      "narration": "Magia no, amigo. Es un químico casi inmortal.",
+      "style": "modern_2d",
+      "imagePromptEn": "Modern 2D adult cartoon illustration, clean bold ink outlines, flat moody cel shading, recurring Naive (wide-eyed curious character in hoodie) and Skeptic (tired cynical character with dark circles and trench coat), high contrast noir palette. Skeptic character in trench coat leaning against the kitchen counter with tired dark circles and raised eyebrow --no photorealistic, 3d render",
+      "i2vMotionPromptEn": "Static camera as Skeptic slowly tilts his head with a dry smirk",
+      "cameraMove": "static_hold",
+      "lipSyncRequired": true,
+      "sfxCue": null,
+      "subtitles": [
+        {
+          "text": "UN QUÍMICO CASI INMORTAL",
+          "highlightWord": "INMORTAL",
+          "startSec": 3,
+          "endSec": 6
+        }
+      ]
+    },
+    {
+      "shotNumber": 3,
+      "block": 1,
+      "startSec": 6,
+      "endSec": 9,
+      "durationSec": 3,
+      "speaker": "skeptic",
+      "narration": "Y hoy corre por tu sangre sin permiso.",
+      "style": "modern_2d",
+      "imagePromptEn": "Modern 2D adult cartoon illustration, clean bold ink outlines, flat moody cel shading, recurring Naive (wide-eyed curious character in hoodie) and Skeptic (tired cynical character with dark circles and trench coat), high contrast noir palette. Close-up of Naive freezing in shock while holding the spatula under harsh overhead kitchen light --no photorealistic, 3d render",
+      "i2vMotionPromptEn": "Slow push-in as Naive eyes widen in sudden dread",
+      "cameraMove": "slow_push_in",
+      "lipSyncRequired": true,
+      "sfxCue": "record_scratch",
+      "subtitles": [
+        {
+          "text": "CORRE POR TU SANGRE",
+          "highlightWord": "SANGRE",
+          "startSec": 6,
+          "endSec": 9
+        }
+      ]
+    },
+    {
+      "shotNumber": 4,
+      "block": 2,
+      "startSec": 9,
+      "endSec": 12,
+      "durationSec": 3,
+      "speaker": "narrator",
+      "narration": "Año mil novecientos noventa y ocho, Virginia Occidental.",
+      "style": "rubber_hose_1930s",
+      "imagePromptEn": "1930s Fleischer Studios Rubber Hose cartoon style, vintage monochrome sepia ink and paper grain, pie-cut eyes, rubbery limbs, dramatic noir chiaroscuro shadows, 16mm archival cel animation frame. Vintage 1930s monochrome map of Parkersburg West Virginia with ink clouds rolling over hills and smokestacks --no modern colors, 3d, smooth digital art",
+      "i2vMotionPromptEn": "Slow pan across the ink-drawn valley toward distant factory chimneys",
+      "cameraMove": "slow_pan_right",
+      "lipSyncRequired": false,
+      "sfxCue": "projector_click",
+      "subtitles": [
+        {
+          "text": "1998 VIRGINIA OCCIDENTAL",
+          "highlightWord": "1998",
+          "startSec": 9,
+          "endSec": 12
+        }
+      ]
+    },
+    {
+      "shotNumber": 5,
+      "block": 2,
+      "startSec": 12,
+      "endSec": 15,
+      "durationSec": 3,
+      "speaker": "narrator",
+      "narration": "El granjero Wilbur Tennant observa su arroyo espumoso.",
+      "style": "rubber_hose_1930s",
+      "imagePromptEn": "1930s Fleischer Studios Rubber Hose cartoon style, vintage monochrome sepia ink and paper grain, pie-cut eyes, rubbery limbs, dramatic noir chiaroscuro shadows, 16mm archival cel animation frame. Rubber hose cartoon farmer in overalls standing beside a creek overflowing with eerie glowing white foam --no modern colors, 3d, smooth digital art",
+      "i2vMotionPromptEn": "Static camera as thick white foam bubbles lazily down the ink creek",
+      "cameraMove": "static_hold",
+      "lipSyncRequired": false,
+      "sfxCue": null,
+      "subtitles": [
+        {
+          "text": "UN ARROYO LLENO DE ESPUMA",
+          "highlightWord": "ESPUMA",
+          "startSec": 12,
+          "endSec": 15
+        }
+      ]
+    },
+    {
+      "shotNumber": 6,
+      "block": 2,
+      "startSec": 15,
+      "endSec": 18,
+      "durationSec": 3,
+      "speaker": "narrator",
+      "narration": "Ciento noventa vacas mueren con dientes completamente negros.",
+      "style": "rubber_hose_1930s",
+      "imagePromptEn": "1930s Fleischer Studios Rubber Hose cartoon style, vintage monochrome sepia ink and paper grain, pie-cut eyes, rubbery limbs, dramatic noir chiaroscuro shadows, 16mm archival cel animation frame. Silhouettes of gaunt 1930s cartoon cattle collapsed in a bleak sepia pasture under a looming dark fence --no modern colors, 3d, smooth digital art",
+      "i2vMotionPromptEn": "Slow pull-out revealing the desolate ink pasture under swirling shadows",
+      "cameraMove": "subtle_zoom_out",
+      "lipSyncRequired": false,
+      "sfxCue": "low_boom",
+      "subtitles": [
+        {
+          "text": "190 VACAS MUERTAS",
+          "highlightWord": "MUERTAS",
+          "startSec": 15,
+          "endSec": 18
+        }
+      ]
+    },
+    {
+      "shotNumber": 7,
+      "block": 2,
+      "startSec": 18,
+      "endSec": 21,
+      "durationSec": 3,
+      "speaker": "narrator",
+      "narration": "Nadie en el pueblo se atreve a denunciarlo.",
+      "style": "rubber_hose_1930s",
+      "imagePromptEn": "1930s Fleischer Studios Rubber Hose cartoon style, vintage monochrome sepia ink and paper grain, pie-cut eyes, rubbery limbs, dramatic noir chiaroscuro shadows, 16mm archival cel animation frame. Row of 1930s rubber hose townsfolk closing window blinds simultaneously as giant factory shadows cover the street --no modern colors, 3d, smooth digital art",
+      "i2vMotionPromptEn": "Slow pan along the darkened street as window shades snap shut",
+      "cameraMove": "slow_pan_right",
+      "lipSyncRequired": false,
+      "sfxCue": null,
+      "subtitles": [
+        {
+          "text": "NADIE SE ATREVE A HABLAR",
+          "highlightWord": "NADIE",
+          "startSec": 18,
+          "endSec": 21
+        }
+      ]
+    },
+    {
+      "shotNumber": 8,
+      "block": 2,
+      "startSec": 21,
+      "endSec": 24,
+      "durationSec": 3,
+      "speaker": "narrator",
+      "narration": "Salvo un abogado corporativo llamado Rob Bilott.",
+      "style": "rubber_hose_1930s",
+      "imagePromptEn": "1930s Fleischer Studios Rubber Hose cartoon style, vintage monochrome sepia ink and paper grain, pie-cut eyes, rubbery limbs, dramatic noir chiaroscuro shadows, 16mm archival cel animation frame. Determined 1930s cartoon lawyer in sharp suit and glasses holding a VHS tape under a single noir desk lamp --no modern colors, 3d, smooth digital art",
+      "i2vMotionPromptEn": "Slow push-in on the lawyer adjusting his glasses in stark chiaroscuro",
+      "cameraMove": "slow_push_in",
+      "lipSyncRequired": false,
+      "sfxCue": "stamp_slam",
+      "subtitles": [
+        {
+          "text": "EL ABOGADO ROB BILOTT",
+          "highlightWord": "BILOTT",
+          "startSec": 21,
+          "endSec": 24
+        }
+      ]
+    },
+    {
+      "shotNumber": 9,
+      "block": 2,
+      "startSec": 24,
+      "endSec": 27,
+      "durationSec": 3,
+      "speaker": "narrator",
+      "narration": "Irónicamente, él solía defender a las mismas químicas.",
+      "style": "rubber_hose_1930s",
+      "imagePromptEn": "1930s Fleischer Studios Rubber Hose cartoon style, vintage monochrome sepia ink and paper grain, pie-cut eyes, rubbery limbs, dramatic noir chiaroscuro shadows, 16mm archival cel animation frame. Towering 1930s art-deco corporate skyscraper casting long jagged ink shadows over a tiny briefcase-carrying figure --no modern colors, 3d, smooth digital art",
+      "i2vMotionPromptEn": "Tilt up the towering monochrome skyscraper as storm clouds drift past",
+      "cameraMove": "slow_push_in",
+      "lipSyncRequired": false,
+      "sfxCue": null,
+      "subtitles": [
+        {
+          "text": "DEFENDÍA A LAS QUÍMICAS",
+          "highlightWord": "QUÍMICAS",
+          "startSec": 24,
+          "endSec": 27
+        }
+      ]
+    },
+    {
+      "shotNumber": 10,
+      "block": 3,
+      "startSec": 27,
+      "endSec": 30,
+      "durationSec": 3,
+      "speaker": "narrator",
+      "narration": "Bilott exige archivos y DuPont envía una trampa.",
+      "style": "rubber_hose_1930s",
+      "imagePromptEn": "1930s Fleischer Studios Rubber Hose cartoon style, vintage monochrome sepia ink and paper grain, pie-cut eyes, rubbery limbs, dramatic noir chiaroscuro shadows, 16mm archival cel animation frame. Cartoon freight elevator doors opening to reveal an avalanche of cardboard banker boxes stamped CONFIDENTIAL --no modern colors, 3d, smooth digital art",
+      "i2vMotionPromptEn": "Static camera as dust motes drift around towering stacks of archive boxes",
+      "cameraMove": "static_hold",
+      "lipSyncRequired": false,
+      "sfxCue": "whoosh",
+      "subtitles": [
+        {
+          "text": "DUPONT ENVÍA UNA TRAMPA",
+          "highlightWord": "TRAMPA",
+          "startSec": 27,
+          "endSec": 30
+        }
+      ]
+    },
+    {
+      "shotNumber": 11,
+      "block": 3,
+      "startSec": 30,
+      "endSec": 33,
+      "durationSec": 3,
+      "speaker": "narrator",
+      "narration": "Setenta mil páginas desordenadas para enterrar la verdad.",
+      "style": "rubber_hose_1930s",
+      "imagePromptEn": "1930s Fleischer Studios Rubber Hose cartoon style, vintage monochrome sepia ink and paper grain, pie-cut eyes, rubbery limbs, dramatic noir chiaroscuro shadows, 16mm archival cel animation frame. Rubber hose lawyer buried neck-deep in an ocean of flying sepia documents inside a dimly lit room --no modern colors, 3d, smooth digital art",
+      "i2vMotionPromptEn": "Slow pull-out showing mountains of paper engulfing the tiny desk lamp",
+      "cameraMove": "subtle_zoom_out",
+      "lipSyncRequired": false,
+      "sfxCue": null,
+      "subtitles": [
+        {
+          "text": "70.000 PÁGINAS DE CAOS",
+          "highlightWord": "70000",
+          "startSec": 30,
+          "endSec": 33
+        }
+      ]
+    },
+    {
+      "shotNumber": 12,
+      "block": 3,
+      "startSec": 33,
+      "endSec": 36,
+      "durationSec": 3,
+      "speaker": "narrator",
+      "narration": "Hasta que encuentra un código repetido: C-Ocho.",
+      "style": "rubber_hose_1930s",
+      "imagePromptEn": "1930s Fleischer Studios Rubber Hose cartoon style, vintage monochrome sepia ink and paper grain, pie-cut eyes, rubbery limbs, dramatic noir chiaroscuro shadows, 16mm archival cel animation frame. Extreme close-up of a magnifying glass hovering over a yellowed memo with the bold ink code C-8 circled --no modern colors, 3d, smooth digital art",
+      "i2vMotionPromptEn": "Slow push-in through the magnifying lens onto the stark ink letters C-8",
+      "cameraMove": "slow_push_in",
+      "lipSyncRequired": false,
+      "sfxCue": "stamp_slam",
+      "subtitles": [
+        {
+          "text": "EL CÓDIGO SECRETO C8",
+          "highlightWord": "C8",
+          "startSec": 33,
+          "endSec": 36
+        }
+      ]
+    },
+    {
+      "shotNumber": 13,
+      "block": 3,
+      "startSec": 36,
+      "endSec": 39,
+      "durationSec": 3,
+      "speaker": "narrator",
+      "narration": "Un compuesto sintético usado para fabricar el Teflón.",
+      "style": "rubber_hose_1930s",
+      "imagePromptEn": "1930s Fleischer Studios Rubber Hose cartoon style, vintage monochrome sepia ink and paper grain, pie-cut eyes, rubbery limbs, dramatic noir chiaroscuro shadows, 16mm archival cel animation frame. 1930s rubber hose laboratory conveyor belt coating endless black frying pans with glowing ink mist --no modern colors, 3d, smooth digital art",
+      "i2vMotionPromptEn": "Static camera as silhouettes of frying pans march steadily along the belt",
+      "cameraMove": "static_hold",
+      "lipSyncRequired": false,
+      "sfxCue": null,
+      "subtitles": [
+        {
+          "text": "INGREDIENTE DEL TEFLÓN",
+          "highlightWord": "TEFLÓN",
+          "startSec": 36,
+          "endSec": 39
+        }
+      ]
+    },
+    {
+      "shotNumber": 14,
+      "block": 3,
+      "startSec": 39,
+      "endSec": 42,
+      "durationSec": 3,
+      "speaker": "narrator",
+      "narration": "Los archivos prueban que DuPont lo sabía desde 1961.",
+      "style": "rubber_hose_1930s",
+      "imagePromptEn": "1930s Fleischer Studios Rubber Hose cartoon style, vintage monochrome sepia ink and paper grain, pie-cut eyes, rubbery limbs, dramatic noir chiaroscuro shadows, 16mm archival cel animation frame. 1930s cartoon executives in tall shadows locking a warning report inside an iron vault stamped 1961 --no modern colors, 3d, smooth digital art",
+      "i2vMotionPromptEn": "Slow push-in as the heavy iron vault wheel turns shut",
+      "cameraMove": "slow_push_in",
+      "lipSyncRequired": false,
+      "sfxCue": "low_boom",
+      "subtitles": [
+        {
+          "text": "LO SABÍAN DESDE 1961",
+          "highlightWord": "1961",
+          "startSec": 39,
+          "endSec": 42
+        }
+      ]
+    },
+    {
+      "shotNumber": 15,
+      "block": 3,
+      "startSec": 42,
+      "endSec": 45,
+      "durationSec": 3,
+      "speaker": "narrator",
+      "narration": "Sus propios ratones sufrieron daño hepático y tumores.",
+      "style": "rubber_hose_1930s",
+      "imagePromptEn": "1930s Fleischer Studios Rubber Hose cartoon style, vintage monochrome sepia ink and paper grain, pie-cut eyes, rubbery limbs, dramatic noir chiaroscuro shadows, 16mm archival cel animation frame. Vintage 1930s medical chart with jagged downward ink graphs and a smoking laboratory beaker on a dark table --no modern colors, 3d, smooth digital art",
+      "i2vMotionPromptEn": "Static camera as dark ink vapor curls upward from the laboratory beaker",
+      "cameraMove": "static_hold",
+      "lipSyncRequired": false,
+      "sfxCue": null,
+      "subtitles": [
+        {
+          "text": "DAÑO HEPÁTICO Y TUMORES",
+          "highlightWord": "TUMORES",
+          "startSec": 42,
+          "endSec": 45
+        }
+      ]
+    },
+    {
+      "shotNumber": 16,
+      "block": 3,
+      "startSec": 45,
+      "endSec": 48,
+      "durationSec": 3,
+      "speaker": "narrator",
+      "narration": "Aun así, vertieron siete mil toneladas al río.",
+      "style": "rubber_hose_1930s",
+      "imagePromptEn": "1930s Fleischer Studios Rubber Hose cartoon style, vintage monochrome sepia ink and paper grain, pie-cut eyes, rubbery limbs, dramatic noir chiaroscuro shadows, 16mm archival cel animation frame. Giant 1930s industrial iron pipe gushing thick black sludge into a winding river beside a sleeping town --no modern colors, 3d, smooth digital art",
+      "i2vMotionPromptEn": "Slow pan following the dark sludge pouring out of the giant pipe",
+      "cameraMove": "slow_pan_right",
+      "lipSyncRequired": false,
+      "sfxCue": "projector_click",
+      "subtitles": [
+        {
+          "text": "7.000 TONELADAS AL RÍO",
+          "highlightWord": "7000",
+          "startSec": 45,
+          "endSec": 48
+        }
+      ]
+    },
+    {
+      "shotNumber": 17,
+      "block": 3,
+      "startSec": 48,
+      "endSec": 51,
+      "durationSec": 3,
+      "speaker": "narrator",
+      "narration": "Piénsalo así: su enlace químico nunca se rompe.",
+      "style": "rubber_hose_1930s",
+      "imagePromptEn": "1930s Fleischer Studios Rubber Hose cartoon style, vintage monochrome sepia ink and paper grain, pie-cut eyes, rubbery limbs, dramatic noir chiaroscuro shadows, 16mm archival cel animation frame. Stylized 1930s cartoon carbon and fluorine atoms handcuffed together with massive iron chains in void space --no modern colors, 3d, smooth digital art",
+      "i2vMotionPromptEn": "Static camera as the chained ink molecule vibrates stubbornly without breaking",
+      "cameraMove": "static_hold",
+      "lipSyncRequired": false,
+      "sfxCue": null,
+      "subtitles": [
+        {
+          "text": "SU ENLACE NUNCA MUERE",
+          "highlightWord": "NUNCA",
+          "startSec": 48,
+          "endSec": 51
+        }
+      ]
+    },
+    {
+      "shotNumber": 18,
+      "block": 3,
+      "startSec": 51,
+      "endSec": 54,
+      "durationSec": 3,
+      "speaker": "narrator",
+      "narration": "Una gota sobrevive a imperios, guerras y siglos.",
+      "style": "rubber_hose_1930s",
+      "imagePromptEn": "1930s Fleischer Studios Rubber Hose cartoon style, vintage monochrome sepia ink and paper grain, pie-cut eyes, rubbery limbs, dramatic noir chiaroscuro shadows, 16mm archival cel animation frame. Single gleaming dark ink drop floating intact above crumbling 1930s hourglasses and broken pocket watches --no modern colors, 3d, smooth digital art",
+      "i2vMotionPromptEn": "Slow push-in on the indestructible drop as sand falls endlessly below",
+      "cameraMove": "slow_push_in",
+      "lipSyncRequired": false,
+      "sfxCue": "low_boom",
+      "subtitles": [
+        {
+          "text": "SOBREVIVE A SIGLOS ENTEROS",
+          "highlightWord": "SIGLOS",
+          "startSec": 51,
+          "endSec": 54
+        }
+      ]
+    },
+    {
+      "shotNumber": 19,
+      "block": 3,
+      "startSec": 54,
+      "endSec": 57,
+      "durationSec": 3,
+      "speaker": "narrator",
+      "narration": "Por mil millones al año, el silencio era rentable.",
+      "style": "rubber_hose_1930s",
+      "imagePromptEn": "1930s Fleischer Studios Rubber Hose cartoon style, vintage monochrome sepia ink and paper grain, pie-cut eyes, rubbery limbs, dramatic noir chiaroscuro shadows, 16mm archival cel animation frame. Vintage 1930s brass balance scale weighing towering bags of coins against a tiny dripping skull --no modern colors, 3d, smooth digital art",
+      "i2vMotionPromptEn": "Static camera as the coin side of the brass scale tips heavily downward",
+      "cameraMove": "static_hold",
+      "lipSyncRequired": false,
+      "sfxCue": null,
+      "subtitles": [
+        {
+          "text": "EL SILENCIO ERA RENTABLE",
+          "highlightWord": "RENTABLE",
+          "startSec": 54,
+          "endSec": 57
+        }
+      ]
+    },
+    {
+      "shotNumber": 20,
+      "block": 4,
+      "startSec": 57,
+      "endSec": 60,
+      "durationSec": 3,
+      "speaker": "narrator",
+      "narration": "Cuando un estudio analizó setenta mil vecinos locales.",
+      "style": "rubber_hose_1930s",
+      "imagePromptEn": "1930s Fleischer Studios Rubber Hose cartoon style, vintage monochrome sepia ink and paper grain, pie-cut eyes, rubbery limbs, dramatic noir chiaroscuro shadows, 16mm archival cel animation frame. Long queue of 1930s rubber hose townspeople winding toward a vintage clinic table filled with glass vials --no modern colors, 3d, smooth digital art",
+      "i2vMotionPromptEn": "Slow pan along the somber ink queue waiting outside the clinic",
+      "cameraMove": "slow_pan_right",
+      "lipSyncRequired": false,
+      "sfxCue": "stamp_slam",
+      "subtitles": [
+        {
+          "text": "70.000 VECINOS ANALIZADOS",
+          "highlightWord": "ANALIZADOS",
+          "startSec": 57,
+          "endSec": 60
+        }
+      ]
+    },
+    {
+      "shotNumber": 21,
+      "block": 4,
+      "startSec": 60,
+      "endSec": 63,
+      "durationSec": 3,
+      "speaker": "narrator",
+      "narration": "Confirmaron seis enfermedades graves ligadas al compuesto.",
+      "style": "rubber_hose_1930s",
+      "imagePromptEn": "1930s Fleischer Studios Rubber Hose cartoon style, vintage monochrome sepia ink and paper grain, pie-cut eyes, rubbery limbs, dramatic noir chiaroscuro shadows, 16mm archival cel animation frame. Six stark 1930s medical file folders slamming onto a wooden desk with red-ink-style dark stamps --no modern colors, 3d, smooth digital art",
+      "i2vMotionPromptEn": "Static camera as dust rises from the stack of stamped clinical folders",
+      "cameraMove": "static_hold",
+      "lipSyncRequired": false,
+      "sfxCue": null,
+      "subtitles": [
+        {
+          "text": "SEIS ENFERMEDADES GRAVES",
+          "highlightWord": "SEIS",
+          "startSec": 60,
+          "endSec": 63
+        }
+      ]
+    },
+    {
+      "shotNumber": 22,
+      "block": 4,
+      "startSec": 63,
+      "endSec": 66,
+      "durationSec": 3,
+      "speaker": "narrator",
+      "narration": "Pero lo más aterrador vino al buscar muestras limpias.",
+      "style": "rubber_hose_1930s",
+      "imagePromptEn": "1930s Fleischer Studios Rubber Hose cartoon style, vintage monochrome sepia ink and paper grain, pie-cut eyes, rubbery limbs, dramatic noir chiaroscuro shadows, 16mm archival cel animation frame. 1930s cartoon scientist peering nervously into a vintage microscope surrounded by empty test tubes --no modern colors, 3d, smooth digital art",
+      "i2vMotionPromptEn": "Slow push-in on the scientist wide pie-cut eyes reflecting the lens",
+      "cameraMove": "slow_push_in",
+      "lipSyncRequired": false,
+      "sfxCue": "whoosh",
+      "subtitles": [
+        {
+          "text": "BUSCARON SANGRE LIMPIA",
+          "highlightWord": "LIMPIA",
+          "startSec": 63,
+          "endSec": 66
+        }
+      ]
+    },
+    {
+      "shotNumber": 23,
+      "block": 4,
+      "startSec": 66,
+      "endSec": 69,
+      "durationSec": 3,
+      "speaker": "narrator",
+      "narration": "No hallaron sangre humana sin C-Ocho en todo el planeta.",
+      "style": "rubber_hose_1930s",
+      "imagePromptEn": "1930s Fleischer Studios Rubber Hose cartoon style, vintage monochrome sepia ink and paper grain, pie-cut eyes, rubbery limbs, dramatic noir chiaroscuro shadows, 16mm archival cel animation frame. Vintage 1930s spinning globe completely wrapped in dark ink tentacles radiating from a single factory --no modern colors, 3d, smooth digital art",
+      "i2vMotionPromptEn": "Slow pull-out as the ink-stained globe rotates slowly in dark void",
+      "cameraMove": "subtle_zoom_out",
+      "lipSyncRequired": false,
+      "sfxCue": null,
+      "subtitles": [
+        {
+          "text": "99% DE LA HUMANIDAD",
+          "highlightWord": "99%",
+          "startSec": 66,
+          "endSec": 69
+        }
+      ]
+    },
+    {
+      "shotNumber": 24,
+      "block": 4,
+      "startSec": 69,
+      "endSec": 72,
+      "durationSec": 3,
+      "speaker": "narrator",
+      "narration": "Tuvieron que usar sangre congelada de mil novecientos cincuenta.",
+      "style": "rubber_hose_1930s",
+      "imagePromptEn": "1930s Fleischer Studios Rubber Hose cartoon style, vintage monochrome sepia ink and paper grain, pie-cut eyes, rubbery limbs, dramatic noir chiaroscuro shadows, 16mm archival cel animation frame. Frost-covered 1950s military archive freezer drawer opening to reveal a single intact glass vial --no modern colors, 3d, smooth digital art",
+      "i2vMotionPromptEn": "Slow push-in as cold mist spills out of the vintage archive drawer",
+      "cameraMove": "slow_push_in",
+      "lipSyncRequired": false,
+      "sfxCue": "projector_click",
+      "subtitles": [
+        {
+          "text": "SANGRE DE 1950",
+          "highlightWord": "1950",
+          "startSec": 69,
+          "endSec": 72
+        }
+      ]
+    },
+    {
+      "shotNumber": 25,
+      "block": 4,
+      "startSec": 72,
+      "endSec": 75,
+      "durationSec": 3,
+      "speaker": "narrator",
+      "narration": "Hoy cae hasta en la lluvia de la Antártida.",
+      "style": "rubber_hose_1930s",
+      "imagePromptEn": "1930s Fleischer Studios Rubber Hose cartoon style, vintage monochrome sepia ink and paper grain, pie-cut eyes, rubbery limbs, dramatic noir chiaroscuro shadows, 16mm archival cel animation frame. Bleak 1930s rubber hose Antarctic icebergs pelted by dark falling ink rain under heavy monochrome clouds --no modern colors, 3d, smooth digital art",
+      "i2vMotionPromptEn": "Static camera as relentless dark ink rain falls across silent icebergs",
+      "cameraMove": "static_hold",
+      "lipSyncRequired": false,
+      "sfxCue": null,
+      "subtitles": [
+        {
+          "text": "LLUVIA EN LA ANTÁRTIDA",
+          "highlightWord": "ANTÁRTIDA",
+          "startSec": 72,
+          "endSec": 75
+        }
+      ]
+    },
+    {
+      "shotNumber": 26,
+      "block": 4,
+      "startSec": 75,
+      "endSec": 78,
+      "durationSec": 3,
+      "speaker": "narrator",
+      "narration": "Retiraron el C-Ocho, pero crearon miles de primos iguales.",
+      "style": "rubber_hose_1930s",
+      "imagePromptEn": "1930s Fleischer Studios Rubber Hose cartoon style, vintage monochrome sepia ink and paper grain, pie-cut eyes, rubbery limbs, dramatic noir chiaroscuro shadows, 16mm archival cel animation frame. 1930s cartoon hydra of chemical flasks labeled GenX and PFAS sprouting from a cracked C8 barrel --no modern colors, 3d, smooth digital art",
+      "i2vMotionPromptEn": "Slow push-in as dozens of identical labeled flasks glow in shadow",
+      "cameraMove": "slow_push_in",
+      "lipSyncRequired": false,
+      "sfxCue": "low_boom",
+      "subtitles": [
+        {
+          "text": "MILES DE PRIMOS QUÍMICOS",
+          "highlightWord": "MILES",
+          "startSec": 75,
+          "endSec": 78
+        }
+      ]
+    },
+    {
+      "shotNumber": 27,
+      "block": 5,
+      "startSec": 78,
+      "endSec": 81,
+      "durationSec": 3,
+      "speaker": "naive",
+      "narration": "Espera... ¿entonces tiro mi sartén nueva a la basura?",
+      "style": "modern_2d",
+      "imagePromptEn": "Modern 2D adult cartoon illustration, clean bold ink outlines, flat moody cel shading, recurring Naive (wide-eyed curious character in hoodie) and Skeptic (tired cynical character with dark circles and trench coat), high contrast noir palette. Naive character in hoodie staring in horror at the shiny frying pan held at arm length in the dim kitchen --no photorealistic, 3d render",
+      "i2vMotionPromptEn": "Static camera as Naive slowly lowers the pan with trembling hands",
+      "cameraMove": "static_hold",
+      "lipSyncRequired": true,
+      "sfxCue": "record_scratch",
+      "subtitles": [
+        {
+          "text": "¿TIRO MI SARTÉN NUEVA?",
+          "highlightWord": "SARTÉN",
+          "startSec": 78,
+          "endSec": 81
+        }
+      ]
+    },
+    {
+      "shotNumber": 28,
+      "block": 5,
+      "startSec": 81,
+      "endSec": 84,
+      "durationSec": 3,
+      "speaker": "skeptic",
+      "narration": "Llegas setenta años tarde. Ya está en tu lluvia.",
+      "style": "modern_2d",
+      "imagePromptEn": "Modern 2D adult cartoon illustration, clean bold ink outlines, flat moody cel shading, recurring Naive (wide-eyed curious character in hoodie) and Skeptic (tired cynical character with dark circles and trench coat), high contrast noir palette. Skeptic character in trench coat sipping black coffee beside a rain-streaked noir kitchen window --no photorealistic, 3d render",
+      "i2vMotionPromptEn": "Slow push-in as raindrops streak slowly down the dark window glass",
+      "cameraMove": "slow_push_in",
+      "lipSyncRequired": true,
+      "sfxCue": null,
+      "subtitles": [
+        {
+          "text": "LLEGAS 70 AÑOS TARDE",
+          "highlightWord": "TARDE",
+          "startSec": 81,
+          "endSec": 84
+        }
+      ]
+    },
+    {
+      "shotNumber": 29,
+      "block": 5,
+      "startSec": 84,
+      "endSec": 87,
+      "durationSec": 3,
+      "speaker": "skeptic",
+      "narration": "Pero al menos el huevo no se pegó, ¿verdad?",
+      "style": "modern_2d",
+      "imagePromptEn": "Modern 2D adult cartoon illustration, clean bold ink outlines, flat moody cel shading, recurring Naive (wide-eyed curious character in hoodie) and Skeptic (tired cynical character with dark circles and trench coat), high contrast noir palette. Close-up of Skeptic raising his coffee mug in deadpan dark humor while Naive stares blankly --no photorealistic, 3d render",
+      "i2vMotionPromptEn": "Static camera as Skeptic takes a slow deadpan sip of coffee",
+      "cameraMove": "static_hold",
+      "lipSyncRequired": true,
+      "sfxCue": "stamp_slam",
+      "subtitles": [
+        {
+          "text": "EL HUEVO NO SE PEGÓ",
+          "highlightWord": "PEGÓ",
+          "startSec": 84,
+          "endSec": 87
+        }
+      ]
+    },
+    {
+      "shotNumber": 30,
+      "block": 5,
+      "startSec": 87,
+      "endSec": 90,
+      "durationSec": 3,
+      "speaker": "narrator",
+      "narration": "Suscríbete si quieres saber qué más esconden los archivos.",
+      "style": "modern_2d",
+      "imagePromptEn": "Modern 2D adult cartoon illustration, clean bold ink outlines, flat moody cel shading, recurring Naive (wide-eyed curious character in hoodie) and Skeptic (tired cynical character with dark circles and trench coat), high contrast noir palette. Noir archive folder closing slowly on a black desk with a glowing yellow bookmark ribbon --no photorealistic, 3d render",
+      "i2vMotionPromptEn": "Slow pull-out as shadows envelop the closed noir archive dossier",
+      "cameraMove": "subtle_zoom_out",
+      "lipSyncRequired": true,
+      "sfxCue": "projector_click",
+      "subtitles": [
+        {
+          "text": "SUSCRÍBETE A LOS ARCHIVOS",
+          "highlightWord": "ARCHIVOS",
+          "startSec": 87,
+          "endSec": 90
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Parkersburg PFOA Contamination Historical Archive (1998)",
+      "url": "https://archive.example.org/history/parkersburg-c8-1998",
+      "snippet": "In 1998, West Virginia farmer Wilbur Tennant documented 190 dead cattle near Dry Run landfill, triggering attorney Robert Bilott's discovery of internal DuPont PFOA (C8) memos."
+    },
+    {
+      "title": "C8 Science Panel Epidemiological Findings",
+      "url": "https://archive.example.org/science/c8-panel-report",
+      "snippet": "Independent studies of 69,000 residents linked PFOA exposure to six serious medical conditions while blood tests revealed near-universal global persistence."
+    }
+  ]
+}

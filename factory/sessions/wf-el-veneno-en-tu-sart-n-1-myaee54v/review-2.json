@@ -1,0 +1,17 @@
+{
+  "sessionId": "review-2-myaee5lr",
+  "workItemId": "wf-el-veneno-en-tu-sart-n-1-myaee54v",
+  "buildingSessionId": "building-2-myaee5lf",
+  "attempt": 2,
+  "reviewedAt": "2026-12-30T17:17:28.195Z",
+  "verdict": "approved",
+  "evidenceChecksPassed": true,
+  "checks": {
+    "bloodValidationPassed": true,
+    "hyperFramesValid": true,
+    "mediaHarnessPassed": true,
+    "registryGatePassed": true
+  },
+  "findings": [],
+  "summary": "Independent review review-2-myaee5lr APPROVED build building-2-myaee5lf (Blood=blood, AUC=0.977)."
+}

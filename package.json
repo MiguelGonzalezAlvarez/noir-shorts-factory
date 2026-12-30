@@ -11,6 +11,7 @@
     "fmt:write": "bun fmt --no-script orchestrator templates/hyperframes package.json tsconfig.json",
     "test": "bun test",
     "pipeline": "bun run orchestrator/src/cli.ts",
+    "factory": "bun run orchestrator/src/factory/cli.ts",
     "registry": "bun run orchestrator/src/cli.ts registry",
     "hyperframes:build": "bun run orchestrator/src/cli.ts hyperframes"
   },

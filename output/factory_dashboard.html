@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Noir Shorts Factory — AI Software Factory Dashboard</title>
+    <style>
+      :root {
+        --bg: #090b10;
+        --panel: #111520;
+        --card: #171c2b;
+        --border: #252c40;
+        --text: #eef2ff;
+        --muted: #98a2b3;
+        --gold: #ffd400;
+        --green: #22c55e;
+        --amber: #f59e0b;
+        --blue: #38bdf8;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+        padding: 24px;
+        line-height: 1.45;
+      }
+      .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 16px;
+        margin-bottom: 24px;
+      }
+      .top-bar h1 { font-size: 22px; letter-spacing: 0.04em; text-transform: uppercase; }
+      .top-bar h1 span { color: var(--gold); }
+      .subtitle { color: var(--muted); font-size: 13px; margin-top: 4px; }
+      .stats { display: flex; gap: 12px; }
+      .stat-pill {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 8px 14px;
+        font-size: 12px;
+      }
+      .stat-pill strong { color: var(--gold); margin-left: 6px; }
+      h2 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 12px; }
+      .kanban {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(170px, 1fr));
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+      .kanban-col {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        min-height: 220px;
+      }
+      .col-header {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+      .col-header .count { color: var(--gold); }
+      .col-body { padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+      .work-card, .review-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 12px;
+      }
+      .review-card.is-pass { border-left: 3px solid var(--green); }
+      .review-card.is-loop { border-left: 3px solid var(--amber); }
+      .work-card h4, .review-card h4 { font-size: 13px; margin: 6px 0 4px; }
+      .work-card code, .review-card code { color: var(--blue); font-size: 11px; }
+      .card-meta { display: flex; flex-wrap: wrap; gap: 4px; }
+      .badge {
+        display: inline-block;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 10px;
+        font-weight: 700;
+        background: #1f273c;
+        color: var(--text);
+      }
+      .badge.pass { background: rgba(34, 197, 94, 0.2); color: var(--green); }
+      .badge.loop { background: rgba(245, 158, 11, 0.2); color: var(--amber); }
+      .badge.gate { background: rgba(255, 212, 0, 0.2); color: var(--gold); }
+      .badge.source { background: rgba(56, 189, 248, 0.18); color: var(--blue); }
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px;
+      }
+      .review-grid { display: grid; gap: 10px; }
+      .session-pair { display: flex; justify-content: space-between; margin-top: 8px; font-size: 11px; color: var(--muted); }
+      .trail-block { margin-bottom: 12px; }
+      .trail-list { list-style: none; margin-top: 6px; display: flex; flex-direction: column; gap: 5px; font-size: 12px; }
+      .trail-stage {
+        display: inline-block;
+        min-width: 68px;
+        color: var(--gold);
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 10px;
+      }
+      .lesson-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
+      table { width: 100%; border-collapse: collapse; font-size: 12px; }
+      th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
+      th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+      .empty-slot { color: var(--muted); font-size: 12px; font-style: italic; padding: 8px; }
+    </style>
+  </head>
+  <body>
+    <header class="top-bar">
+      <div>
+        <h1>NOIR SHORTS <span>AI SOFTWARE FACTORY</span></h1>
+        <p class="subtitle">Mastra 6-Stage Staged Automation · Blood Policy Core · Independent Review Sessions · Learning Memory</p>
+      </div>
+      <div class="stats">
+        <div class="stat-pill">Work Items<strong>1</strong></div>
+        <div class="stat-pill">Review Cards<strong>2</strong></div>
+        <div class="stat-pill">Lessons<strong>7</strong></div>
+        <div class="stat-pill">@champion<strong>run_11</strong></div>
+      </div>
+    </header>
+
+    <h2>Work Board (6 Stages: Intake → Triage → Planning → Building ↔ Review → Done)</h2>
+    <section class="kanban">
+      <section class="kanban-col" data-stage="intake">
+        <header class="col-header">
+          <span>1. Intake</span>
+          <span class="count">0</span>
+        </header>
+        <div class="col-body"><div class="empty-slot">No active items</div></div>
+      </section>
+
+      <section class="kanban-col" data-stage="triage">
+        <header class="col-header">
+          <span>2. Triage</span>
+          <span class="count">0</span>
+        </header>
+        <div class="col-body"><div class="empty-slot">No active items</div></div>
+      </section>
+
+      <section class="kanban-col" data-stage="planning">
+        <header class="col-header">
+          <span>3. Planning</span>
+          <span class="count">0</span>
+        </header>
+        <div class="col-body"><div class="empty-slot">No active items</div></div>
+      </section>
+
+      <section class="kanban-col" data-stage="building">
+        <header class="col-header">
+          <span>4. Building</span>
+          <span class="count">0</span>
+        </header>
+        <div class="col-body"><div class="empty-slot">No active items</div></div>
+      </section>
+
+      <section class="kanban-col" data-stage="review">
+        <header class="col-header">
+          <span>5. Review</span>
+          <span class="count">0</span>
+        </header>
+        <div class="col-body"><div class="empty-slot">No active items</div></div>
+      </section>
+
+      <section class="kanban-col" data-stage="done">
+        <header class="col-header">
+          <span>6. Done</span>
+          <span class="count">1</span>
+        </header>
+        <div class="col-body">
+          <article class="work-card">
+            <div class="card-meta">
+              <span class="badge source">GITHUB</span>
+              <span class="badge kind">short</span>
+              <span class="badge loop">loops: 1</span>
+              
+            </div>
+            <h4>El Veneno en Tu Sartén (1998 — Teflón / C8)</h4>
+            <code>wf-el-veneno-en-tu-sart-n-1-myaee54v</code>
+          </article></div>
+      </section></section>
+
+    <section class="grid-2">
+      <div class="panel">
+        <h2>Independent Review Board</h2>
+        <div class="review-grid">
+        <article class="review-card is-pass">
+          <div class="card-meta">
+            <span class="badge pass">APPROVED</span>
+            <span class="badge">attempt #2</span>
+            <span class="badge">findings: 0</span>
+          </div>
+          <h4>El Veneno en Tu Sartén (1998 — Teflón / C8)</h4>
+          <p>Independent review review-2-myaee5lr APPROVED build building-2-myaee5lf (Blood=blood, AUC=0.977).</p>
+          <div class="session-pair">
+            <span>Build: <code>building-2-myaee5lf</code></span>
+            <span>Review: <code>review-2-myaee5lr</code></span>
+          </div>
+        </article>
+
+        <article class="review-card is-loop">
+          <div class="card-meta">
+            <span class="badge loop">CHANGES_REQUESTED</span>
+            <span class="badge">attempt #1</span>
+            <span class="badge">findings: 1</span>
+          </div>
+          <h4>El Veneno en Tu Sartén (1998 — Teflón / C8)</h4>
+          <p>Independent review review-1-myaee565 requested changes (1 finding(s)) -&gt; looping back to building.</p>
+          <div class="session-pair">
+            <span>Build: <code>building-1-myaee55r</code></span>
+            <span>Review: <code>review-1-myaee565</code></span>
+          </div>
+        </article></div>
+      </div>
+      <div class="panel">
+        <h2>Context Trail &amp; Session Inspector</h2>
+        
+        <div class="trail-block">
+          <h4>El Veneno en Tu Sartén (1998 — Teflón / C8) <code>wf-el-veneno-en-tu-sart-n-1-myaee54v</code></h4>
+          <ul class="trail-list"><li><span class="trail-stage">intake</span> <strong>intake:github</strong> — Work item ingested from github: &quot;El Veneno en Tu Sartén (1998 — Teflón / C8)&quot;</li><li><span class="trail-stage">triage</span> <strong>agent:triage</strong> — Researched topic via Firecrawl (offline, 2 sources) and injected 4 factory lessons.</li><li><span class="trail-stage">planning</span> <strong>agent:planner</strong> — Compiled 5-block storyboard plan (30 shots, 90s, 249 words) with 4 acceptance criteria.</li><li><span class="trail-stage">building</span> <strong>agent:orchestrator</strong> — Plan approved; entering Building stage.</li><li><span class="trail-stage">review</span> <strong>session:building-1-myaee55r</strong> — Building session building-1-myaee55r completed; handing off to independent Review session review-1-myaee565.</li><li><span class="trail-stage">building</span> <strong>session:review-1-myaee565</strong> — Independent review requested changes (1 finding(s)); looping review -&gt; building (loop #1).</li><li><span class="trail-stage">review</span> <strong>session:building-2-myaee5lf</strong> — Building session building-2-myaee5lf completed; handing off to independent Review session review-2-myaee5lr.</li><li><span class="trail-stage">done</span> <strong>agent:factory-engine</strong> — Independent review passed &amp; 2 lesson(s) recorded; item moved to Done.</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="panel">
+        <h2>Learning Infrastructure (factory/learning/memory.json)</h2>
+        <ul class="lesson-list">
+      <li class="lesson-item">
+        <span class="badge">champion_promotion</span>
+        <strong>learn-007</strong>: Completed wf-el-veneno-en-tu-sart-n-1-myaee54v (El Veneno en Tu Sartén (1998 — Teflón / C8)) via 6-stage AI Software Factory with 1 review loop(s) and independent Blood + HyperFrames verification.
+      </li>
+
+      <li class="lesson-item">
+        <span class="badge">review_feedback</span>
+        <strong>learn-006</strong>: Review loop on wf-el-veneno-en-tu-sart-n-1-myaee54v: Re-verify stopword-free #FFD400 keywords and re-confirm Blood spec score in attempt #2.
+      </li>
+
+      <li class="lesson-item">
+        <span class="badge">architecture</span>
+        <strong>learn-005</strong>: Apply &gt;120Hz high-pass filter and vintage radio compression exclusively to the Narrator voice bus while keeping Naive and Skeptic clean Modern 2D voices at -14 LUFS.
+      </li>
+
+      <li class="lesson-item">
+        <span class="badge">review_feedback</span>
+        <strong>learn-004</strong>: Filter Spanish stopwords (que, a, y, de, no, la, el, en) when selecting #FFD400 highlight keywords and ensure zero subtitle gaps during active Block 5 speech.
+      </li>
+
+      <li class="lesson-item">
+        <span class="badge">failure_pattern</span>
+        <strong>learn-003</strong>: Use subtle luma-only 16mm film grain (sigma ~7) and libx264 -crf 24 -maxrate 3500k -bufsize 7000k to keep 90s 1080x1920 shorts under 50 MB without obscuring the soft radial vignette.
+      </li>
+
+      <li class="lesson-item">
+        <span class="badge">failure_pattern</span>
+        <strong>learn-002</strong>: I2V motion prompts must declare exactly one subject action and one camera move (slow push-in, slow zoom out, static camera, slow pan) to pass engine/styles.blood.
+      </li>
+
+      <li class="lesson-item">
+        <span class="badge">convention</span>
+        <strong>learn-001</strong>: Always anchor Teflon/C8 and canonical shorts to registry/sample_teflon_c8.json so Blood, Bun, HyperFrames, and FFmpeg share identical timing and subtitles.
+      </li></ul>
+      </div>
+      <div class="panel">
+        <h2>Model Registry (@champion / @challenger)</h2>
+        <table>
+          <thead>
+            <tr><th>Run ID</th><th>Model</th><th>AUC</th><th>Quality</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+      <tr>
+        <td><code>factory_wf-el-veneno-en-tu-sart-n-1-myaee54v_a2</code></td>
+        <td>noir-factory-v1.3</td>
+        <td>0.977</td>
+        <td>0.960</td>
+        <td><span class="badge ">challenger</span></td>
+      </tr>
+
+      <tr>
+        <td><code>factory_wf-el-veneno-en-tu-sart-n-1-myaee54v_a1</code></td>
+        <td>noir-factory-v1.3</td>
+        <td>0.977</td>
+        <td>0.960</td>
+        <td><span class="badge ">archived</span></td>
+      </tr>
+
+      <tr>
+        <td><code>run_12</code></td>
+        <td>noir-pipeline-v1.2</td>
+        <td>0.940</td>
+        <td>0.950</td>
+        <td><span class="badge ">archived</span></td>
+      </tr>
+
+      <tr>
+        <td><code>run_11</code></td>
+        <td>noir-pipeline-v1.1</td>
+        <td>0.890</td>
+        <td>0.910</td>
+        <td><span class="badge pass">champion</span></td>
+      </tr>
+
+      <tr>
+        <td><code>run_10</code></td>
+        <td>noir-pipeline-v1.0</td>
+        <td>0.840</td>
+        <td>0.860</td>
+        <td><span class="badge ">archived</span></td>
+      </tr></tbody>
+        </table>
+      </div>
+    </section>
+  </body>
+</html>
