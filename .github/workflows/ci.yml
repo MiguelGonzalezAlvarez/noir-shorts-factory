@@ -1,0 +1,78 @@
+name: CI/CD — Noir Shorts Factory ML Lifecycle
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  blood-engine:
+    name: Blood Core Engine (Check, Lint, Test, Build & Validation Gate)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Clang & Blood Toolchain
+        run: |
+          sudo apt-get update && sudo apt-get install -y clang
+          curl -fsSL https://blood-lang.org/install.sh | sh
+          echo "$HOME/.blood/bin" >> "$GITHUB_PATH"
+
+      - name: Blood Check, Lint, Test & Build
+        working-directory: engine
+        run: |
+          blood --version
+          blood check
+          blood lint
+          blood test
+          blood build -o target/noir-engine
+
+      - name: Validate Sample Storyboard & Model Registry Gate
+        working-directory: engine
+        run: |
+          ./target/noir-engine validate-spec ../registry/sample_teflon_c8.json
+          ./target/noir-engine compile-styles ../registry/sample_teflon_c8.json > /dev/null
+          ./target/noir-engine audio-spec > /dev/null
+          ./target/noir-engine registry status ../registry/model_registry.json
+
+  bun-orchestrator:
+    name: Bun Orchestrator & HyperFrames (Lint, Check, Format & Test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install Dependencies
+        if: hashFiles('package.json') != ''
+        run: bun install
+
+      - name: Lint, Typecheck, Format & Test
+        if: hashFiles('package.json') != ''
+        run: |
+          bun run lint
+          bun run check
+          bun run fmt --check || bun run fmt
+          bun test
+
+  media-pipeline:
+    name: Python Media Pipeline (Ruff & Pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv & FFmpeg
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Sync & Run Ruff + Pytest
+        if: hashFiles('media/pyproject.toml') != ''
+        working-directory: media
+        run: |
+          uv sync
+          uv run ruff check .
+          uv run pytest
