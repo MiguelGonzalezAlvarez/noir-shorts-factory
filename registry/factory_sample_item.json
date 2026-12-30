@@ -1,0 +1,31 @@
+{
+  "id": "work-teflon-c8-001",
+  "title": "Produce 90s Dark-History Short: El Veneno en tu Sartén (1998 — Teflón / C8)",
+  "kind": "feature",
+  "stage": "review",
+  "intake_source": "github",
+  "auto_approve": false,
+  "triage_approved": true,
+  "plan_approved": true,
+  "review_approved": true,
+  "building_session_id": "building-1",
+  "review_session_id": "review-1",
+  "review_loops": 1,
+  "evidence_checks_passed": true,
+  "acceptance_criteria": [
+    "Blood validate-spec score == 1.0 on 5-block 30-shot 90s storyboard",
+    "HyperFrames 1080x1920 manifest synced to canonical storyboard",
+    "FFmpeg MP4 verified: 1080x1920@30fps H.264, <50MB, -14 LUFS, <= -1.0 dBTP"
+  ],
+  "context_trail": [
+    "intake:github#1 — dark-history Teflon C8 topic requested",
+    "triage:firecrawl — verified 1998 Parkersburg Wilbur Tennant & Rob Bilott dossier",
+    "planning:blood — locked 5 blocks, 30 shots, 249 words, Style 1/2 anchors",
+    "building:session=building-1 — rendered MP4, 30 shot PNGs, HyperFrames manifest",
+    "review:session=review-1 — independent audit verified Blood + HyperFrames + FFprobe evidence"
+  ],
+  "lessons_recorded": [
+    "Keep single source of truth storyboard in registry/sample_teflon_c8.json across Blood, Bun, HyperFrames, and Python",
+    "Use subtle luma-only 16mm grain (~10%) and -maxrate 3500k to keep 90s 1080x1920 MP4 under 45 MB"
+  ]
+}

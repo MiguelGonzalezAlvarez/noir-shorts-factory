@@ -1,0 +1,41 @@
+{
+  "factory_name": "noir-shorts-factory",
+  "architecture": "Mastra AI Software Factory (https://mastra.ai/articles/what-is-ai-software-factory)",
+  "four_approaches": [
+    "Goal-driven execution",
+    "Staged automation",
+    "Learning infrastructure",
+    "Human workflow redesign"
+  ],
+  "stages": [
+    "intake",
+    "triage",
+    "planning",
+    "building",
+    "review",
+    "done"
+  ],
+  "allowed_transitions": [
+    { "from": "intake", "to": "triage" },
+    { "from": "triage", "to": "planning" },
+    { "from": "planning", "to": "building" },
+    { "from": "building", "to": "review" },
+    { "from": "review", "to": "building", "reason": "feedback_loop_on_findings" },
+    { "from": "review", "to": "done" }
+  ],
+  "intake_surfaces": ["github", "linear", "slack", "sentry", "cli"],
+  "approval_policy": {
+    "non_bug_human_gates": ["triage->planning", "planning->building", "review->done"],
+    "bug_fast_track": true,
+    "auto_approve_for_ci": true
+  },
+  "review_invariants": {
+    "independent_session_required": true,
+    "evidence_checks_required_for_done": true
+  },
+  "learning_rules": {
+    "inject_memory_at": ["triage", "planning"],
+    "record_lessons_at": ["review->building", "review->done"],
+    "context_follows_task": true
+  }
+}

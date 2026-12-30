@@ -213,3 +213,95 @@ test "model registry ml lifecycle register promote reject rollback" {
     assert rb.ok
     assert reg.champion_run_id == "run_10"
 }
+
+fn sample_factory_work_item() -> FactoryWorkItem {
+    FactoryWorkItem {
+        id: "work-001",
+        title: "Generate Teflon C8 Dark History Short",
+        kind: "feature",
+        stage: "intake",
+        intake_source: "github",
+        auto_approve: false,
+        triage_approved: false,
+        plan_approved: false,
+        review_approved: false,
+        building_session_id: "",
+        review_session_id: "",
+        review_loops: 0,
+        evidence_checks_passed: false,
+        acceptance_criteria: ["1080x1920@30fps", "Blood score 1.0"],
+        context_trail: ["intake:github#1"],
+        lessons_recorded: [],
+    }
+}
+
+test "factory 6-stage lifecycle and review-to-building feedback loop" {
+    let item = sample_factory_work_item()
+    assert validate_factory_transition("intake", "triage", item).valid
+
+    // Human gate blocks triage -> planning until triage_approved == true
+    assert !validate_factory_transition("triage", "planning", item).valid
+    item.triage_approved = true
+    assert validate_factory_transition("triage", "planning", item).valid
+
+    // Human gate blocks planning -> building until plan_approved == true
+    assert !validate_factory_transition("planning", "building", item).valid
+    item.plan_approved = true
+    assert validate_factory_transition("planning", "building", item).valid
+
+    // Building -> review requires separate review_session_id != building_session_id
+    item.building_session_id = "building-1"
+    item.review_session_id = "building-1"
+    assert !validate_factory_transition("building", "review", item).valid
+
+    item.review_session_id = "review-1"
+    assert validate_factory_transition("building", "review", item).valid
+
+    // Explicit review -> building feedback loop is allowed when review returns findings
+    assert validate_factory_transition("review", "building", item).valid
+
+    // Review -> done requires review_approved, evidence_checks_passed, and lessons_recorded
+    assert !validate_factory_transition("review", "done", item).valid
+    item.review_approved = true
+    item.evidence_checks_passed = true
+    item.lessons_recorded.push("Enforce -1.0 dBTP limiter")
+    assert validate_factory_transition("review", "done", item).valid
+}
+
+test "factory rejects illegal stage skips and honors bug/auto-approve policies" {
+    let item = sample_factory_work_item()
+    assert !validate_factory_transition("intake", "building", item).valid
+    assert !validate_factory_transition("planning", "done", item).valid
+    assert !validate_factory_transition("building", "done", item).valid
+
+    // Bug items bypass human triage/plan approval gates
+    item.kind = "bug"
+    assert validate_factory_transition("triage", "planning", item).valid
+    assert validate_factory_transition("planning", "building", item).valid
+
+    // auto_approve bypasses human gates for non-bug CI runs
+    item.kind = "feature"
+    item.auto_approve = true
+    assert validate_factory_transition("triage", "planning", item).valid
+}
+
+test "factory board validation aggregates stage counts and catches invalid items" {
+    let good = sample_factory_work_item()
+    good.stage = "done"
+    good.triage_approved = true
+    good.plan_approved = true
+    good.review_approved = true
+    good.building_session_id = "building-1"
+    good.review_session_id = "review-1"
+    good.evidence_checks_passed = true
+    good.lessons_recorded.push("Keep canonical storyboard in registry/")
+
+    let board = FactoryBoard {
+        factory_name: "noir-shorts-factory",
+        items: [good],
+    }
+    let res = validate_factory_board(board)
+    assert res.valid
+    assert res.total_items == 1
+    assert res.stage_counts.done == 1
+}

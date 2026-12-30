@@ -40,6 +40,8 @@ jobs:
           ./target/noir-engine registry promote /tmp/ci_model_registry.json
           ./target/noir-engine registry rollback /tmp/ci_model_registry.json run_10
           rm -f /tmp/ci_model_registry.json
+          ./target/noir-engine factory validate-work-item ../registry/factory_sample_item.json
+          ./target/noir-engine factory validate-transition review done ../registry/factory_sample_item.json
 
   bun-orchestrator:
     name: Bun Orchestrator & HyperFrames (Lint, Check, Format & Test)

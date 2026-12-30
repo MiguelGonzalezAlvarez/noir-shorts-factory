@@ -11,6 +11,9 @@ fn usage_text() -> str {
     s.push("  noir-engine registry register <registry.json> <run_id> <model_ver> <auc> <quality> [notes]\n")
     s.push("  noir-engine registry promote <registry.json>\n")
     s.push("  noir-engine registry rollback <registry.json> <run_id>\n")
+    s.push("  noir-engine factory validate-transition <from_stage> <to_stage> <work_item.json>\n")
+    s.push("  noir-engine factory validate-work-item <work_item.json>\n")
+    s.push("  noir-engine factory validate-board <board.json>\n")
     s
 }
 
@@ -150,6 +153,50 @@ fn run_cli() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.
         }
 
         std.sys.Stdio.eprintln("error: unknown registry subcommand '$sub'")
+        return 2
+    }
+
+    if cmd == "factory" {
+        if args.len() < 3 {
+            std.sys.Stdio.eprintln("error: factory requires <validate-transition|validate-work-item|validate-board> ...")
+            return 2
+        }
+        let sub = args[1]
+
+        if sub == "validate-transition" {
+            if args.len() < 5 {
+                std.sys.Stdio.eprintln("error: factory validate-transition requires <from_stage> <to_stage> <work_item.json>")
+                return 2
+            }
+            let from_stage = args[2]
+            let to_stage = args[3]
+            let text = std.sys.Fs.read_text(args[4])?
+            let item: FactoryWorkItem = std.json.decode(text)?
+            let res = validate_factory_transition(from_stage, to_stage, item)
+            let ok = res.valid
+            write_json_pretty(res)?
+            if ok { return 0 } else { return 1 }
+        }
+
+        if sub == "validate-work-item" {
+            let text = std.sys.Fs.read_text(args[2])?
+            let item: FactoryWorkItem = std.json.decode(text)?
+            let res = validate_factory_work_item(item)
+            let ok = res.valid
+            write_json_pretty(res)?
+            if ok { return 0 } else { return 1 }
+        }
+
+        if sub == "validate-board" {
+            let text = std.sys.Fs.read_text(args[2])?
+            let board: FactoryBoard = std.json.decode(text)?
+            let res = validate_factory_board(board)
+            let ok = res.valid
+            write_json_pretty(res)?
+            if ok { return 0 } else { return 1 }
+        }
+
+        std.sys.Stdio.eprintln("error: unknown factory subcommand '$sub'")
         return 2
     }
 

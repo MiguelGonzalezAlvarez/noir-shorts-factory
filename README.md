@@ -143,6 +143,35 @@ export KLING_API_KEY="..."            # Kling / Hailuo / Runway I2V video genera
 export HEDRA_API_KEY="..."            # Hedra / Sync Labs lip-sync (Blocks 1 & 5)
 ```
 
+## AI Software Factory Architecture (Mastra)
+
+This repository is built and operated using the [Mastra AI Software Factory](https://mastra.ai/articles/what-is-ai-software-factory) architecture across all four foundational approaches:
+
+1. **Goal-Driven Execution** — work items carry explicit `acceptance_criteria` and target specs validated deterministically by Blood, Bun, and FFprobe.
+2. **Staged Automation (6-Stage State Machine)** — enforced natively by `engine/factory.blood`:
+   - `intake` -> `triage` -> `planning` -> `building` -> `review` -> `done`
+   - Explicit **`review` -> `building` feedback loop** when independent review sessions return defects; illegal stage skips (`intake -> building`, `planning -> done`, `building -> done`) are rejected.
+3. **Learning Infrastructure** — `factory/learning/memory.json` records repo conventions, recurring failure patterns, and `@champion` promotion lessons, injecting them into `triage` & `planning` and requiring `lessons_recorded` before `done`.
+4. **Human Workflow Redesign** — **Work Board** (6 columns) + separate **Review Board** with **independent review sessions** (`review_session_id != building_session_id`), **Context Follows the Task** (`intake_source` + `context_trail`), and human approval gates (`triage_approved`, `plan_approved`, `review_approved`) with `--human-gate` pause/resume and `--auto-approve` CI modes.
+
+### Blood Factory CLI
+
+```bash
+./engine/target/noir-engine factory validate-work-item registry/factory_sample_item.json
+./engine/target/noir-engine factory validate-transition review done registry/factory_sample_item.json
+./engine/target/noir-engine factory validate-board factory/board.json
+```
+
+### Bun Factory Runtime & Dashboard
+
+```bash
+bun run factory intake --source github --title "Teflon C8 1998"
+bun run factory run --auto-approve
+bun run factory approve <work-id> --stage planning
+bun run factory dashboard
+bun run factory export-dashboard --out output/factory_dashboard.html
+```
+
 ## ML Lifecycle & Model Registry (`registry/`)
 
 `registry/model_registry.json` tracks experiment runs (`run_10`, `run_11`, `run_12`, ...) with `@champion` and `@challenger` tags. Promotion requires the challenger to beat the current champion on both AUC and quality score thresholds; rollback moves the `@champion` tag back to any prior verified run instantly. CI (`.github/workflows/ci.yml`) runs lint, typecheck, unit/integration tests, native build, storyboard validation, and registry promotion/rollback gates on every push and PR.
