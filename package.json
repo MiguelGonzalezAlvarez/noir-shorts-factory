@@ -1,0 +1,23 @@
+{
+  "name": "noir-shorts-factory",
+  "version": "0.1.0",
+  "description": "Bun/TypeScript orchestrator and HeyGen HyperFrames motion graphics engine for dark-history 9:16 video shorts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "lint": "bun lint --no-script orchestrator templates/hyperframes",
+    "check": "bun check --no-script",
+    "fmt": "bun fmt --no-script --check orchestrator templates/hyperframes package.json tsconfig.json",
+    "fmt:write": "bun fmt --no-script orchestrator templates/hyperframes package.json tsconfig.json",
+    "test": "bun test",
+    "pipeline": "bun run orchestrator/src/cli.ts",
+    "registry": "bun run orchestrator/src/cli.ts registry",
+    "hyperframes:build": "bun run orchestrator/src/cli.ts hyperframes"
+  },
+  "dependencies": {
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}
