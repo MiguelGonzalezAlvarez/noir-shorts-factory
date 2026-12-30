@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { z } from "zod";
+import { BloodCoreBridge } from "../adapters/blood-bridge.ts";
 
 export const ExperimentMetricsSchema = z.object({
   complianceScore: z.number().min(0).max(1),
@@ -11,31 +12,32 @@ export const ExperimentMetricsSchema = z.object({
 });
 export type ExperimentMetrics = z.infer<typeof ExperimentMetricsSchema>;
 
-export const ExperimentRunSchema = z.object({
-  runId: z.string().min(1),
-  modelName: z.string().min(1),
-  version: z.number().int().positive(),
-  createdAt: z.string().min(1),
-  storyboardId: z.string().min(1),
-  metrics: ExperimentMetricsSchema,
-  tags: z.array(z.string()).default([]),
-  status: z.enum(["candidate", "promoted", "archived", "rejected"]),
+export const BloodRegistryRunSchema = z.object({
+  run_id: z.string().min(1),
+  model_version: z.string().min(1),
+  prompt_template_version: z.string().min(1),
+  auc_score: z.number().min(0).max(1),
+  quality_score: z.number().min(0).max(1),
+  status: z.enum(["champion", "challenger", "archived", "rejected", "rolled_back"]),
+  notes: z.string().default(""),
 });
-export type ExperimentRun = z.infer<typeof ExperimentRunSchema>;
+export type BloodRegistryRun = z.infer<typeof BloodRegistryRunSchema>;
 
-export const RegistryStoreSchema = z.object({
-  registryName: z.string().min(1),
-  championRunId: z.string().nullable(),
-  previousChampionRunId: z.string().nullable(),
-  challengerRunId: z.string().nullable(),
-  runs: z.array(ExperimentRunSchema),
+export const BloodRegistryStoreSchema = z.object({
+  pipeline_name: z.string().min(1),
+  champion_run_id: z.string().min(1),
+  challenger_run_id: z.string().default(""),
+  min_auc_delta: z.number().nonnegative().default(0.01),
+  min_quality_delta: z.number().nonnegative().default(0.01),
+  runs: z.array(BloodRegistryRunSchema),
 });
-export type RegistryStore = z.infer<typeof RegistryStoreSchema>;
+export type BloodRegistryStore = z.infer<typeof BloodRegistryStoreSchema>;
 
 export interface PromotionResult {
   promoted: boolean;
+  engineSource: "blood" | "fallback";
   reason: string;
-  championRunId: string | null;
+  championRunId: string;
   challengerRunId: string | null;
   championAuc: number | null;
   challengerAuc: number;
@@ -64,32 +66,31 @@ export function computeCompositeAuc(
   };
 }
 
-export function createInitialRegistry(): RegistryStore {
+export function createInitialRegistry(): BloodRegistryStore {
   return {
-    registryName: "noir-shorts-model-registry",
-    championRunId: "run_10",
-    previousChampionRunId: null,
-    challengerRunId: "run_11",
+    pipeline_name: "noir-shorts-factory",
+    champion_run_id: "run_10",
+    challenger_run_id: "run_11",
+    min_auc_delta: 0.01,
+    min_quality_delta: 0.01,
     runs: [
       {
-        runId: "run_10",
-        modelName: "noir-pipeline-prompt-v1",
-        version: 1,
-        createdAt: "2026-12-01T10:00:00Z",
-        storyboardId: "sb_1998_teflon_baseline",
-        metrics: computeCompositeAuc(0.88, 0.85, 0.9, 0.86),
-        tags: ["@champion"],
-        status: "promoted",
+        run_id: "run_10",
+        model_version: "noir-pipeline-v1.0",
+        prompt_template_version: "5block-v1.0",
+        auc_score: 0.84,
+        quality_score: 0.86,
+        status: "champion",
+        notes: "Baseline 5-block Rubber Hose pipeline",
       },
       {
-        runId: "run_11",
-        modelName: "noir-pipeline-prompt-v2",
-        version: 2,
-        createdAt: "2026-12-15T12:00:00Z",
-        storyboardId: "sb_1998_teflon_challenger",
-        metrics: computeCompositeAuc(0.96, 0.95, 0.98, 0.97),
-        tags: ["@challenger"],
-        status: "candidate",
+        run_id: "run_11",
+        model_version: "noir-pipeline-v1.1",
+        prompt_template_version: "5block-v1.2",
+        auc_score: 0.92,
+        quality_score: 0.94,
+        status: "challenger",
+        notes: "Challenger with locked Style 1/2 negative suffixes and >120Hz narrator HPF",
       },
     ],
   };
@@ -97,20 +98,36 @@ export function createInitialRegistry(): RegistryStore {
 
 export class ModelRegistryClient {
   private readonly storePath: string;
+  private readonly bridge: BloodCoreBridge;
 
-  constructor(storePath: string) {
+  constructor(storePath: string, options: { repoRoot?: string; preferFallback?: boolean } = {}) {
     this.storePath = storePath;
+    this.bridge = new BloodCoreBridge({
+      repoRoot: options.repoRoot,
+      preferFallback: options.preferFallback,
+    });
   }
 
-  load(): RegistryStore {
+  private ensureStoreExists(): void {
     if (!existsSync(this.storePath)) {
-      return createInitialRegistry();
+      this.save(createInitialRegistry());
+    }
+  }
+
+  load(): BloodRegistryStore {
+    this.ensureStoreExists();
+    const bloodRes = this.bridge.runBloodSubcommandSync(["registry", "status", this.storePath]);
+    if (bloodRes.ok && bloodRes.stdout.startsWith("{")) {
+      const parsed = BloodRegistryStoreSchema.safeParse(JSON.parse(bloodRes.stdout));
+      if (parsed.success) {
+        return parsed.data;
+      }
     }
     const raw: unknown = JSON.parse(readFileSync(this.storePath, "utf-8"));
-    return RegistryStoreSchema.parse(raw);
+    return BloodRegistryStoreSchema.parse(raw);
   }
 
-  save(store: RegistryStore): void {
+  save(store: BloodRegistryStore): void {
     mkdirSync(dirname(this.storePath), { recursive: true });
     writeFileSync(this.storePath, `${JSON.stringify(store, null, 2)}\n`, "utf-8");
   }
@@ -120,115 +137,169 @@ export class ModelRegistryClient {
     modelName: string;
     storyboardId: string;
     metrics: ExperimentMetrics;
-  }): ExperimentRun {
-    const store = this.load();
-    const maxVersion = store.runs.reduce((max, r) => Math.max(max, r.version), 0);
+  }): BloodRegistryRun {
+    this.ensureStoreExists();
+    const aucStr = input.metrics.compositeAuc.toFixed(4);
+    const qualStr = input.metrics.complianceScore.toFixed(4);
+    const notes = `Storyboard ${input.storyboardId}`;
 
-    // Strip previous @challenger tag
-    for (const run of store.runs) {
-      run.tags = run.tags.filter((t) => t !== "@challenger");
+    const bloodRes = this.bridge.runBloodSubcommandSync([
+      "registry",
+      "register",
+      this.storePath,
+      input.runId,
+      input.modelName,
+      aucStr,
+      qualStr,
+      notes,
+    ]);
+
+    if (bloodRes.ok) {
+      const updated = this.load();
+      const created = updated.runs.find((r) => r.run_id === input.runId);
+      if (created) return created;
     }
 
-    const newRun: ExperimentRun = {
-      runId: input.runId,
-      modelName: input.modelName,
-      version: maxVersion + 1,
-      createdAt: new Date().toISOString(),
-      storyboardId: input.storyboardId,
-      metrics: input.metrics,
-      tags: ["@challenger"],
-      status: "candidate",
+    // Fallback pure-TS implementation matching Blood engine semantics
+    const store = this.load();
+    for (const run of store.runs) {
+      if (run.status === "challenger") {
+        run.status = "archived";
+      }
+    }
+    const newRun: BloodRegistryRun = {
+      run_id: input.runId,
+      model_version: input.modelName,
+      prompt_template_version: "5block-v1.3",
+      auc_score: input.metrics.compositeAuc,
+      quality_score: input.metrics.complianceScore,
+      status: "challenger",
+      notes,
     };
-
     store.runs.push(newRun);
-    store.challengerRunId = newRun.runId;
+    store.challenger_run_id = newRun.run_id;
     this.save(store);
     return newRun;
   }
 
   evaluateAndPromote(challengerRunId?: string): PromotionResult {
-    const store = this.load();
-    const targetId = challengerRunId ?? store.challengerRunId;
+    const before = this.load();
+    const targetId = challengerRunId ?? before.challenger_run_id;
     if (!targetId) {
       throw new Error("No challenger run available to evaluate.");
     }
 
-    const challenger = store.runs.find((r) => r.runId === targetId);
+    const challenger = before.runs.find((r) => r.run_id === targetId);
     if (!challenger) {
       throw new Error(`Challenger run '${targetId}' not found in registry.`);
     }
+    const champion = before.runs.find((r) => r.run_id === before.champion_run_id);
+    const championAuc = champion ? champion.auc_score : null;
+    const challengerAuc = challenger.auc_score;
 
-    const champion = store.championRunId
-      ? store.runs.find((r) => r.runId === store.championRunId)
-      : undefined;
+    // Ensure targetId is active challenger if caller specified it explicitly
+    if (before.challenger_run_id !== targetId) {
+      before.challenger_run_id = targetId;
+      this.save(before);
+    }
 
-    const championAuc = champion ? champion.metrics.compositeAuc : null;
-    const challengerAuc = challenger.metrics.compositeAuc;
+    const bloodRes = this.bridge.runBloodSubcommandSync(["registry", "promote", this.storePath]);
+    if (bloodRes.engineSource === "blood" && bloodRes.stdout.startsWith("{")) {
+      const after = this.load();
+      const promoted = after.champion_run_id === targetId;
+      return {
+        promoted,
+        engineSource: "blood",
+        reason: promoted
+          ? `Blood gate passed: promoted ${targetId} (AUC ${challengerAuc}) to @champion.`
+          : `Blood gate rejected: challenger ${targetId} (AUC ${challengerAuc}) did not beat champion ${before.champion_run_id} (AUC ${championAuc}).`,
+        championRunId: after.champion_run_id,
+        challengerRunId: after.challenger_run_id || null,
+        championAuc,
+        challengerAuc,
+      };
+    }
 
-    if (champion && challengerAuc <= championAuc!) {
+    // Fallback pure-TS promotion gate
+    const aucPass = !champion || challenger.auc_score >= champion.auc_score + before.min_auc_delta;
+    const qualPass =
+      !champion || challenger.quality_score >= champion.quality_score + before.min_quality_delta;
+
+    if (!aucPass || !qualPass) {
       challenger.status = "rejected";
-      this.save(store);
+      this.save(before);
       return {
         promoted: false,
-        reason: `Validation gate failed: challenger ${challenger.runId} (AUC ${challengerAuc}) did not beat champion ${champion.runId} (AUC ${championAuc}).`,
-        championRunId: champion.runId,
-        challengerRunId: challenger.runId,
+        engineSource: "fallback",
+        reason: `Validation gate failed: challenger ${challenger.run_id} (AUC ${challengerAuc}) did not beat champion ${before.champion_run_id} (AUC ${championAuc}).`,
+        championRunId: before.champion_run_id,
+        challengerRunId: challenger.run_id,
         championAuc,
         challengerAuc,
       };
     }
 
     if (champion) {
-      champion.tags = champion.tags.filter((t) => t !== "@champion");
       champion.status = "archived";
-      store.previousChampionRunId = champion.runId;
     }
-
-    challenger.tags = Array.from(
-      new Set([...challenger.tags.filter((t) => t !== "@challenger"), "@champion"]),
-    );
-    challenger.status = "promoted";
-    store.championRunId = challenger.runId;
-    store.challengerRunId = null;
-    this.save(store);
+    challenger.status = "champion";
+    before.champion_run_id = challenger.run_id;
+    before.challenger_run_id = "";
+    this.save(before);
 
     return {
       promoted: true,
-      reason: `Promoted ${challenger.runId} (AUC ${challengerAuc}) to @champion over ${champion ? `${champion.runId} (AUC ${championAuc})` : "none"}.`,
-      championRunId: challenger.runId,
+      engineSource: "fallback",
+      reason: `Promoted ${challenger.run_id} (AUC ${challengerAuc}) to @champion.`,
+      championRunId: challenger.run_id,
       challengerRunId: null,
       championAuc,
       challengerAuc,
     };
   }
 
-  rollbackChampion(): { rolledBackTo: string; previous: string | null } {
+  rollbackChampion(targetRunId?: string): {
+    rolledBackTo: string;
+    previous: string;
+    engineSource: "blood" | "fallback";
+  } {
     const store = this.load();
-    if (!store.previousChampionRunId) {
-      throw new Error("No previous @champion recorded for rollback.");
+    const previous = store.champion_run_id;
+    const archivedRuns = store.runs.filter((r) => r.run_id !== previous && r.status === "archived");
+    const chosenId = targetRunId ?? archivedRuns[archivedRuns.length - 1]?.run_id;
+
+    if (!chosenId) {
+      throw new Error("No archived run available for rollback.");
     }
 
-    const currentChampion = store.runs.find((r) => r.runId === store.championRunId);
-    const prevChampion = store.runs.find((r) => r.runId === store.previousChampionRunId);
-    if (!prevChampion) {
-      throw new Error(`Previous champion '${store.previousChampionRunId}' missing from registry.`);
+    const bloodRes = this.bridge.runBloodSubcommandSync([
+      "registry",
+      "rollback",
+      this.storePath,
+      chosenId,
+    ]);
+    if (bloodRes.ok) {
+      return {
+        rolledBackTo: chosenId,
+        previous,
+        engineSource: "blood",
+      };
     }
 
-    const previousId = currentChampion?.runId ?? null;
-    if (currentChampion) {
-      currentChampion.tags = currentChampion.tags.filter((t) => t !== "@champion");
-      currentChampion.status = "archived";
+    const target = store.runs.find((r) => r.run_id === chosenId);
+    if (!target) {
+      throw new Error(`Rollback target '${chosenId}' not found in registry.`);
     }
-
-    prevChampion.tags = Array.from(new Set([...prevChampion.tags, "@champion"]));
-    prevChampion.status = "promoted";
-    store.championRunId = prevChampion.runId;
-    store.previousChampionRunId = previousId;
+    const current = store.runs.find((r) => r.run_id === previous);
+    if (current) current.status = "archived";
+    target.status = "champion";
+    store.champion_run_id = target.run_id;
     this.save(store);
 
     return {
-      rolledBackTo: prevChampion.runId,
-      previous: previousId,
+      rolledBackTo: target.run_id,
+      previous,
+      engineSource: "fallback",
     };
   }
 }

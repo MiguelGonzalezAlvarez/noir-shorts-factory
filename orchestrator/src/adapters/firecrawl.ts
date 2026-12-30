@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { resolve } from "node:path";
 import { z } from "zod";
 import {
   type BlockId,
@@ -11,7 +13,7 @@ import {
   type VoiceProfileId,
   countWords,
 } from "../schemas/storyboard.ts";
-import { compileStyleAnchor } from "./blood-bridge.ts";
+import { compileStyleAnchor, loadBloodStoryboard, pickEmphasisWord } from "./blood-bridge.ts";
 
 export const ResearchSourceSchema = z.object({
   title: z.string().min(1),
@@ -298,21 +300,34 @@ function splitIntoSubtitleCues(
   return chunks.map((chunk, idx) => {
     const cueStart = Number((startSec + idx * chunkDuration).toFixed(2));
     const cueEnd = Number((startSec + (idx + 1) * chunkDuration).toFixed(2));
-    const chunkWords = chunk.split(/\s+/);
-    const matchedHighlight = chunkWords.find((w) =>
-      w.toLowerCase().includes(highlightWord.toLowerCase()),
-    );
-    const pickedHighlight = matchedHighlight ?? chunkWords[chunkWords.length - 1] ?? highlightWord;
+    const pickedHighlight = pickEmphasisWord(chunk, highlightWord);
     return {
       text: chunk.toUpperCase(),
-      highlightWord: pickedHighlight.replace(/[.,¿?¡!]/g, "").toUpperCase(),
+      highlightWord: pickedHighlight,
       startSec: cueStart,
       endSec: cueEnd > cueStart ? cueEnd : Number((cueStart + 0.25).toFixed(2)),
     };
   });
 }
 
-export function generateFiveBlockStoryboard(brief: ResearchBrief): Storyboard {
+export function generateFiveBlockStoryboard(
+  brief: ResearchBrief,
+  options: { repoRoot?: string } = {},
+): Storyboard {
+  // Single Source of Truth: for the canonical Teflon/C8 topic, load registry/sample_teflon_c8.json when available
+  const repoRoot = options.repoRoot ?? resolve(import.meta.dir, "../../..");
+  const canonicalPath = resolve(repoRoot, "registry/sample_teflon_c8.json");
+  if (/(tefl[oó]n|c8|pfoa|dupont|sart[eé]n)/i.test(brief.topic) && existsSync(canonicalPath)) {
+    const canonical = loadBloodStoryboard(canonicalPath);
+    return {
+      ...canonical,
+      sources: brief.sources.map((s) => ({
+        title: s.title,
+        url: s.url,
+        snippet: s.snippet,
+      })),
+    };
+  }
   const shotTemplates: ShotTemplate[] = [
     // Block 1: Dialogue Hook (0:00 - 0:09, 3 shots, modern_2d)
     {

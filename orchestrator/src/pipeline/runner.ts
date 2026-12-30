@@ -74,16 +74,18 @@ export interface PipelineRunReport {
 export async function runPipeline(options: PipelineOptions): Promise<PipelineRunReport> {
   const outDir = options.outDir ?? resolve(options.repoRoot, "output");
   const templateDir = options.templateDir ?? resolve(options.repoRoot, "templates/hyperframes");
-  const registryPath = options.registryStorePath ?? resolve(outDir, "orchestrator_registry.json");
+  const manifestOutDir = options.outDir && !options.templateDir ? options.outDir : templateDir;
+  const registryPath =
+    options.registryStorePath ?? resolve(options.repoRoot, "registry/model_registry.json");
 
   mkdirSync(outDir, { recursive: true });
 
-  // 1. Firecrawl Research -> 5-Block Storyboard
+  // 1. Firecrawl Research -> 5-Block Storyboard (Single Source of Truth)
   const firecrawl = new FirecrawlResearchAdapter({
     apiKey: options.offline ? "" : undefined,
   });
   const research = await firecrawl.researchTopic(options.topic);
-  const storyboard = generateFiveBlockStoryboard(research);
+  const storyboard = generateFiveBlockStoryboard(research, { repoRoot: options.repoRoot });
   const storyboardPath = resolve(outDir, `${storyboard.id}.json`);
   writeFileSync(storyboardPath, `${JSON.stringify(storyboard, null, 2)}\n`, "utf-8");
 
@@ -125,25 +127,38 @@ export async function runPipeline(options: PipelineOptions): Promise<PipelineRun
 
   // 4. HyperFrames Composition Manifest & Audit
   const manifest = buildHyperFramesManifest(storyboard);
-  const manifestPath = writeHyperFramesManifest(manifest, templateDir);
+  const manifestPath = writeHyperFramesManifest(manifest, manifestOutDir);
   const audit = auditHyperFramesTemplate(templateDir);
 
-  // 5. Optional Python Media Pipeline Hand-off
+  // 5. Optional Python Media Pipeline Hand-off (passes exact storyboard JSON + output MP4)
   let pythonMediaPipelineInvoked = false;
   const mediaPyProject = resolve(options.repoRoot, "media/pyproject.toml");
   if (options.invokeMediaPipeline && existsSync(mediaPyProject)) {
-    const proc = Bun.spawn(["uv", "run", "noir-media", "render-sample"], {
-      cwd: resolve(options.repoRoot, "media"),
-      stdout: "pipe",
-      stderr: "pipe",
-    });
+    const mp4OutputPath = resolve(outDir, `${storyboard.id}.mp4`);
+    const proc = Bun.spawn(
+      [
+        "uv",
+        "run",
+        "noir-media",
+        "render-sample",
+        "--storyboard",
+        storyboardPath,
+        "--output",
+        mp4OutputPath,
+      ],
+      {
+        cwd: resolve(options.repoRoot, "media"),
+        stdout: "pipe",
+        stderr: "pipe",
+      },
+    );
     const code = await proc.exited;
     pythonMediaPipelineInvoked = code === 0;
   }
 
-  // 6. Model Registry Experiment Logging & Optional Promotion
+  // 6. Model Registry Experiment Logging & Optional Promotion (Unified Blood Registry)
   const runId = `run_${Date.now()}`;
-  const registryClient = new ModelRegistryClient(registryPath);
+  const registryClient = new ModelRegistryClient(registryPath, { repoRoot: options.repoRoot });
   const metrics = computeCompositeAuc(
     validation.metrics.complianceScore,
     audit.valid ? 0.98 : 0.7,

@@ -33,7 +33,7 @@
       "style": "modern_2d",
       "speaker": "naive",
       "cameraMove": "slow_push_in",
-      "mediaSrc": "../../output/clips/shot_01.mp4",
+      "mediaSrc": "../../output/clips/shot_01.png",
       "captionLabel": "SHOT 01 · B1 · MODERN 2D"
     },
     {
@@ -45,7 +45,7 @@
       "style": "modern_2d",
       "speaker": "skeptic",
       "cameraMove": "static_hold",
-      "mediaSrc": "../../output/clips/shot_02.mp4",
+      "mediaSrc": "../../output/clips/shot_02.png",
       "captionLabel": "SHOT 02 · B1 · MODERN 2D"
     },
     {
@@ -55,9 +55,9 @@
       "startSec": 6,
       "durationSec": 3,
       "style": "modern_2d",
-      "speaker": "naive",
+      "speaker": "skeptic",
       "cameraMove": "slow_push_in",
-      "mediaSrc": "../../output/clips/shot_03.mp4",
+      "mediaSrc": "../../output/clips/shot_03.png",
       "captionLabel": "SHOT 03 · B1 · MODERN 2D"
     },
     {
@@ -69,7 +69,7 @@
       "style": "rubber_hose_1930s",
       "speaker": "narrator",
       "cameraMove": "slow_pan_right",
-      "mediaSrc": "../../output/clips/shot_04.mp4",
+      "mediaSrc": "../../output/clips/shot_04.png",
       "captionLabel": "SHOT 04 · B2 · 1930s RUBBER HOSE"
     },
     {
@@ -80,8 +80,8 @@
       "durationSec": 3,
       "style": "rubber_hose_1930s",
       "speaker": "narrator",
-      "cameraMove": "slow_pan_left",
-      "mediaSrc": "../../output/clips/shot_05.mp4",
+      "cameraMove": "static_hold",
+      "mediaSrc": "../../output/clips/shot_05.png",
       "captionLabel": "SHOT 05 · B2 · 1930s RUBBER HOSE"
     },
     {
@@ -92,8 +92,8 @@
       "durationSec": 3,
       "style": "rubber_hose_1930s",
       "speaker": "narrator",
-      "cameraMove": "slow_push_in",
-      "mediaSrc": "../../output/clips/shot_06.mp4",
+      "cameraMove": "subtle_zoom_out",
+      "mediaSrc": "../../output/clips/shot_06.png",
       "captionLabel": "SHOT 06 · B2 · 1930s RUBBER HOSE"
     },
     {
@@ -104,8 +104,8 @@
       "durationSec": 3,
       "style": "rubber_hose_1930s",
       "speaker": "narrator",
-      "cameraMove": "subtle_zoom_out",
-      "mediaSrc": "../../output/clips/shot_07.mp4",
+      "cameraMove": "slow_pan_right",
+      "mediaSrc": "../../output/clips/shot_07.png",
       "captionLabel": "SHOT 07 · B2 · 1930s RUBBER HOSE"
     },
     {
@@ -117,7 +117,7 @@
       "style": "rubber_hose_1930s",
       "speaker": "narrator",
       "cameraMove": "slow_push_in",
-      "mediaSrc": "../../output/clips/shot_08.mp4",
+      "mediaSrc": "../../output/clips/shot_08.png",
       "captionLabel": "SHOT 08 · B2 · 1930s RUBBER HOSE"
     },
     {
@@ -128,8 +128,8 @@
       "durationSec": 3,
       "style": "rubber_hose_1930s",
       "speaker": "narrator",
-      "cameraMove": "slow_pan_right",
-      "mediaSrc": "../../output/clips/shot_09.mp4",
+      "cameraMove": "slow_push_in",
+      "mediaSrc": "../../output/clips/shot_09.png",
       "captionLabel": "SHOT 09 · B2 · 1930s RUBBER HOSE"
     },
     {
@@ -140,8 +140,8 @@
       "durationSec": 3,
       "style": "rubber_hose_1930s",
       "speaker": "narrator",
-      "cameraMove": "slow_push_in",
-      "mediaSrc": "../../output/clips/shot_10.mp4",
+      "cameraMove": "static_hold",
+      "mediaSrc": "../../output/clips/shot_10.png",
       "captionLabel": "SHOT 10 · B3 · 1930s RUBBER HOSE"
     },
     {
@@ -152,8 +152,8 @@
       "durationSec": 3,
       "style": "rubber_hose_1930s",
       "speaker": "narrator",
-      "cameraMove": "static_hold",
-      "mediaSrc": "../../output/clips/shot_11.mp4",
+      "cameraMove": "subtle_zoom_out",
+      "mediaSrc": "../../output/clips/shot_11.png",
       "captionLabel": "SHOT 11 · B3 · 1930s RUBBER HOSE"
     },
     {
@@ -164,8 +164,8 @@
       "durationSec": 3,
       "style": "rubber_hose_1930s",
       "speaker": "narrator",
-      "cameraMove": "slow_pan_left",
-      "mediaSrc": "../../output/clips/shot_12.mp4",
+      "cameraMove": "slow_push_in",
+      "mediaSrc": "../../output/clips/shot_12.png",
       "captionLabel": "SHOT 12 · B3 · 1930s RUBBER HOSE"
     },
     {
@@ -176,8 +176,8 @@
       "durationSec": 3,
       "style": "rubber_hose_1930s",
       "speaker": "narrator",
-      "cameraMove": "slow_push_in",
-      "mediaSrc": "../../output/clips/shot_13.mp4",
+      "cameraMove": "static_hold",
+      "mediaSrc": "../../output/clips/shot_13.png",
       "captionLabel": "SHOT 13 · B3 · 1930s RUBBER HOSE"
     },
     {
@@ -188,8 +188,8 @@
       "durationSec": 3,
       "style": "rubber_hose_1930s",
       "speaker": "narrator",
-      "cameraMove": "slow_pan_right",
-      "mediaSrc": "../../output/clips/shot_14.mp4",
+      "cameraMove": "slow_push_in",
+      "mediaSrc": "../../output/clips/shot_14.png",
       "captionLabel": "SHOT 14 · B3 · 1930s RUBBER HOSE"
     },
     {
@@ -200,8 +200,8 @@
       "durationSec": 3,
       "style": "rubber_hose_1930s",
       "speaker": "narrator",
-      "cameraMove": "subtle_zoom_out",
-      "mediaSrc": "../../output/clips/shot_15.mp4",
+      "cameraMove": "static_hold",
+      "mediaSrc": "../../output/clips/shot_15.png",
       "captionLabel": "SHOT 15 · B3 · 1930s RUBBER HOSE"
     },
     {
@@ -212,8 +212,8 @@
       "durationSec": 3,
       "style": "rubber_hose_1930s",
       "speaker": "narrator",
-      "cameraMove": "static_hold",
-      "mediaSrc": "../../output/clips/shot_16.mp4",
+      "cameraMove": "slow_pan_right",
+      "mediaSrc": "../../output/clips/shot_16.png",
       "captionLabel": "SHOT 16 · B3 · 1930s RUBBER HOSE"
     },
     {
@@ -224,8 +224,8 @@
       "durationSec": 3,
       "style": "rubber_hose_1930s",
       "speaker": "narrator",
-      "cameraMove": "slow_pan_left",
-      "mediaSrc": "../../output/clips/shot_17.mp4",
+      "cameraMove": "static_hold",
+      "mediaSrc": "../../output/clips/shot_17.png",
       "captionLabel": "SHOT 17 · B3 · 1930s RUBBER HOSE"
     },
     {
@@ -237,7 +237,7 @@
       "style": "rubber_hose_1930s",
       "speaker": "narrator",
       "cameraMove": "slow_push_in",
-      "mediaSrc": "../../output/clips/shot_18.mp4",
+      "mediaSrc": "../../output/clips/shot_18.png",
       "captionLabel": "SHOT 18 · B3 · 1930s RUBBER HOSE"
     },
     {
@@ -249,7 +249,7 @@
       "style": "rubber_hose_1930s",
       "speaker": "narrator",
       "cameraMove": "static_hold",
-      "mediaSrc": "../../output/clips/shot_19.mp4",
+      "mediaSrc": "../../output/clips/shot_19.png",
       "captionLabel": "SHOT 19 · B3 · 1930s RUBBER HOSE"
     },
     {
@@ -261,7 +261,7 @@
       "style": "rubber_hose_1930s",
       "speaker": "narrator",
       "cameraMove": "slow_pan_right",
-      "mediaSrc": "../../output/clips/shot_20.mp4",
+      "mediaSrc": "../../output/clips/shot_20.png",
       "captionLabel": "SHOT 20 · B4 · 1930s RUBBER HOSE"
     },
     {
@@ -272,8 +272,8 @@
       "durationSec": 3,
       "style": "rubber_hose_1930s",
       "speaker": "narrator",
-      "cameraMove": "slow_push_in",
-      "mediaSrc": "../../output/clips/shot_21.mp4",
+      "cameraMove": "static_hold",
+      "mediaSrc": "../../output/clips/shot_21.png",
       "captionLabel": "SHOT 21 · B4 · 1930s RUBBER HOSE"
     },
     {
@@ -284,8 +284,8 @@
       "durationSec": 3,
       "style": "rubber_hose_1930s",
       "speaker": "narrator",
-      "cameraMove": "static_hold",
-      "mediaSrc": "../../output/clips/shot_22.mp4",
+      "cameraMove": "slow_push_in",
+      "mediaSrc": "../../output/clips/shot_22.png",
       "captionLabel": "SHOT 22 · B4 · 1930s RUBBER HOSE"
     },
     {
@@ -296,8 +296,8 @@
       "durationSec": 3,
       "style": "rubber_hose_1930s",
       "speaker": "narrator",
-      "cameraMove": "slow_push_in",
-      "mediaSrc": "../../output/clips/shot_23.mp4",
+      "cameraMove": "subtle_zoom_out",
+      "mediaSrc": "../../output/clips/shot_23.png",
       "captionLabel": "SHOT 23 · B4 · 1930s RUBBER HOSE"
     },
     {
@@ -308,8 +308,8 @@
       "durationSec": 3,
       "style": "rubber_hose_1930s",
       "speaker": "narrator",
-      "cameraMove": "subtle_zoom_out",
-      "mediaSrc": "../../output/clips/shot_24.mp4",
+      "cameraMove": "slow_push_in",
+      "mediaSrc": "../../output/clips/shot_24.png",
       "captionLabel": "SHOT 24 · B4 · 1930s RUBBER HOSE"
     },
     {
@@ -320,8 +320,8 @@
       "durationSec": 3,
       "style": "rubber_hose_1930s",
       "speaker": "narrator",
-      "cameraMove": "slow_pan_left",
-      "mediaSrc": "../../output/clips/shot_25.mp4",
+      "cameraMove": "static_hold",
+      "mediaSrc": "../../output/clips/shot_25.png",
       "captionLabel": "SHOT 25 · B4 · 1930s RUBBER HOSE"
     },
     {
@@ -333,7 +333,7 @@
       "style": "rubber_hose_1930s",
       "speaker": "narrator",
       "cameraMove": "slow_push_in",
-      "mediaSrc": "../../output/clips/shot_26.mp4",
+      "mediaSrc": "../../output/clips/shot_26.png",
       "captionLabel": "SHOT 26 · B4 · 1930s RUBBER HOSE"
     },
     {
@@ -343,9 +343,9 @@
       "startSec": 78,
       "durationSec": 3,
       "style": "modern_2d",
-      "speaker": "skeptic",
-      "cameraMove": "slow_push_in",
-      "mediaSrc": "../../output/clips/shot_27.mp4",
+      "speaker": "naive",
+      "cameraMove": "static_hold",
+      "mediaSrc": "../../output/clips/shot_27.png",
       "captionLabel": "SHOT 27 · B5 · MODERN 2D"
     },
     {
@@ -355,9 +355,9 @@
       "startSec": 81,
       "durationSec": 3,
       "style": "modern_2d",
-      "speaker": "naive",
-      "cameraMove": "static_hold",
-      "mediaSrc": "../../output/clips/shot_28.mp4",
+      "speaker": "skeptic",
+      "cameraMove": "slow_push_in",
+      "mediaSrc": "../../output/clips/shot_28.png",
       "captionLabel": "SHOT 28 · B5 · MODERN 2D"
     },
     {
@@ -368,8 +368,8 @@
       "durationSec": 3,
       "style": "modern_2d",
       "speaker": "skeptic",
-      "cameraMove": "subtle_zoom_out",
-      "mediaSrc": "../../output/clips/shot_29.mp4",
+      "cameraMove": "static_hold",
+      "mediaSrc": "../../output/clips/shot_29.png",
       "captionLabel": "SHOT 29 · B5 · MODERN 2D"
     },
     {
@@ -379,445 +379,221 @@
       "startSec": 87,
       "durationSec": 3,
       "style": "modern_2d",
-      "speaker": "naive",
-      "cameraMove": "slow_push_in",
-      "mediaSrc": "../../output/clips/shot_30.mp4",
+      "speaker": "narrator",
+      "cameraMove": "subtle_zoom_out",
+      "mediaSrc": "../../output/clips/shot_30.png",
       "captionLabel": "SHOT 30 · B5 · MODERN 2D"
     }
   ],
   "subtitles": [
     {
       "id": "sub-1-1",
-      "text": "¿SABÍAS QUE TU SARTÉN",
-      "highlightWord": "SARTÉN",
+      "text": "MI SARTÉN ES MAGIA",
+      "highlightWord": "MAGIA",
       "startSec": 0,
-      "endSec": 1.5
-    },
-    {
-      "id": "sub-1-2",
-      "text": "ESCONDE UN SECRETO OSCURO?",
-      "highlightWord": "SECRETO",
-      "startSec": 1.5,
       "endSec": 3
     },
     {
       "id": "sub-2-1",
-      "text": "ESO SUENA A EXAGERACIÓN",
-      "highlightWord": "EXAGERACIÓN",
+      "text": "UN QUÍMICO CASI INMORTAL",
+      "highlightWord": "INMORTAL",
       "startSec": 3,
-      "endSec": 4.5
-    },
-    {
-      "id": "sub-2-2",
-      "text": "DE INTERNET OTRA VEZ.",
-      "highlightWord": "VEZ",
-      "startSec": 4.5,
       "endSec": 6
     },
     {
       "id": "sub-3-1",
-      "text": "NO. EN MIL NOVECIENTOS",
-      "highlightWord": "NOVECIENTOS",
+      "text": "CORRE POR TU SANGRE",
+      "highlightWord": "SANGRE",
       "startSec": 6,
-      "endSec": 7.5
-    },
-    {
-      "id": "sub-3-2",
-      "text": "NOVENTA Y OCHO EXPLOTÓ.",
-      "highlightWord": "EXPLOTÓ",
-      "startSec": 7.5,
       "endSec": 9
     },
     {
       "id": "sub-4-1",
-      "text": "TODO COMENZÓ EN 1998,",
+      "text": "1998 VIRGINIA OCCIDENTAL",
       "highlightWord": "1998",
       "startSec": 9,
-      "endSec": 10.5
-    },
-    {
-      "id": "sub-4-2",
-      "text": "EN PARKERSBURG, WEST VIRGINIA.",
-      "highlightWord": "VIRGINIA",
-      "startSec": 10.5,
       "endSec": 12
     },
     {
       "id": "sub-5-1",
-      "text": "UN GRANJERO NOTÓ QUE",
-      "highlightWord": "QUE",
+      "text": "UN ARROYO LLENO DE ESPUMA",
+      "highlightWord": "ESPUMA",
       "startSec": 12,
-      "endSec": 13.5
-    },
-    {
-      "id": "sub-5-2",
-      "text": "SU GANADO MORÍA INEXPLICABLEMENTE.",
-      "highlightWord": "MORÍA",
-      "startSec": 13.5,
       "endSec": 15
     },
     {
       "id": "sub-6-1",
-      "text": "EL ARROYO JUNTO A",
-      "highlightWord": "A",
+      "text": "190 VACAS MUERTAS",
+      "highlightWord": "MUERTAS",
       "startSec": 15,
-      "endSec": 16
-    },
-    {
-      "id": "sub-6-2",
-      "text": "SU FINCA ECHABA ESPUMA",
-      "highlightWord": "ESPUMA",
-      "startSec": 16,
-      "endSec": 17
-    },
-    {
-      "id": "sub-6-3",
-      "text": "BLANCA.",
-      "highlightWord": "BLANCA",
-      "startSec": 17,
       "endSec": 18
     },
     {
       "id": "sub-7-1",
-      "text": "NADIE EN EL PUEBLO",
-      "highlightWord": "PUEBLO",
+      "text": "NADIE SE ATREVE A HABLAR",
+      "highlightWord": "NADIE",
       "startSec": 18,
-      "endSec": 19.5
-    },
-    {
-      "id": "sub-7-2",
-      "text": "QUERÍA ENFRENTAR AL GIGANTE.",
-      "highlightWord": "GIGANTE",
-      "startSec": 19.5,
       "endSec": 21
     },
     {
       "id": "sub-8-1",
-      "text": "HASTA QUE EL ABOGADO",
-      "highlightWord": "ABOGADO",
+      "text": "EL ABOGADO ROB BILOTT",
+      "highlightWord": "BILOTT",
       "startSec": 21,
-      "endSec": 22.5
-    },
-    {
-      "id": "sub-8-2",
-      "text": "ROBERT BILOTT ACEPTÓ INVESTIGAR.",
-      "highlightWord": "INVESTIGAR",
-      "startSec": 22.5,
       "endSec": 24
     },
     {
       "id": "sub-9-1",
-      "text": "PIDIÓ DOCUMENTOS INTERNOS Y",
-      "highlightWord": "Y",
+      "text": "DEFENDÍA A LAS QUÍMICAS",
+      "highlightWord": "QUÍMICAS",
       "startSec": 24,
-      "endSec": 25
-    },
-    {
-      "id": "sub-9-2",
-      "text": "RECIBIÓ CIENTO DIEZ MIL",
-      "highlightWord": "MIL",
-      "startSec": 25,
-      "endSec": 26
-    },
-    {
-      "id": "sub-9-3",
-      "text": "PÁGINAS.",
-      "highlightWord": "PÁGINAS",
-      "startSec": 26,
       "endSec": 27
     },
     {
       "id": "sub-10-1",
-      "text": "ENTRE ESOS PAPELES APARECIÓ",
-      "highlightWord": "APARECIÓ",
+      "text": "DUPONT ENVÍA UNA TRAMPA",
+      "highlightWord": "TRAMPA",
       "startSec": 27,
-      "endSec": 28.5
-    },
-    {
-      "id": "sub-10-2",
-      "text": "UN CÓDIGO REPETIDO: C8.",
-      "highlightWord": "C8",
-      "startSec": 28.5,
       "endSec": 30
     },
     {
       "id": "sub-11-1",
-      "text": "UN QUÍMICO SINTÉTICO USADO",
-      "highlightWord": "QUÍMICO",
+      "text": "70.000 PÁGINAS DE CAOS",
+      "highlightWord": "70000",
       "startSec": 30,
-      "endSec": 31.5
-    },
-    {
-      "id": "sub-11-2",
-      "text": "PARA FABRICAR RECUBRIMIENTOS ANTIADHERENTES.",
-      "highlightWord": "ANTIADHERENTES",
-      "startSec": 31.5,
       "endSec": 33
     },
     {
       "id": "sub-12-1",
-      "text": "LOS ARCHIVOS PROBABAN QUE",
-      "highlightWord": "QUE",
+      "text": "EL CÓDIGO SECRETO C8",
+      "highlightWord": "C8",
       "startSec": 33,
-      "endSec": 34.5
-    },
-    {
-      "id": "sub-12-2",
-      "text": "LA EMPRESA CONOCÍA RIESGOS.",
-      "highlightWord": "RIESGOS",
-      "startSec": 34.5,
       "endSec": 36
     },
     {
       "id": "sub-13-1",
-      "text": "DESDE LOS AÑOS SESENTA",
-      "highlightWord": "SESENTA",
+      "text": "INGREDIENTE DEL TEFLÓN",
+      "highlightWord": "TEFLÓN",
       "startSec": 36,
-      "endSec": 37.5
-    },
-    {
-      "id": "sub-13-2",
-      "text": "SUS PRUEBAS INTERNAS FALLABAN.",
-      "highlightWord": "FALLABAN",
-      "startSec": 37.5,
       "endSec": 39
     },
     {
       "id": "sub-14-1",
-      "text": "AUN ASÍ VERTIERON SIETE",
-      "highlightWord": "SIETE",
+      "text": "LO SABÍAN DESDE 1961",
+      "highlightWord": "1961",
       "startSec": 39,
-      "endSec": 40.5
-    },
-    {
-      "id": "sub-14-2",
-      "text": "MIL CIEN TONELADAS CONTAMINADAS.",
-      "highlightWord": "TONELADAS",
-      "startSec": 40.5,
       "endSec": 42
     },
     {
       "id": "sub-15-1",
-      "text": "EQUIVALE A DOSCIENTAS OCHENTA",
-      "highlightWord": "OCHENTA",
+      "text": "DAÑO HEPÁTICO Y TUMORES",
+      "highlightWord": "TUMORES",
       "startSec": 42,
-      "endSec": 43.5
-    },
-    {
-      "id": "sub-15-2",
-      "text": "PISCINAS OLÍMPICAS DE VENENO.",
-      "highlightWord": "VENENO",
-      "startSec": 43.5,
       "endSec": 45
     },
     {
       "id": "sub-16-1",
-      "text": "EL COMPUESTO JAMÁS SE",
-      "highlightWord": "JAMÁS",
+      "text": "7.000 TONELADAS AL RÍO",
+      "highlightWord": "7000",
       "startSec": 45,
-      "endSec": 46.5
-    },
-    {
-      "id": "sub-16-2",
-      "text": "DEGRADA EN LA NATURALEZA.",
-      "highlightWord": "NATURALEZA",
-      "startSec": 46.5,
       "endSec": 48
     },
     {
       "id": "sub-17-1",
-      "text": "VIAJÓ POR EL AGUA,",
-      "highlightWord": "AGUA",
+      "text": "SU ENLACE NUNCA MUERE",
+      "highlightWord": "NUNCA",
       "startSec": 48,
-      "endSec": 49.5
-    },
-    {
-      "id": "sub-17-2",
-      "text": "LA LLUVIA Y CULTIVOS.",
-      "highlightWord": "LLUVIA",
-      "startSec": 49.5,
       "endSec": 51
     },
     {
       "id": "sub-18-1",
-      "text": "EL NEGOCIO GENERABA MIL",
-      "highlightWord": "MIL",
+      "text": "SOBREVIVE A SIGLOS ENTEROS",
+      "highlightWord": "SIGLOS",
       "startSec": 51,
-      "endSec": 52.5
-    },
-    {
-      "id": "sub-18-2",
-      "text": "MILLONES CADA SOLO AÑO.",
-      "highlightWord": "MILLONES",
-      "startSec": 52.5,
       "endSec": 54
     },
     {
       "id": "sub-19-1",
-      "text": "Y LA MULTA INICIAL",
-      "highlightWord": "MULTA",
+      "text": "EL SILENCIO ERA RENTABLE",
+      "highlightWord": "RENTABLE",
       "startSec": 54,
-      "endSec": 55.5
-    },
-    {
-      "id": "sub-19-2",
-      "text": "APENAS ROZÓ SUS GANANCIAS.",
-      "highlightWord": "GANANCIAS",
-      "startSec": 55.5,
       "endSec": 57
     },
     {
       "id": "sub-20-1",
-      "text": "CUANDO ESTUDIARON A SESENTA",
-      "highlightWord": "SESENTA",
+      "text": "70.000 VECINOS ANALIZADOS",
+      "highlightWord": "ANALIZADOS",
       "startSec": 57,
-      "endSec": 58.5
-    },
-    {
-      "id": "sub-20-2",
-      "text": "Y NUEVE MIL VECINOS.",
-      "highlightWord": "VECINOS",
-      "startSec": 58.5,
       "endSec": 60
     },
     {
       "id": "sub-21-1",
-      "text": "CONFIRMARON SEIS ENFERMEDADES GRAVES",
-      "highlightWord": "ENFERMEDADES",
+      "text": "SEIS ENFERMEDADES GRAVES",
+      "highlightWord": "SEIS",
       "startSec": 60,
-      "endSec": 61.5
-    },
-    {
-      "id": "sub-21-2",
-      "text": "LIGADAS AL COMPUESTO C8.",
-      "highlightWord": "C8",
-      "startSec": 61.5,
       "endSec": 63
     },
     {
       "id": "sub-22-1",
-      "text": "LUEGO BUSCARON SANGRE HUMANA",
-      "highlightWord": "SANGRE",
+      "text": "BUSCARON SANGRE LIMPIA",
+      "highlightWord": "LIMPIA",
       "startSec": 63,
-      "endSec": 64.5
-    },
-    {
-      "id": "sub-22-2",
-      "text": "SIN RASTRO DEL QUÍMICO.",
-      "highlightWord": "QUÍMICO",
-      "startSec": 64.5,
       "endSec": 66
     },
     {
       "id": "sub-23-1",
-      "text": "TUVIERON QUE RECURRIR A",
-      "highlightWord": "A",
+      "text": "99% DE LA HUMANIDAD",
+      "highlightWord": "99%",
       "startSec": 66,
-      "endSec": 67.5
-    },
-    {
-      "id": "sub-23-2",
-      "text": "MUESTRAS GUARDADAS DESDE 1950.",
-      "highlightWord": "1950",
-      "startSec": 67.5,
       "endSec": 69
     },
     {
       "id": "sub-24-1",
-      "text": "HOY EL NOVENTA Y",
-      "highlightWord": "NOVENTA",
+      "text": "SANGRE DE 1950",
+      "highlightWord": "1950",
       "startSec": 69,
-      "endSec": 70.5
-    },
-    {
-      "id": "sub-24-2",
-      "text": "NUEVE PORCIENTO LO LLEVAMOS.",
-      "highlightWord": "LLEVAMOS",
-      "startSec": 70.5,
       "endSec": 72
     },
     {
       "id": "sub-25-1",
-      "text": "INCLUSO EN OSOS POLARES",
-      "highlightWord": "POLARES",
+      "text": "LLUVIA EN LA ANTÁRTIDA",
+      "highlightWord": "ANTÁRTIDA",
       "startSec": 72,
-      "endSec": 73.5
-    },
-    {
-      "id": "sub-25-2",
-      "text": "DEL REMOTO ÁRTICO HELADO.",
-      "highlightWord": "ÁRTICO",
-      "startSec": 73.5,
       "endSec": 75
     },
     {
       "id": "sub-26-1",
-      "text": "CAMBIARON EL NOMBRE QUÍMICO,",
-      "highlightWord": "QUÍMICO",
+      "text": "MILES DE PRIMOS QUÍMICOS",
+      "highlightWord": "MILES",
       "startSec": 75,
-      "endSec": 76.5
-    },
-    {
-      "id": "sub-26-2",
-      "text": "PERO LA FAMILIA SIGUE.",
-      "highlightWord": "SIGUE",
-      "startSec": 76.5,
       "endSec": 78
     },
     {
       "id": "sub-27-1",
-      "text": "ESPERA... ENTONCES ESTO NO",
-      "highlightWord": "NO",
+      "text": "¿TIRO MI SARTÉN NUEVA?",
+      "highlightWord": "SARTÉN",
       "startSec": 78,
-      "endSec": 79.5
-    },
-    {
-      "id": "sub-27-2",
-      "text": "TERMINÓ EN LOS NOVENTA.",
-      "highlightWord": "TERMINÓ",
-      "startSec": 79.5,
       "endSec": 81
     },
     {
       "id": "sub-28-1",
-      "text": "PARA NADA. MILES DE",
-      "highlightWord": "DE",
+      "text": "LLEGAS 70 AÑOS TARDE",
+      "highlightWord": "TARDE",
       "startSec": 81,
-      "endSec": 82.5
-    },
-    {
-      "id": "sub-28-2",
-      "text": "QUÍMICOS ETERNOS SIGUEN ACTIVOS.",
-      "highlightWord": "ACTIVOS",
-      "startSec": 82.5,
       "endSec": 84
     },
     {
       "id": "sub-29-1",
-      "text": "QUÉ LOCURA QUE CASI",
-      "highlightWord": "CASI",
+      "text": "EL HUEVO NO SE PEGÓ",
+      "highlightWord": "PEGÓ",
       "startSec": 84,
-      "endSec": 85.5
-    },
-    {
-      "id": "sub-29-2",
-      "text": "NADIE CONOZCA ESTA HISTORIA.",
-      "highlightWord": "HISTORIA",
-      "startSec": 85.5,
       "endSec": 87
     },
     {
       "id": "sub-30-1",
-      "text": "COMENTA QUÉ OTRO CASO",
-      "highlightWord": "COMENTA",
+      "text": "SUSCRÍBETE A LOS ARCHIVOS",
+      "highlightWord": "ARCHIVOS",
       "startSec": 87,
-      "endSec": 88.5
-    },
-    {
-      "id": "sub-30-2",
-      "text": "OSCURO DEBEMOS DESTAPAR AHORA.",
-      "highlightWord": "AHORA",
-      "startSec": 88.5,
       "endSec": 90
     }
   ]

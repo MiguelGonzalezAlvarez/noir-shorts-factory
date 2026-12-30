@@ -31,13 +31,17 @@ async function main(): Promise<void> {
       const topic = getArg(args, "--topic") ?? "Teflon C8 1998 Parkersburg DuPont";
       const offline = hasFlag(args, "--offline");
       const autoPromote = hasFlag(args, "--promote");
+      const invokeMediaPipeline = hasFlag(args, "--render") || hasFlag(args, "--invoke-media");
       const outDir = getArg(args, "--out");
+      const registryStore = getArg(args, "--store");
       const report = await runPipeline({
         topic,
         repoRoot,
         outDir: outDir ? resolve(repoRoot, outDir) : undefined,
+        registryStorePath: registryStore ? resolve(repoRoot, registryStore) : undefined,
         offline,
         autoPromote,
+        invokeMediaPipeline,
       });
       console.log(
         JSON.stringify(
@@ -50,6 +54,8 @@ async function main(): Promise<void> {
             bloodValid: report.validation.valid,
             bloodEngineSource: report.validation.engineSource,
             hyperFramesValid: report.hyperFrames.audit.valid,
+            hyperFramesManifestPath: report.hyperFrames.manifestPath,
+            pythonMediaPipelineInvoked: report.pythonMediaPipelineInvoked,
             compositeAuc: report.registry.compositeAuc,
             promotion: report.registry.promotion,
           },
@@ -107,16 +113,17 @@ async function main(): Promise<void> {
       const sub = args[1] ?? "status";
       const storePath = resolve(
         repoRoot,
-        getArg(args, "--store") ?? "output/orchestrator_registry.json",
+        getArg(args, "--store") ?? "registry/model_registry.json",
       );
-      const client = new ModelRegistryClient(storePath);
+      const client = new ModelRegistryClient(storePath, { repoRoot });
       if (sub === "status") {
         console.log(JSON.stringify(client.load(), null, 2));
       } else if (sub === "promote") {
         const runId = getArg(args, "--run");
         console.log(JSON.stringify(client.evaluateAndPromote(runId), null, 2));
       } else if (sub === "rollback") {
-        console.log(JSON.stringify(client.rollbackChampion(), null, 2));
+        const runId = getArg(args, "--run");
+        console.log(JSON.stringify(client.rollbackChampion(runId), null, 2));
       } else {
         console.error(`Unknown registry subcommand: ${sub}`);
         process.exit(1);
@@ -130,11 +137,11 @@ async function main(): Promise<void> {
           "noir-shorts-factory Bun Orchestrator CLI",
           "",
           "Usage:",
-          '  bun run pipeline run --topic "Teflon C8 1998" [--offline] [--promote]',
+          '  bun run pipeline run --topic "Teflon C8 1998" [--offline] [--promote] [--render] [--out dir]',
           '  bun run pipeline research --topic "Radium Girls 1922"',
-          "  bun run pipeline validate --storyboard output/sb_1998_teflon.json",
+          "  bun run pipeline validate --storyboard registry/sample_teflon_c8.json",
           "  bun run pipeline hyperframes [--storyboard path.json]",
-          "  bun run pipeline registry <status|promote|rollback> [--store path.json]",
+          "  bun run pipeline registry <status|promote|rollback> [--store registry/model_registry.json]",
         ].join("\n"),
       );
     }

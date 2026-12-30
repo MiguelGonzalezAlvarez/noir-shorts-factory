@@ -38,7 +38,7 @@ describe("Blood Core Bridge, Style Anchor Compiler & I2V Linter", () => {
     expect(multiCam.errors.some((e) => e.includes("single-camera-move"))).toBe(true);
 
     const multiAction = lintI2VMotionPrompt(
-      "lawyer opens folder and then runs out the door, static hold camera",
+      "lawyer opens folder and then runs out the door, static camera",
     );
     expect(multiAction.valid).toBe(false);
     expect(multiAction.errors.some((e) => e.includes("single-action"))).toBe(true);

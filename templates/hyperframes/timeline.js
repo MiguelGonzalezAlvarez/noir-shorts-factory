@@ -149,7 +149,28 @@
         const badge = document.createElement("span");
         badge.className = "clip-badge";
         badge.textContent = clip.captionLabel;
-        visual.appendChild(badge);
+
+        if (clip.mediaSrc) {
+          const isVideo = /\.(mp4|webm|mov)(\?.*)?$/i.test(clip.mediaSrc);
+          const mediaEl = document.createElement(isVideo ? "video" : "img");
+          mediaEl.className = "clip-media";
+          mediaEl.src = clip.mediaSrc;
+          if (isVideo) {
+            mediaEl.muted = true;
+            mediaEl.playsInline = true;
+            mediaEl.preload = "auto";
+          } else {
+            mediaEl.alt = clip.captionLabel;
+          }
+          mediaEl.onerror = () => {
+            mediaEl.remove();
+            visual.appendChild(badge);
+          };
+          visual.appendChild(mediaEl);
+        } else {
+          visual.appendChild(badge);
+        }
+
         el.appendChild(visual);
         stage.appendChild(el);
       }

@@ -73,7 +73,7 @@ export function buildHyperFramesManifest(storyboard: Storyboard): HyperFramesMan
     style: shot.style,
     speaker: shot.speaker,
     cameraMove: shot.cameraMove,
-    mediaSrc: `../../output/clips/shot_${String(shot.shotNumber).padStart(2, "0")}.mp4`,
+    mediaSrc: `../../output/clips/shot_${String(shot.shotNumber).padStart(2, "0")}.png`,
     captionLabel: `SHOT ${String(shot.shotNumber).padStart(2, "0")} · B${shot.block} · ${shot.style === "modern_2d" ? "MODERN 2D" : "1930s RUBBER HOSE"}`,
   }));
 
@@ -173,6 +173,9 @@ export function auditHyperFramesTemplate(templateDir: string): HyperFramesAuditR
   }
   if (!js.includes("__timelines")) {
     errors.push("timeline.js must register a deterministic paused timeline on window.__timelines.");
+  }
+  if (!js.includes("mediaSrc")) {
+    errors.push("timeline.js must bind clip.mediaSrc to real <img>/<video> elements.");
   }
 
   const manifestResult = HyperFramesManifestSchema.safeParse(manifestRaw);

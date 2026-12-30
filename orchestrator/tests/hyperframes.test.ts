@@ -26,7 +26,12 @@ describe("HeyGen HyperFrames Composition", () => {
     expect(manifest.backgroundHex).toBe("#000000");
     expect(manifest.subtitleStyle.highlightColorHex).toBe("#FFD400");
     expect(manifest.clips.length).toBe(30);
+    expect(manifest.clips[0]?.mediaSrc).toBe("../../output/clips/shot_01.png");
     expect(manifest.subtitles.length).toBeGreaterThanOrEqual(30);
+    const stopwords = new Set(["QUE", "A", "Y", "DE", "NO", "LA", "EL", "EN", "UN", "UNA"]);
+    for (const sub of manifest.subtitles) {
+      expect(stopwords.has(sub.highlightWord.toUpperCase())).toBe(false);
+    }
 
     writeHyperFramesManifest(manifest, templateDir);
     const audit = auditHyperFramesTemplate(templateDir);
