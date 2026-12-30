@@ -1,0 +1,47 @@
+# Dependencies & virtual environments
+node_modules/
+media/.venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ruff_cache/
+
+# Build artifacts
+engine/target/
+engine/.blood/
+engine/build/
+dist/
+build/
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+*.wasm
+
+# Generated media outputs (large binaries)
+output/*.mp4
+output/*.wav
+output/*.mp3
+output/*.png
+output/*.jpg
+output/*.webm
+!output/.gitkeep
+!output/*.json
+!output/*.txt
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
