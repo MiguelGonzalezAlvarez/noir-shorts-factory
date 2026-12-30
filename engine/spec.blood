@@ -15,9 +15,32 @@ pub fn count_words(text: str) -> u64 {
     count
 }
 
+pub fn has_ascii_lowercase(s: str) -> bool {
+    for i in 0..s.len() {
+        let b = s.byte(i)
+        if b >= 97 && b <= 122 {
+            return true
+        }
+    }
+    false
+}
+
 pub fn validate_storyboard(sb: Storyboard) -> ValidationReport {
     let errors: Vec<str> = []
     let warnings: Vec<str> = []
+
+    // 0. Header title validation
+    let t1 = sb.title_line_1.trim()
+    if t1.is_empty() {
+        errors.push("Header title_line_1 must not be empty")
+    } else if has_ascii_lowercase(t1) {
+        errors.push("Header title_line_1 must be uppercase (got '${sb.title_line_1}')")
+    }
+
+    let t2 = sb.title_line_2.trim()
+    if t2.is_empty() || !t2.starts_with("(") || !t2.ends_with(")") {
+        errors.push("Header title_line_2 must be wrapped in parentheses '(...)' (got '${sb.title_line_2}')")
+    }
 
     // 1. Technical Spec checks
     let ts = sb.tech_spec
@@ -99,6 +122,8 @@ pub fn validate_storyboard(sb: Storyboard) -> ValidationReport {
     let total_duration: f64 = 0.0
     let total_words: u64 = 0
     let sfx_count: u64 = 0
+    let shots_since_sfx: u64 = 0
+    let max_sfx_gap: u64 = 0
     let style1_count: u64 = 0
     let style2_count: u64 = 0
     let i2v_violations: u64 = 0
@@ -165,6 +190,12 @@ pub fn validate_storyboard(sb: Storyboard) -> ValidationReport {
 
         if !s.sfx.trim().is_empty() {
             sfx_count += 1
+            shots_since_sfx = 0
+        } else {
+            shots_since_sfx += 1
+            if shots_since_sfx > max_sfx_gap {
+                max_sfx_gap = shots_since_sfx
+            }
         }
     }
 
@@ -182,6 +213,9 @@ pub fn validate_storyboard(sb: Storyboard) -> ValidationReport {
     let min_sfx = shot_count / 3
     if sfx_count < min_sfx {
         errors.push("SFX cadence violation: expected at least ${min_sfx} SFX cues (every 2-3 shots), got ${sfx_count}")
+    }
+    if max_sfx_gap >= 3 {
+        errors.push("SFX max-gap violation: found ${max_sfx_gap} consecutive shots without SFX (must trigger at least once every 3 shots)")
     }
 
     // 4. Audio spec validation

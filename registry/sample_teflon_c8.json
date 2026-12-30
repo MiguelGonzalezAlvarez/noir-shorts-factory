@@ -73,8 +73,8 @@
       "name": "Historical Anchor",
       "start_sec": 9.0,
       "end_sec": 27.0,
-      "required_elements": ["Year 1998", "Parkersburg West Virginia", "Earl Tennant & Rob Bilott"],
-      "summary": "1998, Parkersburg: farmer Earl Tennant's cattle die beside a foamy creek; corporate lawyer Rob Bilott investigates."
+      "required_elements": ["Year 1998", "Parkersburg West Virginia", "Wilbur Tennant & Rob Bilott"],
+      "summary": "1998, Parkersburg: farmer Wilbur Tennant's cattle die beside a foamy creek; corporate lawyer Rob Bilott investigates."
     },
     {
       "block_index": 3,
@@ -164,7 +164,7 @@
       "start_sec": 12.0,
       "end_sec": 15.0,
       "speaker": "Narrator",
-      "narration": "El granjero Earl Tennant observa su arroyo espumoso.",
+      "narration": "El granjero Wilbur Tennant observa su arroyo espumoso.",
       "subtitle_text": "UN ARROYO LLENO DE ESPUMA",
       "highlight_word": "ESPUMA",
       "style": "RubberHose",

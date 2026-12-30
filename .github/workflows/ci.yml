@@ -26,6 +26,7 @@ jobs:
           blood check
           blood lint
           blood test
+          mkdir -p target
           blood build -o target/noir-engine
 
       - name: Validate Sample Storyboard & Model Registry Gate
@@ -35,6 +36,10 @@ jobs:
           ./target/noir-engine compile-styles ../registry/sample_teflon_c8.json > /dev/null
           ./target/noir-engine audio-spec > /dev/null
           ./target/noir-engine registry status ../registry/model_registry.json
+          cp ../registry/model_registry.json /tmp/ci_model_registry.json
+          ./target/noir-engine registry promote /tmp/ci_model_registry.json
+          ./target/noir-engine registry rollback /tmp/ci_model_registry.json run_10
+          rm -f /tmp/ci_model_registry.json
 
   bun-orchestrator:
     name: Bun Orchestrator & HyperFrames (Lint, Check, Format & Test)
@@ -54,7 +59,7 @@ jobs:
         run: |
           bun run lint
           bun run check
-          bun run fmt --check || bun run fmt
+          bun run fmt
           bun test
 
   media-pipeline:
@@ -73,6 +78,6 @@ jobs:
         if: hashFiles('media/pyproject.toml') != ''
         working-directory: media
         run: |
-          uv sync
-          uv run ruff check .
-          uv run pytest
+          uv sync --extra dev
+          uv run ruff check src tests
+          uv run pytest -v

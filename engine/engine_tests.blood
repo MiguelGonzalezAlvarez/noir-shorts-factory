@@ -72,6 +72,68 @@ test "invalid technical spec is rejected with detailed errors" {
     assert rep.score == 0.0
 }
 
+test "header title and sfx max-gap rules are enforced" {
+    let bad = sample_minimal_invalid_storyboard()
+    bad.title_line_1 = "Not Uppercase Title"
+    bad.title_line_2 = "Missing Parens"
+    let rep = validate_storyboard(bad)
+    assert !rep.valid
+
+    let found_t1 = false
+    let found_t2 = false
+    for i in 0..rep.errors.len() {
+        if rep.errors[i].contains("title_line_1") {
+            found_t1 = true
+        }
+        if rep.errors[i].contains("title_line_2") {
+            found_t2 = true
+        }
+    }
+    assert found_t1
+    assert found_t2
+}
+
+fn clear_shot_sfx(s: Shot) -> Shot {
+    Shot {
+        shot_id: s.shot_id,
+        block_index: s.block_index,
+        start_sec: s.start_sec,
+        end_sec: s.end_sec,
+        speaker: s.speaker.clone(),
+        narration: s.narration.clone(),
+        subtitle_text: s.subtitle_text.clone(),
+        highlight_word: s.highlight_word.clone(),
+        style: s.style.clone(),
+        image_prompt_en: s.image_prompt_en.clone(),
+        i2v_motion_prompt_en: s.i2v_motion_prompt_en.clone(),
+        sfx: "",
+    }
+}
+
+test "sfx max-gap violation is detected on 3 consecutive silent shots" {
+    provide { std.sys.Host } {
+        let text = std.sys.Fs.read_text("../registry/sample_teflon_c8.json")?
+        let sb: Storyboard = std.json.decode(text)?
+        // Clear SFX on shots 4, 5, 6 (3 consecutive shots without SFX)
+        let n3 = clear_shot_sfx(sb.shots[3])
+        let n4 = clear_shot_sfx(sb.shots[4])
+        let n5 = clear_shot_sfx(sb.shots[5])
+        sb.shots[3] = n3
+        sb.shots[4] = n4
+        sb.shots[5] = n5
+
+        let rep = validate_storyboard(sb)
+        assert !rep.valid
+        let found_gap = false
+        for i in 0..rep.errors.len() {
+            if rep.errors[i].contains("SFX max-gap violation") {
+                found_gap = true
+            }
+        }
+        assert found_gap
+    }
+}
+
 test "validate sample teflon storyboard json from disk" {
     provide { std.sys.Host } {
         let text = std.sys.Fs.read_text("../registry/sample_teflon_c8.json")?
