@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "noir-media"
+version = "0.1.0"
+description = "Media & Audio/Video processing pipeline for Noir Shorts Factory (yt-dlp, faster-whisper, whisper.cpp, whisperX, DeepFilterNet, auto-editor, rembg, video-use, FFmpeg)"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "numpy>=1.26.0,<3.0",
+    "pillow>=10.4.0",
+    "pydantic>=2.9.0",
+    "yt-dlp>=2024.12.0",
+    "faster-whisper>=1.1.0",
+    "auto-editor>=24.0.0",
+    "rembg[cpu]>=2.0.59",
+]
+
+[project.optional-dependencies]
+ml = [
+    "whisperx>=3.1.1",
+    "deepfilternet>=0.5.6",
+]
+dev = [
+    "pytest>=8.3.0",
+    "ruff>=0.8.0",
+]
+
+[project.scripts]
+noir-media = "noir_media.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/noir_media"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
