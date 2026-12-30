@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+    <title>Noir Shorts Factory — HeyGen HyperFrames Composition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main
+      id="noir-composition"
+      class="canvas"
+      data-composition-id="noir-shorts-factory"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+      data-duration="90"
+    >
+      <!-- Fixed Top Header Band -->
+      <header class="header-band" aria-label="Video Header">
+        <h1 id="header-line-1" class="header-line-1">EL VENENO EN TU SARTÉN</h1>
+        <p id="header-line-2" class="header-line-2 is-muted-yellow">(1998 — TEFLÓN / C8)</p>
+      </header>
+
+      <!-- Central 16:9 Video Window (1080x608, vertically centered at y=656px) -->
+      <section class="video-window" aria-label="16:9 Central Video Stage">
+        <div id="clip-stage" class="clip-stage">
+          <div
+            class="clip"
+            data-clip-id="clip-01"
+            data-start="0"
+            data-duration="3"
+            data-track-index="0"
+            data-style="modern_2d"
+          >
+            <div class="clip-visual clip-modern-2d">
+              <span class="clip-badge">SHOT 01 · B1 · MODERN 2D</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 10% 16mm Film Grain Overlay -->
+        <div id="film-grain" class="film-grain-overlay" aria-hidden="true"></div>
+
+        <!-- Soft Edge Vignette -->
+        <div class="vignette-overlay" aria-hidden="true"></div>
+      </section>
+
+      <!-- Bottom Dynamic Subtitle Band (3-5 words max, #FFD400 highlight, pop animation) -->
+      <section class="subtitle-band" aria-label="Dynamic Subtitles">
+        <div id="subtitle-box" class="subtitle-box">
+          <span class="subtitle-word">¿SABÍAS</span>
+          <span class="subtitle-word">QUE</span>
+          <span class="subtitle-word">ESCONDE</span>
+          <span class="subtitle-word is-highlight">SECRETO?</span>
+        </div>
+      </section>
+    </main>
+
+    <script src="./timeline.js"></script>
+  </body>
+</html>

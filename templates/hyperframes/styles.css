@@ -1,0 +1,208 @@
+:root {
+  --canvas-width: 1080px;
+  --canvas-height: 1920px;
+  --bg-pure-black: #000000;
+  --header-white: #ffffff;
+  --header-muted-yellow: #d4c46a;
+  --header-light-gray: #b8b8b8;
+  --subtitle-white: #ffffff;
+  --subtitle-highlight: #FFD400;
+  --film-grain-opacity: 0.1;
+  --font-display: "Montserrat", "Impact", "Arial Black", "Helvetica Neue", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: var(--canvas-width);
+  height: var(--canvas-height);
+  overflow: hidden;
+  background-color: #000000;
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+}
+
+.canvas {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  background-color: #000000;
+  overflow: hidden;
+}
+
+/* Fixed Top Header Band */
+.header-band {
+  position: absolute;
+  top: 230px;
+  left: 48px;
+  right: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  z-index: 20;
+}
+
+.header-line-1 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 62px;
+  line-height: 1.06;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--header-white);
+  font-stretch: condensed;
+}
+
+.header-line-2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.header-line-2.is-muted-yellow {
+  color: var(--header-muted-yellow);
+}
+
+.header-line-2.is-light-gray {
+  color: var(--header-light-gray);
+}
+
+/* Central 16:9 Video Window: 1080x608px, vertically centered at (1920-608)/2 = 656px */
+.video-window {
+  position: absolute;
+  top: 656px;
+  left: 0;
+  width: 1080px;
+  height: 608px;
+  overflow: hidden;
+  background-color: #0d0d0d;
+  z-index: 10;
+}
+
+.clip-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.clip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.clip.is-active {
+  opacity: 1;
+}
+
+.clip-visual {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 24px;
+}
+
+.clip-modern-2d {
+  background: radial-gradient(circle at 50% 40%, #2c3e50 0%, #16202a 100%);
+}
+
+.clip-rubber-hose {
+  background: radial-gradient(circle at 50% 40%, #4b3d2a 0%, #19140e 100%);
+  filter: sepia(0.75) contrast(1.15);
+}
+
+.clip-badge {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.72);
+  background: rgba(0, 0, 0, 0.55);
+  padding: 8px 14px;
+  border-radius: 4px;
+}
+
+/* 8-12% 16mm Film Grain Overlay */
+.film-grain-overlay {
+  position: absolute;
+  inset: -16px;
+  pointer-events: none;
+  opacity: var(--film-grain-opacity);
+  mix-blend-mode: overlay;
+  background-image:
+    radial-gradient(rgba(255, 255, 255, 0.85) 1px, transparent 0),
+    radial-gradient(rgba(0, 0, 0, 0.85) 1px, transparent 0);
+  background-size:
+    6px 6px,
+    9px 9px;
+  background-position:
+    0 0,
+    3px 3px;
+  z-index: 15;
+}
+
+/* Soft Edge Vignette */
+.vignette-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 56%, rgba(0, 0, 0, 0.72) 100%);
+  z-index: 16;
+}
+
+/* Bottom Dynamic Subtitles: 3-5 words max, bold sans-serif, #FFD400 keyword highlight */
+.subtitle-band {
+  position: absolute;
+  top: 1350px;
+  left: 60px;
+  right: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  z-index: 25;
+}
+
+.subtitle-box {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px 18px;
+  text-align: center;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.subtitle-word {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 68px;
+  line-height: 1.08;
+  text-transform: uppercase;
+  color: var(--subtitle-white);
+  -webkit-text-stroke: 3px #000000;
+  text-shadow:
+    0 4px 0 #000000,
+    4px 4px 0 #000000,
+    -3px 4px 0 #000000,
+    0 8px 18px rgba(0, 0, 0, 0.9);
+}
+
+.subtitle-word.is-highlight {
+  color: #ffd400;
+}
