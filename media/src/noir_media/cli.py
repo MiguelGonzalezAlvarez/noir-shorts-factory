@@ -12,6 +12,7 @@ from noir_media.aligner import align_transcript, build_subtitle_cues, is_whisper
 from noir_media.audio_cleaner import clean_and_master_voice, is_deepfilternet_available
 from noir_media.bg_remover import is_rembg_available, remove_background
 from noir_media.compositor import verify_short_spec
+from noir_media.factory_harness import run_factory_check
 from noir_media.models import TranscriptSegment
 from noir_media.pause_remover import is_auto_editor_available, remove_pauses
 from noir_media.render_sample import render_sample_video
@@ -70,6 +71,15 @@ def build_parser() -> argparse.ArgumentParser:
     p_verify = sub.add_parser("verify", help="Verify an MP4 against Noir Shorts Factory specs via ffprobe")
     p_verify.add_argument("video", help="Path to MP4 file")
 
+    p_fcheck = sub.add_parser(
+        "factory-check",
+        help="Run AI Software Factory independent Review Evidence Harness on a rendered MP4",
+    )
+    p_fcheck.add_argument("--video", required=True, help="Path to rendered MP4 file")
+    p_fcheck.add_argument("--storyboard", default=None, help="Optional storyboard JSON for duration/clip alignment")
+    p_fcheck.add_argument("--evidence", default=None, help="Optional output path for JSON Review Evidence Report")
+    p_fcheck.add_argument("--clips-dir", default=None, help="Optional clips directory (defaults to <video_dir>/clips)")
+
     p_study = sub.add_parser("study", help="Fetch reference video metadata or download via yt-dlp")
     p_study.add_argument("url", help="Reference video URL")
     p_study.add_argument("--download-dir", help="Download into this directory instead of metadata-only")
@@ -124,6 +134,16 @@ def main(argv: list[str] | None = None) -> int:
         result = verify_short_spec(args.video)
         print(json.dumps(result, indent=2))
         return 0 if result["all_passed"] else 1
+
+    if args.command == "factory-check":
+        result = run_factory_check(
+            args.video,
+            storyboard_path=args.storyboard,
+            evidence_out=args.evidence,
+            clips_dir=args.clips_dir,
+        )
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+        return 0 if result["passed"] else 1
 
     if args.command == "study":
         res = (

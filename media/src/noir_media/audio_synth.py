@@ -305,13 +305,16 @@ def render_master_audio(
         )
 
         # Mix Narrator + Modern Dialogue + BGM (-24 dB) + SFX (-10 dB) via FFmpeg
+        # Master bus enforces -14 LUFS target and <= -1.5 dBTP true-peak ceiling
+        # so AAC encoding always retains >= 1.0 dB true-peak headroom (zero clipping).
         filter_complex = (
             f"[0:a]volume=0dB[vn];"
             f"[1:a]volume=0dB[vd];"
             f"[2:a]volume={bgm_relative_db:.1f}dB[b];"
             f"[3:a]volume=-10dB[s];"
             f"[vn][vd][b][s]amix=inputs=4:duration=first:normalize=0,"
-            f"alimiter=limit=0.95[out]"
+            f"loudnorm=I={target_lufs:.1f}:TP=-1.5:LRA=9,"
+            f"alimiter=limit=0.84:level=false[out]"
         )
         subprocess.run(
             [

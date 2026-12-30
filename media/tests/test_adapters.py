@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import subprocess
 from pathlib import Path
 
@@ -21,6 +22,7 @@ from noir_media.cli import main as cli_main
 from noir_media.cli import tool_status
 from noir_media.compositor import composite_window_clip, probe_media
 from noir_media.config import CANVAS_HEIGHT, CANVAS_WIDTH, WINDOW_HEIGHT, WINDOW_WIDTH
+from noir_media.factory_harness import measure_audio_loudness, run_factory_check
 from noir_media.frame_renderer import (
     compose_full_frame,
     extract_window_frame,
@@ -278,3 +280,138 @@ def test_load_canonical_storyboard_json_and_gap_free_subtitles() -> None:
     for shot in sb.shots:
         if shot.block == "historical_anchor":
             assert shot.scene_key != "toxic_river"
+
+
+def test_factory_harness_missing_and_failing_evidence(tmp_path: Path) -> None:
+    # 1. Missing video -> CRITICAL finding + suggested lesson + written evidence JSON
+    missing_ev = tmp_path / "missing_evidence.json"
+    rep_missing = run_factory_check(tmp_path / "nope.mp4", evidence_out=missing_ev)
+    assert rep_missing["passed"] is False
+    assert missing_ev.is_file()
+    assert rep_missing["findings"][0]["severity"] == "CRITICAL"
+    assert len(rep_missing["suggested_lessons"]) >= 1
+
+    # 2. Short non-compliant 2s video (wrong resolution, wrong duration, missing clips)
+    bad_mp4 = tmp_path / "bad.mp4"
+    subprocess.run(
+        [
+            "ffmpeg",
+            "-y",
+            "-f",
+            "lavfi",
+            "-i",
+            "color=c=black:s=320x180:d=2:r=30",
+            "-f",
+            "lavfi",
+            "-i",
+            "sine=frequency=440:duration=2",
+            "-c:v",
+            "libx264",
+            "-pix_fmt",
+            "yuv420p",
+            "-c:a",
+            "aac",
+            str(bad_mp4),
+        ],
+        check=True,
+        capture_output=True,
+    )
+    bad_ev = tmp_path / "bad_evidence.json"
+    rep_bad = run_factory_check(bad_mp4, evidence_out=bad_ev)
+    assert rep_bad["passed"] is False
+    assert bad_ev.is_file()
+    assert rep_bad["checks"]["width_1080"] is False
+    assert rep_bad["checks"]["hyperframes_clips_present"] is False
+    assert len(rep_bad["findings"]) >= 3
+    assert len(rep_bad["suggested_lessons"]) >= 2
+
+
+def test_master_audio_true_peak_headroom(tmp_path: Path) -> None:
+    sb = build_teflon_c8_storyboard()
+    mini_sb = sb.model_copy(update={"shots": [sb.shots[0], sb.shots[5]]})
+    mixed = render_master_audio(mini_sb, tmp_path / "master_tp.wav")
+    loudness = measure_audio_loudness(mixed)
+    assert loudness["integrated_lufs"] is not None
+    assert loudness["true_peak_dbfs"] is not None
+    assert loudness["true_peak_dbfs"] <= -1.0
+
+
+def test_factory_harness_passing_evidence_and_cli(tmp_path: Path, monkeypatch) -> None:
+    import noir_media.factory_harness as fh
+
+    video = tmp_path / "compliant_short.mp4"
+    video.write_bytes(b"mock-mp4-bytes")
+    clips_dir = tmp_path / "clips"
+    clips_dir.mkdir()
+    for idx in range(1, 31):
+        (clips_dir / f"shot_{idx:02d}.png").write_bytes(b"png-bytes")
+
+    monkeypatch.setattr(
+        fh,
+        "verify_short_spec",
+        lambda _p: {
+            "path": str(video),
+            "width": 1080,
+            "height": 1920,
+            "fps": 30.0,
+            "video_codec": "h264",
+            "audio_codec": "aac",
+            "duration_sec": 90.0,
+            "size_bytes": 38_000_000,
+            "size_mb": 36.24,
+            "checks": {
+                "width_1080": True,
+                "height_1920": True,
+                "fps_30": True,
+                "codec_h264": True,
+                "duration_75_to_105s": True,
+                "has_audio": True,
+                "max_size_50mb": True,
+            },
+            "all_passed": True,
+        },
+    )
+    monkeypatch.setattr(
+        fh,
+        "measure_audio_loudness",
+        lambda _p: {
+            "integrated_lufs": -14.1,
+            "loudness_range_lu": 6.4,
+            "true_peak_dbfs": -1.45,
+        },
+    )
+
+    ev_path = tmp_path / "passing_evidence.json"
+    rc = cli_main(
+        [
+            "factory-check",
+            "--video",
+            str(video),
+            "--clips-dir",
+            str(clips_dir),
+            "--evidence",
+            str(ev_path),
+        ]
+    )
+    assert rc == 0
+    assert ev_path.is_file()
+    report = json.loads(ev_path.read_text(encoding="utf-8"))
+    assert report["passed"] is True
+    assert report["findings"] == []
+    assert report["checks"]["lufs_near_minus_14"] is True
+    assert report["checks"]["true_peak_headroom"] is True
+    assert report["checks"]["hyperframes_clips_present"] is True
+    assert report["telemetry"]["true_peak_dbfs"] == -1.45
+    assert len(report["suggested_lessons"]) == 1
+
+
+def test_factory_harness_corrupt_video_returns_critical_report(tmp_path: Path) -> None:
+    corrupt = tmp_path / "corrupt.mp4"
+    corrupt.write_bytes(b"not-a-valid-mp4")
+    ev_path = tmp_path / "corrupt_evidence.json"
+    report = run_factory_check(corrupt, evidence_out=ev_path)
+    assert report["passed"] is False
+    assert ev_path.is_file()
+    assert report["checks"]["video_readable"] is False
+    assert report["findings"][0]["severity"] == "CRITICAL"
+    assert len(report["suggested_lessons"]) == 1

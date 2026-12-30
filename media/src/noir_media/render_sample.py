@@ -594,7 +594,7 @@ def render_sample_video(
             "-c:v",
             VIDEO_CODEC,
             "-preset",
-            "medium",
+            "fast",
             "-crf",
             "24",
             "-maxrate",

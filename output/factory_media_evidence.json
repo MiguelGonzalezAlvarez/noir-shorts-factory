@@ -1,0 +1,38 @@
+{
+  "harness": "noir-media:factory-check",
+  "video": "../output/teflon_c8_short.mp4",
+  "storyboard": "../registry/sample_teflon_c8.json",
+  "passed": true,
+  "checks": {
+    "width_1080": true,
+    "height_1920": true,
+    "fps_30": true,
+    "codec_h264": true,
+    "duration_75_to_105s": true,
+    "has_audio": true,
+    "max_size_50mb": true,
+    "lufs_near_minus_14": true,
+    "true_peak_headroom": true,
+    "hyperframes_clips_present": true,
+    "storyboard_duration_match": true
+  },
+  "telemetry": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30.0,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "duration_sec": 90.0,
+    "size_bytes": 41712067,
+    "size_mb": 39.78,
+    "integrated_lufs": -14.0,
+    "loudness_range_lu": 0.6,
+    "true_peak_dbfs": -1.5,
+    "clips_present": 30,
+    "clips_expected": 30
+  },
+  "findings": [],
+  "suggested_lessons": [
+    "Verified 1080x1920@30fps H.264 render (<50MB), -14 LUFS loudness with <=-1.0 dBTP headroom, and complete 30-clip HyperFrames export."
+  ]
+}

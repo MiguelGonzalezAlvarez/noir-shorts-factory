@@ -112,6 +112,7 @@ def clean_and_master_voice(
             )
 
         filters.append(f"loudnorm=I={target_lufs:.1f}:TP=-1.5:LRA=9")
+        filters.append("alimiter=limit=0.84:level=false")
         filter_chain = ",".join(filters)
 
         cmd = [
