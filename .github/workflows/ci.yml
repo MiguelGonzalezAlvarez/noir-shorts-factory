@@ -42,6 +42,7 @@ jobs:
           rm -f /tmp/ci_model_registry.json
           ./target/noir-engine factory validate-work-item ../registry/factory_sample_item.json
           ./target/noir-engine factory validate-transition review done ../registry/factory_sample_item.json
+          ./target/noir-engine factory validate-board ../factory/blood_board.json
 
   bun-orchestrator:
     name: Bun Orchestrator & HyperFrames (Lint, Check, Format & Test)

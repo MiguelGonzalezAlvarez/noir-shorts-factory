@@ -159,7 +159,7 @@ This repository is built and operated using the [Mastra AI Software Factory](htt
 ```bash
 ./engine/target/noir-engine factory validate-work-item registry/factory_sample_item.json
 ./engine/target/noir-engine factory validate-transition review done registry/factory_sample_item.json
-./engine/target/noir-engine factory validate-board factory/board.json
+./engine/target/noir-engine factory validate-board factory/blood_board.json
 ```
 
 ### Bun Factory Runtime & Dashboard
@@ -167,6 +167,8 @@ This repository is built and operated using the [Mastra AI Software Factory](htt
 ```bash
 bun run factory intake --source github --title "Teflon C8 1998"
 bun run factory run --auto-approve
+bun run factory run --human-gate --factory-dir /tmp/my-factory
+bun run factory run --auto-approve --simulate-review-loop
 bun run factory approve <work-id> --stage planning
 bun run factory dashboard
 bun run factory export-dashboard --out output/factory_dashboard.html
