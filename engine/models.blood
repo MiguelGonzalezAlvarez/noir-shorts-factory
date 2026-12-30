@@ -1,0 +1,156 @@
+namespace noir_engine
+
+@derive(std.Json)
+pub struct TechSpec {
+    width: u64,
+    height: u64,
+    aspect_ratio: str,
+    fps: u64,
+    codec: str,
+    container: str,
+    background_hex: str,
+    window_width: u64,
+    window_height: u64,
+    window_aspect: str,
+    window_centered: bool,
+    film_grain_pct: f64,
+    vignette_enabled: bool,
+    subtitle_max_words: u64,
+    subtitle_highlight_hex: str,
+    target_duration_sec: f64,
+}
+
+@derive(std.Json)
+pub struct VoiceProfile {
+    role: str,
+    provider: str,
+    voice_name: str,
+    stability: f64,
+    similarity_boost: f64,
+    high_pass_hz: u64,
+    vintage_compression: bool,
+}
+
+@derive(std.Json)
+pub struct AudioSpec {
+    voices: Vec<VoiceProfile>,
+    bgm_genre: str,
+    bgm_level_db: f64,
+    voice_peak_db: f64,
+    voice_lufs: f64,
+    sfx_cadence_shots: u64,
+    max_silence_gap_sec: f64,
+}
+
+@derive(std.Json)
+pub struct NarrativeBlock {
+    block_index: u64,
+    name: str,
+    start_sec: f64,
+    end_sec: f64,
+    required_elements: Vec<str>,
+    summary: str,
+}
+
+@derive(std.Json)
+pub struct Shot {
+    shot_id: u64,
+    block_index: u64,
+    start_sec: f64,
+    end_sec: f64,
+    speaker: str,
+    narration: str,
+    subtitle_text: str,
+    highlight_word: str,
+    style: str,
+    image_prompt_en: str,
+    i2v_motion_prompt_en: str,
+    sfx: str,
+}
+
+@derive(std.Json)
+pub struct Storyboard {
+    id: str,
+    title_line_1: str,
+    title_line_2: str,
+    topic: str,
+    language: str,
+    tech_spec: TechSpec,
+    audio_spec: AudioSpec,
+    blocks: Vec<NarrativeBlock>,
+    shots: Vec<Shot>,
+}
+
+@derive(Copy, std.Json)
+pub struct ValidationMetrics {
+    total_duration_sec: f64,
+    total_words: u64,
+    shot_count: u64,
+    block_count: u64,
+    sfx_shot_count: u64,
+    style1_shots: u64,
+    style2_shots: u64,
+    i2v_violations: u64,
+}
+
+@derive(std.Json)
+pub struct ValidationReport {
+    valid: bool,
+    score: f64,
+    errors: Vec<str>,
+    warnings: Vec<str>,
+    metrics: ValidationMetrics,
+}
+
+@derive(std.Json)
+pub struct CompiledShot {
+    shot_id: u64,
+    timestamp: str,
+    style_anchor: str,
+    compiled_image_prompt_en: str,
+    i2v_motion_prompt_en: str,
+    i2v_valid: bool,
+    i2v_issue: str,
+}
+
+@derive(std.Json)
+pub struct StyleCompileReport {
+    storyboard_id: str,
+    style_1_anchor: str,
+    style_1_negative_suffix: str,
+    style_2_anchor: str,
+    style_2_negative_suffix: str,
+    all_i2v_valid: bool,
+    shots: Vec<CompiledShot>,
+}
+
+@derive(std.Json)
+pub struct ExperimentRun {
+    run_id: str,
+    model_version: str,
+    prompt_template_version: str,
+    auc_score: f64,
+    quality_score: f64,
+    status: str,
+    notes: str,
+}
+
+@derive(std.Json)
+pub struct ModelRegistry {
+    pipeline_name: str,
+    champion_run_id: str,
+    challenger_run_id: str,
+    min_auc_delta: f64,
+    min_quality_delta: f64,
+    runs: Vec<ExperimentRun>,
+}
+
+@derive(std.Json)
+pub struct RegistryActionResult {
+    ok: bool,
+    action: str,
+    message: str,
+    champion_run_id: str,
+    challenger_run_id: str,
+    promoted: bool,
+}

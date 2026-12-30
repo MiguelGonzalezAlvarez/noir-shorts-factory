@@ -1,0 +1,177 @@
+namespace noir_engine
+
+fn usage_text() -> str {
+    let s = "noir-engine 0.1.0 (Blood Core Engine for noir-shorts-factory)\n\n"
+    s.push("Usage:\n")
+    s.push("  noir-engine validate-spec <storyboard.json>\n")
+    s.push("  noir-engine compile-styles <storyboard.json>\n")
+    s.push("  noir-engine storyboard-table <storyboard.json>\n")
+    s.push("  noir-engine audio-spec\n")
+    s.push("  noir-engine registry status <registry.json>\n")
+    s.push("  noir-engine registry register <registry.json> <run_id> <model_ver> <auc> <quality> [notes]\n")
+    s.push("  noir-engine registry promote <registry.json>\n")
+    s.push("  noir-engine registry rollback <registry.json> <run_id>\n")
+    s
+}
+
+fn write_json_pretty<T: std.Json>(val: T) needs { std.sys.Stdio } fails { std.sys.IoError, std.json.Bad } {
+    let raw = std.json.encode(val)
+    let pretty = std.json.format_pretty(raw)?
+    std.sys.Stdio.write_out("$pretty\n")?
+}
+
+fn run_cli() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let args = std.os.args()
+    if args.len() == 0 {
+        std.sys.Stdio.write_out(usage_text())?
+        return 0
+    }
+
+    let cmd = args[0]
+
+    if cmd == "--help" || cmd == "-h" || cmd == "help" {
+        std.sys.Stdio.write_out(usage_text())?
+        return 0
+    }
+
+    if cmd == "--version" || cmd == "-V" || cmd == "version" {
+        std.sys.Stdio.write_out("noir-engine 0.1.0\n")?
+        return 0
+    }
+
+    if cmd == "audio-spec" {
+        let spec = canonical_audio_spec()
+        write_json_pretty(spec)?
+        return 0
+    }
+
+    if cmd == "validate-spec" {
+        if args.len() < 2 {
+            std.sys.Stdio.eprintln("error: validate-spec requires <storyboard.json>")
+            return 2
+        }
+        let text = std.sys.Fs.read_text(args[1])?
+        let sb: Storyboard = std.json.decode(text)?
+        let report = validate_storyboard(sb)
+        let ok = report.valid
+        write_json_pretty(report)?
+        if ok {
+            return 0
+        } else {
+            return 1
+        }
+    }
+
+    if cmd == "compile-styles" {
+        if args.len() < 2 {
+            std.sys.Stdio.eprintln("error: compile-styles requires <storyboard.json>")
+            return 2
+        }
+        let text = std.sys.Fs.read_text(args[1])?
+        let sb: Storyboard = std.json.decode(text)?
+        let report = compile_storyboard_styles(sb)
+        let ok = report.all_i2v_valid
+        write_json_pretty(report)?
+        if ok {
+            return 0
+        } else {
+            return 1
+        }
+    }
+
+    if cmd == "storyboard-table" {
+        if args.len() < 2 {
+            std.sys.Stdio.eprintln("error: storyboard-table requires <storyboard.json>")
+            return 2
+        }
+        let text = std.sys.Fs.read_text(args[1])?
+        let sb: Storyboard = std.json.decode(text)?
+        let md = render_storyboard_table(sb)
+        std.sys.Stdio.write_out(md)?
+        return 0
+    }
+
+    if cmd == "registry" {
+        if args.len() < 3 {
+            std.sys.Stdio.eprintln("error: registry requires <status|register|promote|rollback> <registry.json>")
+            return 2
+        }
+        let sub = args[1]
+        let path = args[2]
+        let text = std.sys.Fs.read_text(path)?
+        let reg: ModelRegistry = std.json.decode(text)?
+
+        if sub == "status" {
+            write_json_pretty(reg)?
+            return 0
+        }
+
+        if sub == "register" {
+            if args.len() < 7 {
+                std.sys.Stdio.eprintln("error: registry register requires <registry.json> <run_id> <model_ver> <auc> <quality> [notes]")
+                return 2
+            }
+            let run_id = args[3]
+            let model_ver = args[4]
+            let auc = std.num.parse_f64(args[5])?
+            let qual = std.num.parse_f64(args[6])?
+            let notes = if args.len() >= 8 { args[7] } else { "Experiment run registered via noir-engine" }
+            let res = register_challenger(mut reg, run_id, model_ver, "5block-v1.3", auc, qual, notes)
+            let updated = std.json.format_pretty(std.json.encode(reg))?
+            std.sys.write_text(path, "$updated\n")?
+            write_json_pretty(res)?
+            return 0
+        }
+
+        if sub == "promote" {
+            let res = promote_challenger(mut reg)
+            if res.promoted {
+                let updated = std.json.format_pretty(std.json.encode(reg))?
+                std.sys.write_text(path, "$updated\n")?
+            }
+            let ok = res.ok
+            write_json_pretty(res)?
+            if ok { return 0 } else { return 1 }
+        }
+
+        if sub == "rollback" {
+            if args.len() < 4 {
+                std.sys.Stdio.eprintln("error: registry rollback requires <registry.json> <run_id>")
+                return 2
+            }
+            let res = rollback_champion(mut reg, args[3])
+            if res.ok {
+                let updated = std.json.format_pretty(std.json.encode(reg))?
+                std.sys.write_text(path, "$updated\n")?
+            }
+            let ok = res.ok
+            write_json_pretty(res)?
+            if ok { return 0 } else { return 1 }
+        }
+
+        std.sys.Stdio.eprintln("error: unknown registry subcommand '$sub'")
+        return 2
+    }
+
+    std.sys.Stdio.eprintln("error: unknown command '$cmd'")
+    2
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } {
+    try {
+        run_cli()?
+    } catch {
+        std.sys.IoError { .. } => {
+            std.sys.Stdio.eprintln("io error")
+            1
+        }
+        std.Malformed { .. } => {
+            std.sys.Stdio.eprintln("malformed input")
+            1
+        }
+        std.json.Bad { .. } => {
+            std.sys.Stdio.eprintln("invalid json")
+            1
+        }
+    }
+}

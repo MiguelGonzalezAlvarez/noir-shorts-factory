@@ -1,0 +1,179 @@
+namespace noir_engine
+
+pub fn style_1_anchor() -> str {
+    "Modern 2D adult cartoon illustration, clean bold ink outlines, flat moody cel shading, recurring Naive (wide-eyed curious character in hoodie) and Skeptic (tired cynical character with dark circles and trench coat), high contrast noir palette"
+}
+
+pub fn style_1_negative_suffix() -> str {
+    "--no photorealistic, 3d render"
+}
+
+pub fn style_2_anchor() -> str {
+    "1930s Fleischer Studios Rubber Hose cartoon style, vintage monochrome sepia ink and paper grain, pie-cut eyes, rubbery limbs, dramatic noir chiaroscuro shadows, 16mm archival cel animation frame"
+}
+
+pub fn style_2_negative_suffix() -> str {
+    "--no modern colors, 3d, smooth digital art"
+}
+
+pub fn is_style_modern(style: str) -> bool {
+    let low = std.text.ascii_lower_str(style)
+    low.contains("modern") || low.contains("style 1") || low.contains("style1")
+}
+
+pub fn is_style_rubber_hose(style: str) -> bool {
+    let low = std.text.ascii_lower_str(style)
+    low.contains("rubber") || low.contains("fleischer") || low.contains("style 2") || low.contains("style2")
+}
+
+pub fn compile_image_prompt(style: str, base_prompt: str) -> str {
+    let trimmed = base_prompt.trim()
+    if is_style_modern(style) {
+        let anchor = style_1_anchor()
+        let suffix = style_1_negative_suffix()
+        let out = if trimmed.contains(anchor) {
+            trimmed.clone()
+        } else {
+            "$anchor. $trimmed"
+        }
+        if out.ends_with(suffix) || out.contains(suffix) {
+            out
+        } else {
+            "$out $suffix"
+        }
+    } else {
+        let anchor = style_2_anchor()
+        let suffix = style_2_negative_suffix()
+        let out = if trimmed.contains(anchor) {
+            trimmed.clone()
+        } else {
+            "$anchor. $trimmed"
+        }
+        if out.ends_with(suffix) || out.contains(suffix) {
+            out
+        } else {
+            "$out $suffix"
+        }
+    }
+}
+
+pub fn lint_i2v_motion_prompt(prompt: str) -> str {
+    let trimmed = prompt.trim()
+    if trimmed.is_empty() {
+        return "Empty I2V motion prompt"
+    }
+
+    let low = std.text.ascii_lower_str(trimmed)
+
+    // Count camera move keywords to enforce a single camera move
+    let cam_moves: u64 = 0
+    if low.contains("push-in") || low.contains("push in") || low.contains("dolly in") || low.contains("zoom in") {
+        cam_moves += 1
+    }
+    if low.contains("pull-out") || low.contains("pull out") || low.contains("dolly out") || low.contains("zoom out") {
+        cam_moves += 1
+    }
+    if low.contains("pan left") || low.contains("pan right") || low.contains("slow pan") {
+        cam_moves += 1
+    }
+    if low.contains("tilt up") || low.contains("tilt down") {
+        cam_moves += 1
+    }
+    if low.contains("static camera") || low.contains("locked camera") || low.contains("fixed camera") {
+        cam_moves += 1
+    }
+    if low.contains("handheld") || low.contains("orbit") || low.contains("tracking shot") {
+        cam_moves += 1
+    }
+
+    if cam_moves == 0 {
+        return "I2V prompt must specify one explicit camera move (e.g. slow push-in, static camera, slow pan)"
+    }
+    if cam_moves > 1 {
+        return "I2V prompt violates single-camera-move rule (detected multiple camera moves)"
+    }
+
+    // Reject multi-action chains ("and then", "followed by", "while also", multiple semicolons)
+    if low.contains("and then") || low.contains("followed by") || low.contains("while also") || low.contains("then cuts to") {
+        return "I2V prompt violates single-action rule (avoid chained actions like 'and then' / 'followed by')"
+    }
+
+    let semi_parts = trimmed.split(";")
+    if semi_parts.len() > 2 {
+        return "I2V prompt has too many clauses (keep to single action + single camera move)"
+    }
+
+    ""
+}
+
+pub fn format_timestamp(start_sec: f64, end_sec: f64) -> str {
+    let s_total = start_sec.to_u64()
+    let e_total = end_sec.to_u64()
+    let s_min = s_total / 60
+    let s_rem = s_total % 60
+    let e_min = e_total / 60
+    let e_rem = e_total % 60
+
+    let s_pad = if s_rem < 10 { "0${s_rem}" } else { "${s_rem}" }
+    let e_pad = if e_rem < 10 { "0${e_rem}" } else { "${e_rem}" }
+    "${s_min}:${s_pad}-${e_min}:${e_pad}"
+}
+
+pub fn compile_storyboard_styles(sb: Storyboard) -> StyleCompileReport {
+    let compiled: Vec<CompiledShot> = []
+    let all_ok = true
+
+    for i in 0..sb.shots.len() {
+        let shot = sb.shots[i]
+        let anchor_name = if is_style_modern(shot.style) {
+            "Modern2D"
+        } else {
+            "RubberHose1930s"
+        }
+        let prompt = compile_image_prompt(shot.style, shot.image_prompt_en)
+        let issue = lint_i2v_motion_prompt(shot.i2v_motion_prompt_en)
+        let valid = issue.is_empty()
+        if !valid {
+            all_ok = false
+        }
+
+        compiled.push(CompiledShot {
+            shot_id: shot.shot_id,
+            timestamp: format_timestamp(shot.start_sec, shot.end_sec),
+            style_anchor: anchor_name,
+            compiled_image_prompt_en: prompt,
+            i2v_motion_prompt_en: shot.i2v_motion_prompt_en.clone(),
+            i2v_valid: valid,
+            i2v_issue: issue,
+        })
+    }
+
+    StyleCompileReport {
+        storyboard_id: sb.id.clone(),
+        style_1_anchor: style_1_anchor(),
+        style_1_negative_suffix: style_1_negative_suffix(),
+        style_2_anchor: style_2_anchor(),
+        style_2_negative_suffix: style_2_negative_suffix(),
+        all_i2v_valid: all_ok,
+        shots: compiled,
+    }
+}
+
+pub fn render_storyboard_table(sb: Storyboard) -> str {
+    let out = "| Shot | Timestamp | Narration | Style | Image Prompt EN | I2V Motion Prompt EN |\n"
+    out.push("| --- | --- | --- | --- | --- | --- |\n")
+
+    for i in 0..sb.shots.len() {
+        let shot = sb.shots[i]
+        let ts = format_timestamp(shot.start_sec, shot.end_sec)
+        let style_label = if is_style_modern(shot.style) { "Modern" } else { "RubberHose" }
+        let compiled_img = compile_image_prompt(shot.style, shot.image_prompt_en)
+        let clean_narr = shot.narration.replace("|", "/")
+        let clean_img = compiled_img.replace("|", "/")
+        let clean_i2v = shot.i2v_motion_prompt_en.replace("|", "/")
+
+        out.push("| ${shot.shot_id} | $ts | $clean_narr | $style_label | $clean_img | $clean_i2v |\n")
+    }
+
+    out
+}

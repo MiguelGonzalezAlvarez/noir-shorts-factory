@@ -1,0 +1,153 @@
+namespace noir_engine
+
+fn sample_minimal_invalid_storyboard() -> Storyboard {
+    Storyboard {
+        id: "invalid-demo",
+        title_line_1: "BAD SPEC",
+        title_line_2: "(TEST)",
+        topic: "Invalid spec test",
+        language: "en",
+        tech_spec: TechSpec {
+            width: 1920,
+            height: 1080,
+            aspect_ratio: "16:9",
+            fps: 24,
+            codec: "VP9",
+            container: "webm",
+            background_hex: "#FFFFFF",
+            window_width: 1280,
+            window_height: 720,
+            window_aspect: "16:9",
+            window_centered: false,
+            film_grain_pct: 2.0,
+            vignette_enabled: false,
+            subtitle_max_words: 8,
+            subtitle_highlight_hex: "#FF0000",
+            target_duration_sec: 40.0,
+        },
+        audio_spec: canonical_audio_spec(),
+        blocks: [],
+        shots: [],
+    }
+}
+
+test "style anchor compiler appends mandatory negative suffixes" {
+    let s1 = compile_image_prompt("Modern", "Two characters arguing in a dim diner")
+    assert s1.contains("--no photorealistic, 3d render")
+    assert s1.contains("Modern 2D adult cartoon")
+
+    let s2 = compile_image_prompt("RubberHose", "Factory smokestacks belching dark ink smoke")
+    assert s2.contains("--no modern colors, 3d, smooth digital art")
+    assert s2.contains("1930s Fleischer Studios Rubber Hose")
+}
+
+test "i2v motion linter enforces single action and single camera move" {
+    let ok = lint_i2v_motion_prompt("Slow push-in as dark ink smoke drifts upward from the pan")
+    assert ok.is_empty()
+
+    let no_cam = lint_i2v_motion_prompt("Character blinks and smiles")
+    assert !no_cam.is_empty()
+
+    let two_cams = lint_i2v_motion_prompt("Slow push-in while pan left across the laboratory")
+    assert !two_cams.is_empty()
+
+    let multi_action = lint_i2v_motion_prompt("Static camera as chemist drops vial and then runs out")
+    assert !multi_action.is_empty()
+}
+
+test "canonical audio spec passes audio validation" {
+    let spec = canonical_audio_spec()
+    let errors: Vec<str> = []
+    let warnings: Vec<str> = []
+    validate_audio_spec(spec, mut errors, mut warnings)
+    assert errors.len() == 0
+    assert spec.voices.len() == 3
+}
+
+test "invalid technical spec is rejected with detailed errors" {
+    let bad = sample_minimal_invalid_storyboard()
+    let rep = validate_storyboard(bad)
+    assert !rep.valid
+    assert rep.errors.len() >= 10
+    assert rep.score == 0.0
+}
+
+test "validate sample teflon storyboard json from disk" {
+    provide { std.sys.Host } {
+        let text = std.sys.Fs.read_text("../registry/sample_teflon_c8.json")?
+        let sb: Storyboard = std.json.decode(text)?
+        let rep = validate_storyboard(sb)
+        assert rep.valid
+        assert rep.score == 1.0
+        assert rep.metrics.shot_count == 30
+        assert rep.metrics.block_count == 5
+        assert rep.metrics.i2v_violations == 0
+
+        let compiled = compile_storyboard_styles(sb)
+        assert compiled.all_i2v_valid
+        assert compiled.shots.len() == 30
+
+        let md = render_storyboard_table(sb)
+        assert md.contains("| Shot | Timestamp | Narration | Style | Image Prompt EN | I2V Motion Prompt EN |")
+        assert md.contains("--no photorealistic, 3d render")
+        assert md.contains("--no modern colors, 3d, smooth digital art")
+    }
+}
+
+test "model registry ml lifecycle register promote reject rollback" {
+    let reg = ModelRegistry {
+        pipeline_name: "noir-shorts-factory",
+        champion_run_id: "run_11",
+        challenger_run_id: "run_12",
+        min_auc_delta: 0.01,
+        min_quality_delta: 0.01,
+        runs: [
+            ExperimentRun {
+                run_id: "run_10",
+                model_version: "v1.0",
+                prompt_template_version: "5block-v1.0",
+                auc_score: 0.84,
+                quality_score: 0.86,
+                status: "archived",
+                notes: "baseline",
+            },
+            ExperimentRun {
+                run_id: "run_11",
+                model_version: "v1.1",
+                prompt_template_version: "5block-v1.2",
+                auc_score: 0.89,
+                quality_score: 0.91,
+                status: "champion",
+                notes: "current champion",
+            },
+            ExperimentRun {
+                run_id: "run_12",
+                model_version: "v1.2",
+                prompt_template_version: "5block-v1.3",
+                auc_score: 0.94,
+                quality_score: 0.95,
+                status: "challenger",
+                notes: "stronger challenger",
+            },
+        ],
+    }
+
+    // Promote run_12 over run_11 (beats AUC and quality)
+    let promo = promote_challenger(mut reg)
+    assert promo.ok
+    assert promo.promoted
+    assert reg.champion_run_id == "run_12"
+
+    // Register a weaker challenger run_13 -> must be rejected by validation gate
+    let reg_res = register_challenger(mut reg, "run_13", "v1.3", "5block-v1.4", 0.90, 0.92, "regression test")
+    assert reg_res.ok
+    let rej = promote_challenger(mut reg)
+    assert !rej.ok
+    assert !rej.promoted
+    assert reg.champion_run_id == "run_12"
+
+    // Instant rollback to run_10
+    let rb = rollback_champion(mut reg, "run_10")
+    assert rb.ok
+    assert reg.champion_run_id == "run_10"
+}

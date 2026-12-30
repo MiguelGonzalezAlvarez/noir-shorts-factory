@@ -1,0 +1,213 @@
+namespace noir_engine
+
+pub fn find_run_index(reg: ModelRegistry, run_id: str) -> Option<u64> {
+    for i in 0..reg.runs.len() {
+        if reg.runs[i].run_id == run_id {
+            return .Some(i)
+        }
+    }
+    .None
+}
+
+pub fn register_challenger(
+    mut reg: ModelRegistry,
+    run_id: str,
+    model_version: str,
+    prompt_version: str,
+    auc_score: f64,
+    quality_score: f64,
+    notes: str,
+) -> RegistryActionResult {
+    // Archive any previous challenger
+    for i in 0..reg.runs.len() {
+        if reg.runs[i].status == "challenger" {
+            let old = reg.runs[i]
+            reg.runs[i] = ExperimentRun {
+                run_id: old.run_id.clone(),
+                model_version: old.model_version.clone(),
+                prompt_template_version: old.prompt_template_version.clone(),
+                auc_score: old.auc_score,
+                quality_score: old.quality_score,
+                status: "archived",
+                notes: old.notes.clone(),
+            }
+        }
+    }
+
+    let new_run = ExperimentRun {
+        run_id: run_id.clone(),
+        model_version: model_version.clone(),
+        prompt_template_version: prompt_version.clone(),
+        auc_score: auc_score,
+        quality_score: quality_score,
+        status: "challenger",
+        notes: notes.clone(),
+    }
+
+    if find_run_index(reg, run_id) is .Some(idx) {
+        reg.runs[idx] = new_run
+    } else {
+        reg.runs.push(new_run)
+    }
+
+    reg.challenger_run_id = run_id.clone()
+
+    RegistryActionResult {
+        ok: true,
+        action: "register",
+        message: "Registered experiment '$run_id' as @challenger",
+        champion_run_id: reg.champion_run_id.clone(),
+        challenger_run_id: reg.challenger_run_id.clone(),
+        promoted: false,
+    }
+}
+
+pub fn promote_challenger(mut reg: ModelRegistry) -> RegistryActionResult {
+    if reg.challenger_run_id.is_empty() {
+        return RegistryActionResult {
+            ok: false,
+            action: "promote",
+            message: "No active @challenger run to evaluate",
+            champion_run_id: reg.champion_run_id.clone(),
+            challenger_run_id: "",
+            promoted: false,
+        }
+    }
+
+    let champ_idx = match find_run_index(reg, reg.champion_run_id) {
+        .Some(i) => i,
+        .None => {
+            return RegistryActionResult {
+                ok: false,
+                action: "promote",
+                message: "Current @champion '${reg.champion_run_id}' not found in runs",
+                champion_run_id: reg.champion_run_id.clone(),
+                challenger_run_id: reg.challenger_run_id.clone(),
+                promoted: false,
+            }
+        }
+    }
+
+    let chall_idx = match find_run_index(reg, reg.challenger_run_id) {
+        .Some(i) => i,
+        .None => {
+            return RegistryActionResult {
+                ok: false,
+                action: "promote",
+                message: "Current @challenger '${reg.challenger_run_id}' not found in runs",
+                champion_run_id: reg.champion_run_id.clone(),
+                challenger_run_id: reg.challenger_run_id.clone(),
+                promoted: false,
+            }
+        }
+    }
+
+    let champ = reg.runs[champ_idx]
+    let chall = reg.runs[chall_idx]
+
+    let auc_delta = chall.auc_score - champ.auc_score
+    let qual_delta = chall.quality_score - champ.quality_score
+
+    if auc_delta < reg.min_auc_delta || qual_delta < reg.min_quality_delta {
+        return RegistryActionResult {
+            ok: false,
+            action: "promote",
+            message: "Validation gate rejected @challenger '${chall.run_id}': failed to beat @champion '${champ.run_id}' by required AUC/quality delta",
+            champion_run_id: reg.champion_run_id.clone(),
+            challenger_run_id: reg.challenger_run_id.clone(),
+            promoted: false,
+        }
+    }
+
+    // Demote previous champion to archived, promote challenger to @champion
+    let prev_champ_id = champ.run_id.clone()
+    let archived_champ = ExperimentRun {
+        run_id: champ.run_id.clone(),
+        model_version: champ.model_version.clone(),
+        prompt_template_version: champ.prompt_template_version.clone(),
+        auc_score: champ.auc_score,
+        quality_score: champ.quality_score,
+        status: "archived",
+        notes: champ.notes.clone(),
+    }
+
+    let new_champ_id = chall.run_id.clone()
+    let promoted_chall = ExperimentRun {
+        run_id: chall.run_id.clone(),
+        model_version: chall.model_version.clone(),
+        prompt_template_version: chall.prompt_template_version.clone(),
+        auc_score: chall.auc_score,
+        quality_score: chall.quality_score,
+        status: "champion",
+        notes: chall.notes.clone(),
+    }
+
+    reg.runs[champ_idx] = archived_champ
+    reg.runs[chall_idx] = promoted_chall
+
+    reg.champion_run_id = new_champ_id.clone()
+    reg.challenger_run_id = ""
+
+    RegistryActionResult {
+        ok: true,
+        action: "promote",
+        message: "Validation gate passed: promoted '$new_champ_id' to @champion (previous @champion '$prev_champ_id' archived)",
+        champion_run_id: new_champ_id,
+        challenger_run_id: "",
+        promoted: true,
+    }
+}
+
+pub fn rollback_champion(mut reg: ModelRegistry, target_run_id: str) -> RegistryActionResult {
+    let target_idx = match find_run_index(reg, target_run_id) {
+        .Some(i) => i,
+        .None => {
+            return RegistryActionResult {
+                ok: false,
+                action: "rollback",
+                message: "Target run '$target_run_id' not found in registry",
+                champion_run_id: reg.champion_run_id.clone(),
+                challenger_run_id: reg.challenger_run_id.clone(),
+                promoted: false,
+            }
+        }
+    }
+
+    // Mark current champion as rolled_back
+    if find_run_index(reg, reg.champion_run_id) is .Some(old_idx) {
+        let old = reg.runs[old_idx]
+        let rolled_old = ExperimentRun {
+            run_id: old.run_id.clone(),
+            model_version: old.model_version.clone(),
+            prompt_template_version: old.prompt_template_version.clone(),
+            auc_score: old.auc_score,
+            quality_score: old.quality_score,
+            status: "rolled_back",
+            notes: old.notes.clone(),
+        }
+        reg.runs[old_idx] = rolled_old
+    }
+
+    let tgt = reg.runs[target_idx]
+    let restored = ExperimentRun {
+        run_id: tgt.run_id.clone(),
+        model_version: tgt.model_version.clone(),
+        prompt_template_version: tgt.prompt_template_version.clone(),
+        auc_score: tgt.auc_score,
+        quality_score: tgt.quality_score,
+        status: "champion",
+        notes: tgt.notes.clone(),
+    }
+    reg.runs[target_idx] = restored
+
+    reg.champion_run_id = target_run_id.clone()
+
+    RegistryActionResult {
+        ok: true,
+        action: "rollback",
+        message: "Rolled back @champion tag to '$target_run_id'",
+        champion_run_id: target_run_id.clone(),
+        challenger_run_id: reg.challenger_run_id.clone(),
+        promoted: false,
+    }
+}

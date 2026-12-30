@@ -1,0 +1,5 @@
+Package {
+    name: "noir_engine"
+    version: "0.1.0"
+    entry: "noir_engine.main"
+}

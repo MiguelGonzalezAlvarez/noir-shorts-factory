@@ -1,0 +1,212 @@
+namespace noir_engine
+
+pub fn count_words(text: str) -> u64 {
+    let trimmed = text.trim()
+    if trimmed.is_empty() {
+        return 0
+    }
+    let parts = trimmed.split(" ")
+    let count: u64 = 0
+    for i in 0..parts.len() {
+        if !parts[i].trim().is_empty() {
+            count += 1
+        }
+    }
+    count
+}
+
+pub fn validate_storyboard(sb: Storyboard) -> ValidationReport {
+    let errors: Vec<str> = []
+    let warnings: Vec<str> = []
+
+    // 1. Technical Spec checks
+    let ts = sb.tech_spec
+    if ts.width != 1080 || ts.height != 1920 {
+        errors.push("Resolution must be 1080x1920 (got ${ts.width}x${ts.height})")
+    }
+    if ts.aspect_ratio != "9:16" {
+        errors.push("Aspect ratio must be 9:16 (got ${ts.aspect_ratio})")
+    }
+    if ts.fps != 30 {
+        errors.push("Frame rate must be 30fps (got ${ts.fps}fps)")
+    }
+    let codec_low = std.text.ascii_lower_str(ts.codec)
+    if !codec_low.contains("264") {
+        errors.push("Video codec must be H.264 (got ${ts.codec})")
+    }
+    let container_low = std.text.ascii_lower_str(ts.container)
+    if container_low != "mp4" {
+        errors.push("Container must be MP4 (got ${ts.container})")
+    }
+    if std.text.ascii_lower_str(ts.background_hex) != "#000000" {
+        errors.push("Background color must be pure black #000000 (got ${ts.background_hex})")
+    }
+    if ts.window_width != 1080 || ts.window_height != 608 {
+        errors.push("Central 16:9 video window must be 1080x608 (got ${ts.window_width}x${ts.window_height})")
+    }
+    if ts.window_aspect != "16:9" || !ts.window_centered {
+        errors.push("Central video window must be centered 16:9")
+    }
+    if ts.film_grain_pct < 8.0 || ts.film_grain_pct > 12.0 {
+        errors.push("Film grain must be between 8% and 12%")
+    }
+    if !ts.vignette_enabled {
+        errors.push("Soft edge vignette must be enabled")
+    }
+    if ts.subtitle_max_words < 3 || ts.subtitle_max_words > 5 {
+        errors.push("Subtitle max words setting must be between 3 and 5 (got ${ts.subtitle_max_words})")
+    }
+    if std.text.ascii_lower_str(ts.subtitle_highlight_hex) != "#ffd400" {
+        errors.push("Subtitle keyword emphasis color must be #FFD400 (got ${ts.subtitle_highlight_hex})")
+    }
+
+    // 2. 5-Block Narrative Structure checks
+    let block_count = sb.blocks.len()
+    if block_count != 5 {
+        errors.push("Storyboard must contain exactly 5 mandatory narrative blocks (got ${block_count})")
+    } else {
+        for i in 0..5 {
+            let b = sb.blocks[i]
+            let expected_idx = i + 1
+            if b.block_index != expected_idx {
+                errors.push("Block ${expected_idx} has wrong block_index (${b.block_index})")
+            }
+            if b.end_sec <= b.start_sec {
+                errors.push("Block ${expected_idx} end_sec must be greater than start_sec")
+            }
+        }
+        // Check approximate 5-block timeline windows
+        if sb.blocks[0].start_sec > 0.5 || sb.blocks[0].end_sec < 6.0 || sb.blocks[0].end_sec > 10.0 {
+            errors.push("Block 1 (Dialogue Hook) must span ~0:00-0:08")
+        }
+        if sb.blocks[1].end_sec < 20.0 || sb.blocks[1].end_sec > 30.0 {
+            warnings.push("Block 2 (Historical Anchor) normally ends around 0:25")
+        }
+        if sb.blocks[2].end_sec < 48.0 || sb.blocks[2].end_sec > 62.0 {
+            warnings.push("Block 3 (Conflict & Cold Data Analogy) normally ends around 0:55")
+        }
+        if sb.blocks[3].end_sec < 68.0 || sb.blocks[3].end_sec > 82.0 {
+            warnings.push("Block 4 (Present/Global Connection) normally ends around 1:15")
+        }
+    }
+
+    // 3. Shot-level checks (duration, words, clip count, style, I2V lint, subtitles, SFX)
+    let shot_count = sb.shots.len()
+    if shot_count < 28 || shot_count > 35 {
+        errors.push("Storyboard must contain 28-35 clips (got ${shot_count})")
+    }
+
+    let total_duration: f64 = 0.0
+    let total_words: u64 = 0
+    let sfx_count: u64 = 0
+    let style1_count: u64 = 0
+    let style2_count: u64 = 0
+    let i2v_violations: u64 = 0
+    let hook_has_naive = false
+    let hook_has_skeptic = false
+
+    for i in 0..shot_count {
+        let s = sb.shots[i]
+        let dur = s.end_sec - s.start_sec
+        total_duration = total_duration + dur
+        total_words += count_words(s.narration)
+
+        if dur < 2.5 || dur > 4.0 {
+            errors.push("Shot ${s.shot_id} duration must be 2.5-4.0s")
+        }
+
+        // Subtitle word limit (3-5 words max) and highlight keyword
+        let sub_words = count_words(s.subtitle_text)
+        if sub_words == 0 || sub_words > 5 {
+            errors.push("Shot ${s.shot_id} subtitle must have 1-5 words (got ${sub_words})")
+        }
+        if s.highlight_word.trim().is_empty() {
+            errors.push("Shot ${s.shot_id} missing #FFD400 highlight_word")
+        } else {
+            let sub_low = std.text.ascii_lower_str(s.subtitle_text)
+            let hl_low = std.text.ascii_lower_str(s.highlight_word)
+            if !sub_low.contains(hl_low) {
+                warnings.push("Shot ${s.shot_id} highlight_word '${s.highlight_word}' not found in subtitle_text")
+            }
+        }
+
+        // Block 1 dialogue check (Naive vs Skeptic)
+        if s.block_index == 1 {
+            let spk = std.text.ascii_lower_str(s.speaker)
+            if spk == "naive" {
+                hook_has_naive = true
+            }
+            if spk == "skeptic" {
+                hook_has_skeptic = true
+            }
+        }
+
+        // Style anchor placement: Blocks 1 & 5 = Style 1 Modern 2D; Blocks 2-4 = Style 2 Rubber Hose
+        if is_style_modern(s.style) {
+            style1_count += 1
+            if s.block_index >= 2 && s.block_index <= 4 {
+                warnings.push("Shot ${s.shot_id} in body block ${s.block_index} should use 1930s RubberHose style")
+            }
+        } else if is_style_rubber_hose(s.style) {
+            style2_count += 1
+            if s.block_index == 1 || s.block_index == 5 {
+                warnings.push("Shot ${s.shot_id} in intro/outro block ${s.block_index} should use Modern 2D style")
+            }
+        } else {
+            errors.push("Shot ${s.shot_id} has unrecognized style '${s.style}'")
+        }
+
+        // I2V motion prompt linter
+        let i2v_err = lint_i2v_motion_prompt(s.i2v_motion_prompt_en)
+        if !i2v_err.is_empty() {
+            i2v_violations += 1
+            errors.push("Shot ${s.shot_id} I2V lint failed: $i2v_err")
+        }
+
+        if !s.sfx.trim().is_empty() {
+            sfx_count += 1
+        }
+    }
+
+    if !hook_has_naive || !hook_has_skeptic {
+        errors.push("Block 1 (Dialogue Hook) must feature both Naive and Skeptic speakers")
+    }
+
+    if total_duration < 75.0 || total_duration > 105.0 {
+        errors.push("Total duration must be 75-105s")
+    }
+    if total_words < 220 || total_words > 280 {
+        errors.push("Total narration word count must be 220-280 words (got ${total_words})")
+    }
+
+    let min_sfx = shot_count / 3
+    if sfx_count < min_sfx {
+        errors.push("SFX cadence violation: expected at least ${min_sfx} SFX cues (every 2-3 shots), got ${sfx_count}")
+    }
+
+    // 4. Audio spec validation
+    validate_audio_spec(sb.audio_spec, mut errors, mut warnings)
+
+    let err_len = errors.len()
+    let warn_len = warnings.len()
+    let penalty = (err_len.to_f64() * 0.12) + (warn_len.to_f64() * 0.02)
+    let raw_score = 1.0 - penalty
+    let score = if raw_score < 0.0 { 0.0 } else { raw_score }
+
+    ValidationReport {
+        valid: err_len == 0,
+        score: score,
+        errors: errors,
+        warnings: warnings,
+        metrics: ValidationMetrics {
+            total_duration_sec: total_duration,
+            total_words: total_words,
+            shot_count: shot_count,
+            block_count: block_count,
+            sfx_shot_count: sfx_count,
+            style1_shots: style1_count,
+            style2_shots: style2_count,
+            i2v_violations: i2v_violations,
+        },
+    }
+}

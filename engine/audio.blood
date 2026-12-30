@@ -1,0 +1,107 @@
+namespace noir_engine
+
+pub fn canonical_audio_spec() -> AudioSpec {
+    let voices: Vec<VoiceProfile> = [
+        VoiceProfile {
+            role: "Naive",
+            provider: "ElevenLabs",
+            voice_name: "Curious Youth (Modern 2D)",
+            stability: 0.45,
+            similarity_boost: 0.75,
+            high_pass_hz: 80,
+            vintage_compression: false,
+        },
+        VoiceProfile {
+            role: "Skeptic",
+            provider: "ElevenLabs",
+            voice_name: "Deadpan Cynic (Modern 2D)",
+            stability: 0.48,
+            similarity_boost: 0.75,
+            high_pass_hz: 100,
+            vintage_compression: false,
+        },
+        VoiceProfile {
+            role: "Narrator",
+            provider: "ElevenLabs",
+            voice_name: "1930s Noir Radio Archivist",
+            stability: 0.42,
+            similarity_boost: 0.75,
+            high_pass_hz: 140,
+            vintage_compression: true,
+        },
+    ]
+
+    AudioSpec {
+        voices: voices,
+        bgm_genre: "Vintage dark jazz / 1930s muted swing noir",
+        bgm_level_db: -24.0,
+        voice_peak_db: -6.0,
+        voice_lufs: -14.0,
+        sfx_cadence_shots: 3,
+        max_silence_gap_sec: 0.15,
+    }
+}
+
+pub fn validate_audio_spec(spec: AudioSpec, mut errors: Vec<str>, mut warnings: Vec<str>) {
+    if spec.voices.len() < 3 {
+        errors.push("AudioSpec must define at least 3 ElevenLabs voice profiles (Naive, Skeptic, Narrator)")
+    }
+
+    let has_naive = false
+    let has_skeptic = false
+    let has_narrator = false
+
+    for i in 0..spec.voices.len() {
+        let v = spec.voices[i]
+        let role_low = std.text.ascii_lower_str(v.role)
+
+        if role_low == "naive" {
+            has_naive = true
+        }
+        if role_low == "skeptic" {
+            has_skeptic = true
+        }
+        if role_low == "narrator" {
+            has_narrator = true
+            if v.high_pass_hz <= 120 {
+                errors.push("Narrator voice profile must apply >120Hz high-pass filter (got ${v.high_pass_hz}Hz)")
+            }
+            if !v.vintage_compression {
+                errors.push("Narrator voice profile must enable vintage compression")
+            }
+        }
+
+        if v.stability < 0.40 || v.stability > 0.50 {
+            errors.push("Voice '${v.role}' stability must be in 0.40-0.50")
+        }
+        if v.similarity_boost < 0.74 || v.similarity_boost > 0.76 {
+            warnings.push("Voice '${v.role}' similarity_boost recommended at 0.75")
+        }
+    }
+
+    if !has_naive {
+        errors.push("Missing required 'Naive' voice profile")
+    }
+    if !has_skeptic {
+        errors.push("Missing required 'Skeptic' voice profile")
+    }
+    if !has_narrator {
+        errors.push("Missing required 'Narrator' voice profile")
+    }
+
+    if spec.bgm_level_db > -22.0 || spec.bgm_level_db < -26.0 {
+        errors.push("BGM level must be between -22.0 dB and -26.0 dB relative to voice")
+    }
+    if spec.voice_peak_db > -5.5 || spec.voice_peak_db < -6.5 {
+        warnings.push("Voice peak level should target -6.0 dB")
+    }
+    if spec.voice_lufs > -13.0 || spec.voice_lufs < -15.0 {
+        errors.push("Voice loudness must target -14.0 LUFS (allowed -15.0 to -13.0)")
+    }
+    if spec.sfx_cadence_shots < 2 || spec.sfx_cadence_shots > 3 {
+        errors.push("SFX cadence must be every 2-3 shots")
+    }
+    if spec.max_silence_gap_sec > 0.15 {
+        errors.push("Max silence gap must be <= 0.15s")
+    }
+}
